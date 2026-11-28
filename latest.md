@@ -1,4 +1,4 @@
-# SEO report, 2026-11-27
+# SEO report, 2026-11-28
 
 **AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-11-26). Site errors: 5.
 
@@ -39,13 +39,11 @@ Cited in AI answers to 0 of the tracked buyer questions.
 ## Site health (52 pages crawled)
 - **link-broken** (4)
   - `/blog/industrial-pretreatment-self-monitoring-gaps.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
-  - `/blog/nitrogen-permit-compliance-sampling-gap.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
   - `/blog/do-sensor-calibration-interval-activated-sludge.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
+  - `/blog/nitrogen-permit-compliance-sampling-gap.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
   - `/blog/water-online-sewer-repair-evidence.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
 - **drift-unfixable** (1)
   - `/`: generated files are stale but the rebuild failed a guardrail: sitemap would lose https://aquamesh.ai/case-studies/mechtrack-predictive-maintenance.html
-
-Since the last run: 0 new, 2 resolved.
 
 <details><summary>Core Web Vitals, lab, mobile (2026-11-26)</summary>
 
@@ -62,21 +60,21 @@ Since the last run: 0 new, 2 resolved.
 <details><summary>38 warnings</summary>
 
 - **desc-length** (10)
-  - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
-  - `/modeling.html`: meta description is 201 chars (aim for 70 to 160)
   - `/`: meta description is 183 chars (aim for 70 to 160)
+  - `/modeling.html`: meta description is 201 chars (aim for 70 to 160)
+  - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
   - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
   - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
   - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
   - `/case-studies/mechtrack-predictive-maintenance.html`: meta description is 179 chars (aim for 70 to 160)
   - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
-  - `/basin/`: meta description is 171 chars (aim for 70 to 160)
   - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
+  - `/basin/`: meta description is 171 chars (aim for 70 to 160)
 - **title-length** (6)
   - `/case-studies/dairy-plant.html`: title is 68 chars; Google truncates near 60: "Case study — $1.17M a year in a dairy plant’s own records | AquaMesh"
   - `/case-studies/mechtrack-predictive-maintenance.html`: title is 73 chars; Google truncates near 60: "Case study: MechTrack predictive maintenance for manufacturing | AquaMesh"
-  - `/blog/industrial-pretreatment-self-monitoring-gaps.html`: title is 66 chars; Google truncates near 60: "Industrial pretreatment: the self-monitoring blind spot | AquaMesh"
   - `/case-studies/refinery-complex.html`: title is 73 chars; Google truncates near 60: "Saudi Integrated Refinery & Petrochemical Complex — case study | AquaMesh"
+  - `/blog/industrial-pretreatment-self-monitoring-gaps.html`: title is 66 chars; Google truncates near 60: "Industrial pretreatment: the self-monitoring blind spot | AquaMesh"
   - `/blog/water-online-sewer-repair-evidence.html`: title is 67 chars; Google truncates near 60: "The $1.5M sewer repair: what discharge monitoring missed | AquaMesh"
   - `/blog/connect-press-release-physical-ai.html`: title is 70 chars; Google truncates near 60: "AquaMesh physical AI: early detection for industrial plants | AquaMesh"
 - **jsonld-article-fields** (4)
@@ -87,11 +85,11 @@ Since the last run: 0 new, 2 resolved.
 - **jsonld-missing** (4)
   - `/case-studies/mechtrack-predictive-maintenance.html`: no JSON-LD structured data
   - `/case-studies/phosphate-complex.html`: no JSON-LD structured data
-  - `/basin/methodology.html`: no JSON-LD structured data
   - `/case-studies/refinery-complex.html`: no JSON-LD structured data
+  - `/basin/methodology.html`: no JSON-LD structured data
 - **og-missing** (4)
-  - `/cookies.html`: missing og:title, og:description; link previews degrade
   - `/privacy.html`: missing og:title, og:description; link previews degrade
+  - `/cookies.html`: missing og:title, og:description; link previews degrade
   - `/terms.html`: missing og:title, og:description; link previews degrade
   - `/do-not-sell.html`: missing og:title, og:description; link previews degrade
 - **html-weight** (3)
