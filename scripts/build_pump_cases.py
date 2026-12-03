@@ -3,7 +3,11 @@
 Photo credits come from assets/case-studies/pumps/credits.json (Wikimedia Commons, open licenses)."""
 import json, os, sys, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from pump_cases_data import CASES
+from pump_cases_data import CASES as ALL_CASES
+
+# Only these eight are published; the rest stay in the data file but get no page.
+KEEP = ['tampa', 'california', 'tarrant', 'hamilton', 'altoona', 'lift-station', 'pump-scale', 'five-plants']
+CASES = [c for c in ALL_CASES if c['id'] in KEEP]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CRED = json.load(open(os.path.join(ROOT, 'assets/case-studies/pumps/credits.json')))
