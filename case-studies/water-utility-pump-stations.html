@@ -266,6 +266,20 @@
   .clinks em:after { content:" \2192"; color:var(--blue); }
   .roi { max-width:520px; }
   @media (max-width:760px){ .clinks{grid-template-columns:1fr 1fr} .clinks b{font-size:26px} }
+
+  .roi { max-width:none !important; }
+  .rc-in { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:16px; }
+  .rc-in label { display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--mute); }
+  .rc-in input { width:100%; font:600 18px "Space Grotesk",sans-serif; color:var(--ink); border:1px solid var(--line); padding:8px 10px; background:#fff; min-width:0; }
+  .rc-in input:focus { outline:2px solid var(--blue); border-color:var(--blue); }
+  .rc-in .pair, .rc-in .unit { display:flex; align-items:center; gap:6px; }
+  .rc-in i { font-style:normal; color:var(--mute); font-size:14px; }
+  .rc-out { display:grid; grid-template-columns:1fr 1fr 1fr 1.6fr; margin-top:20px; border-top:1px solid var(--line); }
+  .rc-out div { padding:16px 12px 0 0; }
+  .rc-out b { display:block; font-family:"Space Grotesk",sans-serif; font-size:32px; line-height:1; color:var(--ink); font-weight:600; }
+  .rc-out .big b { color:var(--blue); font-size:40px; }
+  .rc-out span { display:block; font-size:13px; color:var(--mute); margin-top:6px; }
+  @media (max-width:760px){ .rc-in{grid-template-columns:1fr 1fr} .rc-out{grid-template-columns:1fr 1fr} .rc-out .big{grid-column:span 2} .rc-out b{font-size:26px} .rc-out .big b{font-size:32px} }
 </style>
 </head>
 <body>
@@ -299,16 +313,41 @@
       <div><b>150%+</b><span>first-year ROI</span></div>
       <div><b>&minus;20%</b><span>emergency maintenance cost</span></div>
     </div>
-    <div class="roi">
-      <h3>For a 100-pump system</h3>
-      <table>
-        <tr><td>Failures a year</td><td class="num">5&ndash;10</td></tr>
-        <tr><td>Turned into planned repairs</td><td class="num">70%</td></tr>
-        <tr><td>Cost of one failure (50&ndash;100 HP)</td><td class="num">~$35K</td></tr>
-        <tr class="tot"><td>Avoided a year</td><td class="num">$140K&ndash;$245K</td></tr>
-      </table>
-      <p class="small" style="margin-top:10px">Estimate from published utility and US DOE figures. We check it against your own failure history.</p>
+    <div class="roi" id="roiCalc">
+      <h3>Run the numbers for your system</h3>
+      <div class="rc-in">
+        <label>Pumps to monitor<input type="number" id="rPumps" value="100" min="1" step="1"></label>
+        <label>Pump stations<input type="number" id="rSta" value="16" min="1" step="1"></label>
+        <label>Failures a year<span class="pair"><input type="number" id="rF1" value="5" min="0" step="1"><i>to</i><input type="number" id="rF2" value="10" min="0" step="1"></span></label>
+        <label>Turned into planned repairs<span class="unit"><input type="number" id="rPct" value="70" min="0" max="100" step="5"><i>%</i></span></label>
+        <label>Cost of one failure<span class="unit pre"><i>$</i><input type="number" id="rCost" value="35000" min="0" step="1000"></span></label>
+      </div>
+      <div class="rc-out">
+        <div><b id="oSens">100</b><span>sensors</span></div>
+        <div><b id="oGw">16</b><span>gateways</span></div>
+        <div><b id="oAv">4&ndash;7</b><span>failures avoided a year</span></div>
+        <div class="big"><b id="oUsd">$123K&ndash;$245K</b><span>avoided cost a year</span></div>
+      </div>
+      <p class="small" style="margin-top:12px">One sensor per pump and one gateway per station. No conduit, PLC changes or shutdowns to install. Defaults come from published utility and US DOE figures; a failure is repair plus overtime, rentals and bypass pumping. We check them against your own history.</p>
     </div>
+    <script>
+    (function(){
+      function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
+      function k(n){return n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n);}
+      function r(n){var x=Math.round(n*10)/10;return (x%1?x.toFixed(1):x)+'';}
+      function go(){
+        var p=v('rPumps'),s=v('rSta'),a=v('rF1'),b=v('rF2'),pc=Math.min(v('rPct'),100)/100,c=v('rCost');
+        if(b<a){var t=a;a=b;b=t;}
+        document.getElementById('oSens').textContent=Math.round(p);
+        document.getElementById('oGw').textContent=Math.round(s);
+        var lo=a*pc,hi=b*pc;
+        document.getElementById('oAv').textContent=lo===hi?r(lo):r(lo)+'\u2013'+r(hi);
+        document.getElementById('oUsd').textContent=lo===hi?k(lo*c):k(lo*c)+'\u2013'+k(hi*c);
+      }
+      document.querySelectorAll('#roiCalc input').forEach(function(i){i.addEventListener('input',go);});
+      go();
+    })();
+    </script>
   </section>
 
   <section>
@@ -390,15 +429,7 @@
     </div>
   </section>
 
-  <section>
-    <div class="label">Sized for your system</div>
-    <h2>What 16 stations and 100 pumps takes</h2>
-    <div class="kpis three">
-      <div><b>~100</b><span>sensors, one per pump</span></div>
-      <div><b>16</b><span>gateways, one per station</span></div>
-      <div><b>0</b><span>conduit, PLC changes or shutdowns</span></div>
-    </div>
-  </section>
+  
 
   
 
