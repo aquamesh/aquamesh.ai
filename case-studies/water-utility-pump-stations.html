@@ -267,19 +267,20 @@
   .roi { max-width:520px; }
   @media (max-width:760px){ .clinks{grid-template-columns:1fr 1fr} .clinks b{font-size:26px} }
 
-  .roi { max-width:none !important; }
-  .rc-in { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-top:16px; }
-  .rc-in label { display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--mute); }
-  .rc-in input { width:100%; font:600 18px "Space Grotesk",sans-serif; color:var(--ink); border:1px solid var(--line); padding:8px 10px; background:#fff; min-width:0; }
-  .rc-in input:focus { outline:2px solid var(--blue); border-color:var(--blue); }
-  .rc-in .pair, .rc-in .unit { display:flex; align-items:center; gap:6px; }
-  .rc-in i { font-style:normal; color:var(--mute); font-size:14px; }
-  .rc-out { display:grid; grid-template-columns:1fr 1fr 1fr 1.6fr; margin-top:20px; border-top:1px solid var(--line); }
-  .rc-out div { padding:16px 12px 0 0; }
-  .rc-out b { display:block; font-family:"Space Grotesk",sans-serif; font-size:32px; line-height:1; color:var(--ink); font-weight:600; }
-  .rc-out .big b { color:var(--blue); font-size:40px; }
-  .rc-out span { display:block; font-size:13px; color:var(--mute); margin-top:6px; }
-  @media (max-width:760px){ .rc-in{grid-template-columns:1fr 1fr} .rc-out{grid-template-columns:1fr 1fr} .rc-out .big{grid-column:span 2} .rc-out b{font-size:26px} .rc-out .big b{font-size:32px} }
+  .roi { max-width:none !important; padding:20px 22px 14px !important; }
+  .rc-in { display:grid; grid-template-columns:1fr 1fr; gap:14px 34px; }
+  .rc-in label { display:block; font-size:13px; color:var(--mute); }
+  .rc-in label span { display:flex; justify-content:space-between; margin-bottom:4px; }
+  .rc-in label span b { font-family:"Space Grotesk",sans-serif; font-size:15px; color:var(--ink); }
+  .rc-in input[type=range] { -webkit-appearance:none; appearance:none; width:100%; height:6px; border-radius:3px; background:linear-gradient(90deg,var(--blue) var(--p,50%),var(--line) var(--p,50%)); margin:6px 0; }
+  .rc-in input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:20px; height:20px; border-radius:50%; background:#fff; border:3px solid var(--blue); cursor:pointer; }
+  .rc-in input[type=range]::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:#fff; border:3px solid var(--blue); cursor:pointer; }
+  .rc-out { display:grid; grid-template-columns:1fr 1fr 1fr 1.5fr; margin-top:16px; padding-top:14px; border-top:1px solid var(--line); align-items:end; }
+  .rc-out b { display:block; font-family:"Space Grotesk",sans-serif; font-size:28px; line-height:1; color:var(--ink); font-weight:600; }
+  .rc-out .big b { color:var(--blue); font-size:38px; }
+  .rc-out span { display:block; font-size:12px; color:var(--mute); margin-top:5px; }
+  .roi .small { margin:10px 0 0; font-size:12px; }
+  @media (max-width:760px){ .rc-in{grid-template-columns:1fr; gap:10px} .rc-out{grid-template-columns:1fr 1fr 1fr} .rc-out .big{grid-column:span 3; margin-top:12px} .rc-out b{font-size:24px} }
 </style>
 </head>
 <body>
@@ -314,35 +315,31 @@
       <div><b>&minus;20%</b><span>emergency maintenance cost</span></div>
     </div>
     <div class="roi" id="roiCalc">
-      <h3>Run the numbers for your system</h3>
       <div class="rc-in">
-        <label>Pumps to monitor<input type="number" id="rPumps" value="100" min="1" step="1"></label>
-        <label>Pump stations<input type="number" id="rSta" value="16" min="1" step="1"></label>
-        <label>Failures a year<span class="pair"><input type="number" id="rF1" value="5" min="0" step="1"><i>to</i><input type="number" id="rF2" value="10" min="0" step="1"></span></label>
-        <label>Turned into planned repairs<span class="unit"><input type="number" id="rPct" value="70" min="0" max="100" step="5"><i>%</i></span></label>
-        <label>Cost of one failure<span class="unit pre"><i>$</i><input type="number" id="rCost" value="35000" min="0" step="1000"></span></label>
+        <label><span>Pumps<b id="vrPumps"></b></span><input type="range" id="rPumps" min="10" max="300" step="5" value="100"></label>
+        <label><span>Stations<b id="vrSta"></b></span><input type="range" id="rSta" min="1" max="40" step="1" value="16"></label>
+        <label><span>Failures a year<b id="vrF"></b></span><input type="range" id="rF" min="1" max="30" step="1" value="7"></label>
+        <label><span>Turned into planned repairs<b id="vrPct"></b></span><input type="range" id="rPct" min="10" max="90" step="5" value="70"></label>
+        <label><span>Cost of one failure<b id="vrCost"></b></span><input type="range" id="rCost" min="5000" max="200000" step="5000" value="35000"></label>
       </div>
       <div class="rc-out">
-        <div><b id="oSens">100</b><span>sensors</span></div>
-        <div><b id="oGw">16</b><span>gateways</span></div>
-        <div><b id="oAv">4&ndash;7</b><span>failures avoided a year</span></div>
-        <div class="big"><b id="oUsd">$123K&ndash;$245K</b><span>avoided cost a year</span></div>
+        <div><b id="oSens"></b><span>sensors</span></div>
+        <div><b id="oGw"></b><span>gateways</span></div>
+        <div><b id="oAv"></b><span>failures avoided / yr</span></div>
+        <div class="big"><b id="oUsd"></b><span>saved a year</span></div>
       </div>
-      <p class="small" style="margin-top:12px">One sensor per pump and one gateway per station. No conduit, PLC changes or shutdowns to install. Defaults come from published utility and US DOE figures; a failure is repair plus overtime, rentals and bypass pumping. We check them against your own history.</p>
+      <p class="small">One sensor per pump, one gateway per station. Defaults from published utility and US DOE figures.</p>
     </div>
     <script>
     (function(){
-      function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
-      function k(n){return n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n);}
-      function r(n){var x=Math.round(n*10)/10;return (x%1?x.toFixed(1):x)+'';}
+      function g(id){return +document.getElementById(id).value;}
+      function k(n){return n>=1e6?'$'+(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':'$'+Math.round(n/1e3)+'K';}
+      function s(id,t){document.getElementById(id).textContent=t;}
       function go(){
-        var p=v('rPumps'),s=v('rSta'),a=v('rF1'),b=v('rF2'),pc=Math.min(v('rPct'),100)/100,c=v('rCost');
-        if(b<a){var t=a;a=b;b=t;}
-        document.getElementById('oSens').textContent=Math.round(p);
-        document.getElementById('oGw').textContent=Math.round(s);
-        var lo=a*pc,hi=b*pc;
-        document.getElementById('oAv').textContent=lo===hi?r(lo):r(lo)+'\u2013'+r(hi);
-        document.getElementById('oUsd').textContent=lo===hi?k(lo*c):k(lo*c)+'\u2013'+k(hi*c);
+        var p=g('rPumps'),st=g('rSta'),f=g('rF'),pc=g('rPct'),c=g('rCost'),av=f*pc/100;
+        s('vrPumps',p);s('vrSta',st);s('vrF',f);s('vrPct',pc+'%');s('vrCost',k(c));
+        s('oSens',p);s('oGw',st);s('oAv',(Math.round(av*10)/10));s('oUsd',k(av*c));
+        document.querySelectorAll('#roiCalc input').forEach(function(i){i.style.setProperty('--p',((i.value-i.min)/(i.max-i.min)*100)+'%');});
       }
       document.querySelectorAll('#roiCalc input').forEach(function(i){i.addEventListener('input',go);});
       go();
