@@ -256,6 +256,16 @@
   .roi h3 { font-size:19px; } .roi td.num { font-family:"Space Grotesk",sans-serif; font-size:17px; font-weight:600; color:var(--blue); }
   .roi tr.tot td.num { font-size:22px; }
   @media (max-width:760px){ .roi { padding:16px; } .roi td.small { display:none; } }
+
+  .clinks { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-left:1px solid var(--line); margin-top:18px; }
+  .clinks a { display:flex; flex-direction:column; padding:18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); text-decoration:none; color:var(--ink); }
+  .clinks a:hover { background:var(--soft); }
+  .clinks b { font-family:"Space Grotesk",sans-serif; font-size:34px; line-height:1; color:var(--blue); font-weight:600; }
+  .clinks span { font-family:"Space Grotesk",sans-serif; font-weight:600; font-size:15px; margin-top:10px; }
+  .clinks em { font-style:normal; font-size:13px; color:var(--mute); margin-top:3px; }
+  .clinks em:after { content:" \2192"; color:var(--blue); }
+  .roi { max-width:520px; }
+  @media (max-width:760px){ .clinks{grid-template-columns:1fr 1fr} .clinks b{font-size:26px} }
 </style>
 </head>
 <body>
@@ -266,7 +276,7 @@
   <div class="label">Case study · Water and wastewater pump stations</div>
   <h1>Know which pump will fail before it does</h1>
   <p class="lede">A wireless sensor on every pump and motor that hears trouble weeks early, so your crews fix it on their schedule, not at 2 a.m.</p>
-  <p class="note">Illustrative utility: 16 pump stations and about 100 pumps from 7 to 300 HP, most of them 50 to 100 HP, plus wells, lift stations and standby power. Modeled, not a customer result.</p>
+  <p class="note">Illustrative utility: 16 stations, about 100 pumps from 7 to 300 HP. Modeled, not a customer result.</p>
   <div class="quick"><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v9a6 6 0 0012 0V3"/><path d="M6 7h4M14 7h4"/><path d="M10 3v9a2 2 0 004 0V3"/></svg><b>Magnet on</b><span>No wiring</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,12 5,12 7.5,5 11,19 14,8 16,12 22,12"/></svg><b>3 signals</b><span>Vibration, ultrasound, heat</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="2"/><line x1="21" y1="11" x2="21" y2="13"/><rect x="5.5" y="9.5" width="9" height="5" fill="currentColor" stroke="none"/></svg><b>3&ndash;10 yr</b><span>Battery</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0120 0"/><path d="M5 12.5a10 10 0 0114 0"/><path d="M8.5 16a5 5 0 017 0"/><circle cx="12" cy="19" r="1"/></svg><b>~1,000 ft</b><span>Indoor range</span></div><div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg><b>IP67</b><span>Wet, dusty, &minus;40 to 70 &deg;C</span></div></div>
 
   <div id="plant3d" aria-label="Interactive 3D view of a water system: booster station, reservoir, well, lift station and generator, with MechTrack sensors">
@@ -279,144 +289,42 @@
     <div id="mInfo" role="dialog" aria-live="polite"><button class="x" aria-label="Close">&times;</button><div class="k">MechTrack watches for</div><h4></h4><div class="where"></div><div class="find"></div><ul></ul><div class="foot"><span>If it fails</span><span class="stake" style="font:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0"></span><div class="std"></div></div><div class="val"></div></div>
   </div>
 
-  <section>
-    <div class="label">Proven results</div>
-    <h2>What this approach has delivered</h2>
-    <div class="wins">
-      <div><b>$175K</b><h4>City of Tampa, wastewater</h4><p>pump-motor repair avoided on a 700 HP pump. The early fix cost under $500.</p></div>
-      <div><b>$661K</b><h4>Five-plant manufacturer</h4><p>saved in the first 12 months from 7 early catches, 2,500+ wireless sensors</p></div>
-      <div><b>$117K</b><h4>Hard-water pump scale</h4><p>a flush instead of a new pump and 16 hours down</p></div>
-      <div><b>75&times;</b><h4>Altoona Water Authority</h4><p>$14,904 saved in the first 30 days of a $199 pilot</p></div>
-    </div>
-  </section>
+  
 
   <section>
     <div class="label">Return on investment</div>
     <h2>It pays for itself in months</h2>
     <div class="kpis three">
-      <div><b>4&ndash;8 mo</b><span>published payback on full programs (4 months across six plants; 2.5&times; back in 8 months at another)</span></div>
-      <div><b>150%+</b><span>first-year ROI on a monitored equipment fleet, with 30% less unplanned downtime</span></div>
-      <div><b>20%</b><span>lower emergency maintenance cost at a Texas regional water district</span></div>
+      <div><b>4&ndash;8 mo</b><span>typical payback</span></div>
+      <div><b>150%+</b><span>first-year ROI</span></div>
+      <div><b>&minus;20%</b><span>emergency maintenance cost</span></div>
     </div>
     <div class="roi">
-      <h3>The math for a 100-pump system</h3>
+      <h3>For a 100-pump system</h3>
       <table>
-        <tr><td>Pump and motor failures a year</td><td class="num">5&ndash;10</td><td class="small">A California water utility of similar scope logged 5 to 25 a year</td></tr>
-        <tr><td>Share turned into planned repairs</td><td class="num">70%</td><td class="small">US DOE: 70&ndash;75% fewer breakdowns with predictive maintenance</td></tr>
-        <tr><td>Failures avoided</td><td class="num">4&ndash;7 / yr</td><td class="small"></td></tr>
-        <tr><td>Cost of one failure, 50&ndash;100 HP</td><td class="num">~$35K</td><td class="small">Repair plus overtime, rentals and bypass pumping; far more on 300 HP units</td></tr>
-        <tr class="tot"><td>Avoided cost a year</td><td class="num">$140K&ndash;$245K</td><td class="small">Before the 25&ndash;30% lower routine maintenance cost DOE reports</td></tr>
+        <tr><td>Failures a year</td><td class="num">5&ndash;10</td></tr>
+        <tr><td>Turned into planned repairs</td><td class="num">70%</td></tr>
+        <tr><td>Cost of one failure (50&ndash;100 HP)</td><td class="num">~$35K</td></tr>
+        <tr class="tot"><td>Avoided a year</td><td class="num">$140K&ndash;$245K</td></tr>
       </table>
-      <p class="small" style="margin-top:12px">Estimate built from the published figures on this page. We confirm it against your own failure history before you commit.</p>
+      <p class="small" style="margin-top:10px">Estimate from published utility and US DOE figures. We check it against your own failure history.</p>
     </div>
   </section>
 
   <section>
-    <div class="label">Water and wastewater utilities</div>
-    <h2>The full case studies</h2>
-    <div class="cases">
-      <div class="case"><div class="label">Florida &middot; wastewater</div><h3>City of Tampa: a $500 fix instead of a $175K rebuild</h3><dl>
-        <dt>The system</dt><dd>About 224 pump stations and 8 major stations feeding a 96 MGD plant, serving about 100,000 accounts.</dd>
-        <dt>What they did</dt><dd>Put continuous vibration monitoring, wired into SCADA, on a 700 HP pump and motor. One sensor on the pump and one on the motor, with alarm and shutdown levels.</dd>
-        <dt>What it caught</dt><dd>Rising vibration, including cavitation during early-morning low flow, which can escalate fast.</dd>
-        <dt>Result</dt><dd>Repairs made for <b>under $500</b>, protecting a pump and motor that can cost <b>up to $175,000</b> to repair after a catastrophic failure, or up to $450,000 to replace. A second failure elsewhere, about $160,000, made the case to roll monitoring out to every major station.</dd>
-        <dt>Return</dt><dd>One catch paid for the trial many times over.</dd>
-      </dl><p class="src">Pumps &amp; Systems, 2008</p></div>
-
-      <div class="case"><div class="label">California &middot; drinking water</div><h3>A California water utility: 3 weeks instead of 6&ndash;12 months</h3><dl>
-        <dt>The system</dt><dd>A utility serving more than one million people that was losing <b>5 to 25 motor-pumps a year</b> to failures.</dd>
-        <dt>What they did</dt><dd>Moved its critical motor-pumps from run-to-failure to online vibration and motor electrical monitoring.</dd>
-        <dt>What it caught</dt><dd>A developing bearing fault on a motor-pump, before the motor itself was damaged.</dd>
-        <dt>Result</dt><dd>Only the bearings were replaced: <b>$16,000 saved</b> on that job and a <b>three-week repair</b> instead of a 6&ndash;12 month wait for a new motor. Nearly <b>$29,000</b> saved overall in the reported period.</dd>
-      </dl><p class="src">Published case study; Water &amp; Wastes Digest</p></div>
-
-      <div class="case"><div class="label">Texas &middot; water supply</div><h3>Tarrant Regional Water District: 20% lower emergency maintenance</h3><dl>
-        <dt>The system</dt><dd>Six pumping stations over 150 square miles supplying water to more than two million people around Fort Worth. Demand had pushed output from 50% to 80% of capacity, so there was little standby left.</dd>
-        <dt>Before</dt><dd>A technician drove to each remote station once a month. If a pump wasn&rsquo;t running that day, no data was collected.</dd>
-        <dt>What they did</dt><dd>Online vibration monitoring on the big pumps, integrated into SCADA, so operators see vibration alarms next to pressure and flow.</dd>
-        <dt>Result</dt><dd><b>Emergency maintenance cost down 20%.</b> Staff needed for future stations cut 50%. Unplanned critical failures minimized. Pump and motor defects caught <b>four times</b> during factory acceptance tests and sent back under warranty.</dd>
-        <dt>In their words</dt><dd>&ldquo;There&rsquo;s no way we would ever build a new station without a system.&rdquo; &mdash; SCADA Operations Manager</dd>
-      </dl><p class="src">Published case study, 2019</p></div>
-
-      <div class="case"><div class="label">Water and wastewater</div><h3>Hamilton City: half the machine faults</h3><dl>
-        <dt>The system</dt><dd>A city water and wastewater network. Aeration blower motors at its wastewater plant had suffered bearing failures within months of commissioning.</dd>
-        <dt>What they did</dt><dd>Found the root cause, then built a vibration program across water supply and wastewater: <b>128 machines</b> on routine monitoring.</dd>
-        <dt>Result</dt><dd><b>50% fewer machine faults.</b> Major service intervals stretched by 50%. <b>$30,000 a year</b> saved on overhauls.</dd>
-      </dl><p class="src">Published case study</p></div>
-
-      <div class="case"><div class="label">Pennsylvania &middot; wastewater</div><h3>Altoona Water Authority: $14,904 in the first 30 days</h3><dl>
-        <dt>What they did</dt><dd>A $199 real-time monitoring pilot on a critical dryer motor.</dd>
-        <dt>What it caught</dt><dd>A sudden spike in vibration. The cause: during routine greasing, crews were removing the motor&rsquo;s case vent plug instead of the bearing&rsquo;s grease drain, packing the bearing with grease.</dd>
-        <dt>What they did next</dt><dd>Removed the excess grease, watched the readings return to normal, and fixed the greasing procedure.</dd>
-        <dt>Result</dt><dd><b>$14,904 saved in 30 days</b>, a replacement motor with an <b>8&ndash;10 week lead time</b> avoided, and up to two weeks of cleanout avoided. <b>About 75&times; the cost of the pilot.</b></dd>
-      </dl><p class="src">Published case study</p></div>
-
-      <div class="case"><div class="label">Texas &middot; lift station</div><h3>Submersible lift station pumps: rags cleared before damage</h3><dl>
-        <dt>The problem</dt><dd>Rags kept clogging the submersible pumps, causing cavitation and vibration that damaged pumps and parts. Each repair cost <b>$18,000 to $35,000</b>.</dd>
-        <dt>What they did</dt><dd>Mounted wireless vibration sensors on the discharge piping, above ground, with automatic email alerts.</dd>
-        <dt>Result</dt><dd>Crews got a warning as each suction began to clog and cleared the rags before serious damage. No more pulling and rebuilding pumps for it.</dd>
-      </dl><p class="src">Published case study, 2023</p></div>
-
-      <div class="case"><div class="label">Ohio &middot; drinking water</div><h3>City of Fairfield: loose bolts on a critical station</h3><dl>
-        <dt>The system</dt><dd>A 5.1 MGD water system serving 44,000 people.</dd>
-        <dt>What it caught</dt><dd>&ldquo;Severe mechanical looseness&rdquo; on a pump at a pumping station critical to the city. Most of the pump&rsquo;s bearing flange and support bolts were very loose, and the coupling was short of grease.</dd>
-        <dt>Result</dt><dd>Bolts tightened and coupling serviced in a routine visit, then verified with follow-up readings, before it turned into a failure.</dd>
-      </dl><p class="src">WaterWorld, 2012</p></div>
-
-      <div class="case"><div class="label">Hard water &middot; pumps</div><h3>Scale on a critical pump: $116,800 saved</h3><dl>
-        <dt>The problem</dt><dd>A critical pump handling mineral-heavy water tripped its breaker. Motor current was at 200% of normal and discharge pressure was up 30%. The plan was to replace the pump.</dd>
-        <dt>What it caught</dt><dd>The vibration showed a spike at vane-pass frequency: the impeller vanes were rubbing on calcium scale on the casing.</dd>
-        <dt>What they did</dt><dd>An acid flush, without removing the pump. Current, pressure and vibration all returned to normal.</dd>
-        <dt>Result</dt><dd><b>$116,800 avoided</b>: about $60,000 for a new pump, 16 hours of downtime worth more than $50,000, and $6,000 of labor.</dd>
-      </dl><p class="src">Published case study, 2025</p></div>
+    <div class="label">Case studies</div>
+    <h2>Read how they did it</h2>
+    <div class="clinks">
+      <a href="water-utility-pump-stations-results.html#tampa"><b>$175K</b><span>City of Tampa</span><em>700 HP pump saved for under $500</em></a>
+      <a href="water-utility-pump-stations-results.html#california"><b>3 wk</b><span>California water utility</span><em>not 6&ndash;12 months for a motor</em></a>
+      <a href="water-utility-pump-stations-results.html#tarrant"><b>&minus;20%</b><span>Tarrant Regional Water</span><em>emergency maintenance cost</em></a>
+      <a href="water-utility-pump-stations-results.html#hamilton"><b>&minus;50%</b><span>Hamilton City</span><em>machine faults</em></a>
+      <a href="water-utility-pump-stations-results.html#altoona"><b>75&times;</b><span>Altoona Water Authority</span><em>return in 30 days</em></a>
+      <a href="water-utility-pump-stations-results.html#lift-station"><b>$35K</b><span>Texas lift station</span><em>pump rebuilds avoided</em></a>
+      <a href="water-utility-pump-stations-results.html#pump-scale"><b>$117K</b><span>Hard-water pump</span><em>flush, not a new pump</em></a>
+      <a href="water-utility-pump-stations-results.html#five-plants"><b>$661K</b><span>Five-plant manufacturer</span><em>first 12 months</em></a>
     </div>
-  </section>
-
-  <section>
-    <div class="label">Other industries</div>
-    <h2>The same results at larger scale</h2>
-    <div class="cases">
-      <div class="case"><div class="label">Building products &middot; 5 plants</div><h3>$661,500 in the first 12 months</h3><dl>
-        <dt>The rollout</dt><dd>A six-month trial at one plant, then more than <b>2,500 wireless sensors</b> across five North American plants, on pumps, motors, fans, gearboxes and spindles.</dd>
-        <dt>Saves in year one</dt><dd><table class="mini">
-          <tr><td>Motor bearing problem</td><td class="num">$32,300</td></tr>
-          <tr><td>Dryer gearbox, fire avoided</td><td class="num">$73,400</td></tr>
-          <tr><td>Spindle reliability</td><td class="num">$213,300</td></tr>
-          <tr><td>Fan bearing problem</td><td class="num">$116,300</td></tr>
-          <tr><td>Hydraulic pump vane-pass</td><td class="num">$9,700</td></tr>
-          <tr><td>Fan lubrication and bearing</td><td class="num">$99,700</td></tr>
-          <tr><td>Pump scale (calcification)</td><td class="num">$116,800</td></tr>
-          <tr class="tot"><td>Total</td><td class="num">$661,500</td></tr></table></dd>
-        <dt>Also</dt><dd>Catastrophic spindle failures went from <b>8 a year to zero</b>. At one plant, reliability rose 3.5%, worth <b>$1.44M a year</b>, with 23% more throughput and 66% lower maintenance cost on key parts. Some single catches returned <b>200%</b> of their cost.</dd>
-      </dl><p class="src">Published case study, 2025</p></div>
-
-      <div class="case"><div class="label">Snack food &middot; 38 plants</div><h3>Frito-Lay: about 4,500 hours of downtime avoided</h3><dl>
-        <dt>The rollout</dt><dd>A pilot in four plants, then 36 sites in the US and Canada and two in the UK.</dd>
-        <dt>Result</dt><dd>About <b>900 unplanned downtime events</b> headed off and an estimated <b>4,500 hours</b> of unplanned downtime avoided. The Coventry, UK plant alone avoided 650,000+ in costs and 65+ hours of downtime.</dd>
-        <dt>In their words</dt><dd>&ldquo;We used to run our equipment to destruction or until the line came down.&rdquo; &mdash; Condition Monitoring Specialist</dd>
-      </dl><p class="src">Published customer results, 2024</p></div>
-
-      <div class="case"><div class="label">Consumer goods</div><h3>Colgate-Palmolive: one catch saved 192 hours</h3><dl>
-        <dt>What it caught</dt><dd>Rising temperature on a tube-maker motor drive, traced to a fault in the motor&rsquo;s water cooling.</dd>
-        <dt>Result</dt><dd>Fixed before the drive failed: <b>192 hours</b> of downtime and 2.8 million tubes of output protected, plus <b>$39,000</b> in motor and conversion costs avoided. At its Hill&rsquo;s pet food business, savings paid for the full annual program across <b>six plants in four months</b>.</dd>
-      </dl><p class="src">Automation World, 2021</p></div>
-
-      <div class="case"><div class="label">Food and biochemicals</div><h3>17 faults found in year one, 144 hours saved</h3><dl>
-        <dt>The rollout</dt><dd>50 wireless sensors on pumps (including a 250 kW vertical cooling-water pump), cooling tower fans, agitator gearboxes and chiller compressors.</dd>
-        <dt>Result</dt><dd><b>17 faults</b> found in the first year, 5 of them serious. <b>144 hours</b> (six days) of unplanned downtime prevented a year and <b>&euro;30,000</b> saved.</dd>
-      </dl><p class="src">Published case study, 2022</p></div>
-
-      <div class="case"><div class="label">Industrial plants &middot; pumps</div><h3>Hundreds of sensors on central pump systems</h3><dl>
-        <dt>The rollout</dt><dd>150 sensors on the pumps of 14 central supply systems at one plant, 200 on the motors, pumps and couplings of 17 systems at another, and 100 on 38 machines at a third.</dd>
-        <dt>Result</dt><dd>Net savings after equipment cost of <b>&euro;18,161</b>, <b>&euro;17,953</b> and <b>&euro;49,152</b> a year, assuming only one avoided breakdown a year at each.</dd>
-      </dl><p class="src">Published case study</p></div>
-
-      <div class="case"><div class="label">Ports &middot; crane fleet</div><h3>150%+ return in the first year</h3><dl>
-        <dt>The rollout</dt><dd>Wireless vibration and temperature sensors on a container port&rsquo;s cranes, starting with a pilot on the most critical machines.</dd>
-        <dt>Result</dt><dd><b>30% less unscheduled downtime</b>, <b>25% lower maintenance cost</b>, 15% higher operating efficiency and <b>more than 150% ROI in the first year</b>.</dd>
-      </dl><p class="src">Published case study</p></div>
-    </div>
-    <p class="small" style="margin-top:14px">Results as published by the operators named. Dollar figures are as reported.</p>
+    <p style="margin-top:14px"><a href="water-utility-pump-stations-results.html">All 14 case studies &rarr;</a></p>
   </section>
 
   <section>
@@ -467,16 +375,7 @@
     </div>
   </section>
 
-  <section>
-    <div class="label">How it works</div>
-    <h2>From machine to fix</h2>
-    <div class="flow">
-      <div><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="3"/><circle cx="12" cy="8" r="1.5"/></svg><b>Sensor</b><span>Listens on the machine</span></div>
-      <div><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="1.5"/><line x1="12" y1="13" x2="12" y2="6"/><path d="M8.5 5.5a5 5 0 017 0"/><circle cx="7" cy="16.5" r=".8"/><circle cx="10" cy="16.5" r=".8"/></svg><b>Gateway</b><span>One per station, on your network</span></div>
-      <div><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4l2-2z"/><path d="M10 20a2 2 0 004 0"/></svg><b>Alert</b><span>Names the pump and the fault</span></div>
-      <div><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5a4 4 0 005 5L12 18l-3 3-3-3 3-3 7.5-7.5a4 4 0 01-2-2z"/></svg><b>Planned fix</b><span>Swap lead and lag, fix it on day shift</span></div>
-    </div>
-  </section>
+  
 
   <section>
     <div class="label">Where it goes</div>
@@ -495,44 +394,15 @@
     <div class="label">Sized for your system</div>
     <h2>What 16 stations and 100 pumps takes</h2>
     <div class="kpis three">
-      <div><b>~100</b><span>sensors: one on every pump-motor set, two on the largest units</span></div>
-      <div><b>16</b><span>gateways, one per station, on your network or cellular</span></div>
-      <div><b>0</b><span>conduit runs, PLC changes or shutdowns to install</span></div>
-    </div>
-    <p style="margin-top:18px;max-width:680px">Start with the pumps you can&rsquo;t afford to lose: the largest units, the stations with no standby, and the pumps that have already given you trouble. Readings and alerts sit alongside your SCADA data, so operators see vibration next to pressure and flow.</p>
-  </section>
-
-  <section>
-    <div class="label">Why it works</div>
-    <h2>Most failures ignore the calendar</h2>
-    <div class="why">
-      <div class="donut">
-        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" fill="none" stroke="#1B9DD1" stroke-width="16"/><circle cx="60" cy="60" r="48" fill="none" stroke="#C9D4DB" stroke-width="16" stroke-dasharray="33.2 268.4" transform="rotate(-90 60 60)"/></svg>
-        <div><b>89%</b></div>
-        <span class="dc">of failures are not age-related</span>
-      </div>
-      <p class="why-t">So replacing parts on a schedule misses most failures. Watching the machine catches them.<small>Nowlan &amp; Heap, <em>Reliability-Centered Maintenance</em>, 1978 (airline data, the basis of RCM in industry)</small></p>
-    </div>
-    <div class="pay">
-      <div><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><line x1="12" y1="8" x2="12" y2="13"/><circle cx="12" cy="16.5" r=".8"/></svg><b>Fewer breakdowns</b><span>Failures become planned repairs</span></div>
-      <div><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1116 0"/><line x1="12" y1="17" x2="16" y2="11"/></svg><b>Fewer callouts</b><span>Less overtime at 2 a.m.</span></div>
-      <div><svg class="ic big" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b>No long waits</b><span>Fix bearings, not whole motors</span></div>
-    </div>
-    <div class="cycle">
-      <div><b>1</b>Spot it</div><i>&rarr;</i><div><b>2</b>Plan it</div><i>&rarr;</i><div><b>3</b>Fix it</div><i>&rarr;</i><div><b>4</b>Check it&rsquo;s fixed</div>
+      <div><b>~100</b><span>sensors, one per pump</span></div>
+      <div><b>16</b><span>gateways, one per station</span></div>
+      <div><b>0</b><span>conduit, PLC changes or shutdowns</span></div>
     </div>
   </section>
 
-  <section>
-    <div class="label">The numbers</div>
-    <h2>What predictive maintenance delivers</h2>
-    <div class="kpis three">
-      <div><b>70&ndash;75%</b><span>fewer breakdowns</span></div>
-      <div><b>35&ndash;45%</b><span>less downtime</span></div>
-      <div><b>25&ndash;30%</b><span>lower maintenance cost</span></div>
-    </div>
-    <p class="small" style="margin-top:12px">Industry averages, <a href="https://www1.eere.energy.gov/femp/pdfs/OM_5.pdf">US DOE O&amp;M Best Practices Guide</a>, section 5.4. MechTrack targets 30&ndash;50% fewer unplanned pump failures on monitored units, confirmed against your own history.</p>
-  </section>
+  
+
+  
 
   <div class="cta">
     <h3>Want this on your pump stations?</h3>

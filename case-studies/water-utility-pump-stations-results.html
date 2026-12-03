@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pump monitoring case studies: water utilities and industry | AquaMesh</title>
+<meta name="description" content="Wireless sensors on every pump and motor in a water and wastewater system: what they catch, what utilities have saved, and the ROI for a 100-pump system." />
+<link rel="canonical" href="https://aquamesh.ai/case-studies/water-utility-pump-stations-results.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Know which pump will fail before it does | AquaMesh" />
+<meta property="og:description" content="Wireless pump and motor monitoring for water and wastewater utilities, with published utility results and the ROI math." />
+<meta property="og:image" content="https://aquamesh.ai/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --blue:#1B9DD1; --ink:#0F1B24; --mute:#5B6B77; --line:#E3E9ED; --soft:#F4F8FA; --night:#0B141B; }
+  * { box-sizing:border-box; }
+  body { margin:0; overflow-x:hidden; font-family:Inter,system-ui,sans-serif; color:var(--ink); background:#fff; line-height:1.55; }
+  .wrap { max-width:960px; margin:0 auto; padding:56px 24px 80px; }
+  .label { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); }
+  h1,h2,h3 { font-family:"Space Grotesk",sans-serif; line-height:1.12; margin:0; }
+  h1 { font-size:46px; margin:14px 0 16px; font-weight:700; max-width:760px; }
+  h2 { font-size:30px; margin:0 0 10px; font-weight:600; }
+  h3 { font-size:17px; font-weight:600; }
+  p { margin:0 0 12px; }
+  .lede { font-size:19px; color:var(--mute); max-width:640px; }
+  section { margin-top:72px; }
+  .note { font-size:13px; color:var(--mute); border-left:3px solid var(--blue); padding:2px 0 2px 12px; margin:20px 0 0; max-width:640px; }
+  .small { font-size:13px; color:var(--mute); }
+
+  /* 3D scene, dark HUD */
+  #plant3d { position:relative; height:720px; margin-top:36px; width:min(1280px, calc(100vw - 48px)); margin-left:calc(50% - min(640px, 50vw - 24px)); background:radial-gradient(ellipse at 50% 35%,#16293a 0%,#0B141B 70%); overflow:hidden; touch-action:none; border-radius:4px; }
+  #plant3d canvas { display:block; width:100%; height:100%; cursor:grab; }
+  #plant3d .lbl { position:absolute; left:0; top:0; pointer-events:none; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.04em; background:rgba(11,20,27,.82); color:#DCE7EE; padding:2px 6px; white-space:nowrap; border:1px solid rgba(255,255,255,.14); }
+  #plant3d .lbl.dev { border-color:var(--blue); color:#fff; pointer-events:auto; cursor:pointer; }
+  #plant3d .lbl.dev:hover, #plant3d .lbl.dev.picked { background:var(--blue); }
+  #plant3d .lbl.hotl { background:#2B1B00; border-color:#F5A623; color:#FFD58A; }
+  #plant3d .tog { position:absolute; left:14px; top:14px; display:flex; border:1px solid rgba(255,255,255,.2); }
+  #plant3d .tog button { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding:9px 13px; border:0; background:rgba(11,20,27,.7); color:#9FB3C0; cursor:pointer; }
+  #plant3d .tog button.on { background:var(--blue); color:#fff; }
+  #alertCards { display:none; z-index:4; position:absolute; left:14px; bottom:14px; flex-direction:column; gap:6px; width:310px; }
+  #alertCards .ac { display:flex; align-items:baseline; gap:6px; } #alertCards .ac b { flex:1; margin:0 !important; } #alertCards .tot { background:rgba(11,20,27,.92); padding:8px 10px; color:#fff; font-family:"Space Grotesk",sans-serif; font-size:15px; font-weight:600; } #alertCards .tot span { color:#F5A623; }
+  #alertCards .ac { padding:7px 10px; } #alertCards .ac b { display:inline; font-size:13px; margin:0 0 0 6px; } #alertCards .ac span { display:inline; } #alertCards .ac em { flex:none; font-style:normal; font-family:"Space Grotesk",sans-serif; font-weight:600; color:#fff; } #alertCards .ac:hover { background:rgba(27,157,209,.25); }
+  #mInfo .find { background:rgba(255,255,255,.06); border-left:3px solid #F5A623; padding:8px 10px; margin:0 0 10px; font-size:12px; color:#DCE7EE; }
+  #mInfo .find span { display:block; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:2px; }
+  .ac { cursor:pointer; background:rgba(11,20,27,.92); border-left:3px solid #F5A623; padding:9px 12px; color:#DCE7EE; font-size:12px; line-height:1.4; }
+  .ac b { display:block; font-family:"Space Grotesk",sans-serif; font-size:13px; color:#fff; margin-bottom:1px; }
+  .ac span { font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#F5A623; }
+  #plant3d .legend { position:absolute; right:14px; bottom:12px; font-family:"IBM Plex Mono",monospace; font-size:11px; color:#9FB3C0; text-align:right; line-height:1.7; }
+  #mInfo { display:none; z-index:5; position:absolute; right:14px; top:14px; width:320px; max-height:calc(100% - 70px); overflow:auto; background:rgba(11,20,27,.94); border:1px solid rgba(255,255,255,.14); border-top:3px solid var(--blue); padding:14px 16px 12px; color:#DCE7EE; font-size:13px; line-height:1.45; }
+  #mInfo.on { display:block; }
+  #mInfo .k { font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); }
+  #mInfo h4 { font-family:"Space Grotesk",sans-serif; font-size:18px; color:#fff; margin:3px 0 2px; font-weight:600; }
+  #mInfo .where { color:#9FB3C0; font-size:12px; margin-bottom:10px; }
+  #mInfo ul { list-style:none; margin:0; padding:0; }
+  #mInfo li { border-top:1px solid rgba(255,255,255,.1); }
+  #mInfo li .row { display:flex; align-items:center; gap:8px; padding:9px 0; cursor:pointer; }
+  #mInfo li .row b { flex:1; color:#fff; font-weight:600; font-size:13px; }
+  #mInfo li .row:after { content:"+"; color:#6F8493; font-size:15px; width:12px; text-align:center; }
+  #mInfo li.open .row:after { content:"\2212"; }
+  #mInfo li .row b em { display:flex; gap:4px; flex-wrap:wrap; font-style:normal; margin-top:4px; font-weight:400; }
+  #mInfo .ch { text-transform:none !important; letter-spacing:0 !important; font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; padding:2px 5px; border:1px solid; white-space:nowrap; }
+  #mInfo .ch.v { color:#8FD0EA; border-color:rgba(143,208,234,.45); } #mInfo .ch.u { color:#B7A6FF; border-color:rgba(183,166,255,.45); }
+  #mInfo .ch.t { color:#FFC27A; border-color:rgba(255,194,122,.45); } #mInfo .ch.r { color:#C9D4DB; border-color:rgba(201,212,219,.35); }
+  #mInfo li p { display:none; margin:0 0 10px; font-size:12px; color:#AFC2CE; line-height:1.45; }
+  #mInfo li.open p { display:block; }
+  #mInfo li.hot .row b { color:#FFD58A; }
+  #mInfo li.hot .row b:before { content:"\25CF  "; color:#F5A623; }
+  #mInfo .foot { border-top:1px solid rgba(255,255,255,.14); padding-top:9px; font-size:12px; color:#DCE7EE; }
+  #mInfo .foot span { font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:#F5A623; margin-right:6px; }
+  #mInfo .std { font-size:11px; color:#7F95A3; margin-top:6px; }
+  #mInfo .val { margin:10px 0 0; padding:7px 10px; background:rgba(27,157,209,.12); border:1px solid rgba(27,157,209,.35); }
+  #mInfo .val b { font-family:"Space Grotesk",sans-serif; font-size:18px; color:#fff; line-height:1; margin-right:8px; }
+  #mInfo .val span { font-size:12px; color:#8FD0EA; }
+  #mInfo .val em { display:block; font-style:normal; font-size:11px; color:#9FB3C0; margin-top:3px; }
+  #mInfo .val em.pub { color:#DCE7EE; margin-top:2px; }
+  #mInfo .x { position:absolute; right:8px; top:6px; background:none; border:0; color:#9FB3C0; font-size:20px; line-height:1; cursor:pointer; padding:4px 6px; }
+  #plant3d .hint { position:absolute; left:50%; top:16px; transform:translateX(-50%); font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#DCE7EE; background:rgba(11,20,27,.7); border:1px solid rgba(27,157,209,.5); padding:7px 12px; pointer-events:none; transition:opacity .4s; white-space:nowrap; }
+  #plant3d .legend i { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--blue); margin-right:6px; }
+
+  /* tabs */
+  .tabs { display:flex; gap:0; border-bottom:1px solid var(--line); margin-top:22px; }
+  .tabs button { font-family:"Space Grotesk",sans-serif; font-size:16px; font-weight:600; padding:12px 22px; border:0; background:none; color:var(--mute); cursor:pointer; border-bottom:3px solid transparent; margin-bottom:-1px; }
+  .tabs button.on { color:var(--ink); border-bottom-color:var(--blue); }
+  .panel { display:none; grid-template-columns:repeat(3,1fr); gap:28px; padding:26px 0 4px; }
+  .panel.on { display:grid; }
+  .panel div span { display:block; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin-bottom:6px; }
+  .panel div p { font-size:15px; margin:0; }
+
+  /* findings */
+  .cases { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
+  .case { border:1px solid var(--line); padding:22px; scroll-margin-top:20px; } .case:target { border-color:var(--blue); box-shadow:0 0 0 2px var(--blue); }
+  .case h3 { margin:6px 0 14px; font-size:20px; }
+  .case dl { margin:0; }
+  .case dt { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin-top:12px; }
+  .case dd { margin:2px 0 0; font-size:15px; }
+
+  /* loop + stats */
+  .loop { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); margin-top:20px; }
+  .loop div { padding:18px; border-right:1px solid var(--line); }
+  .loop div:last-child { border-right:0; }
+  .loop b { font-family:"Space Grotesk",sans-serif; font-size:17px; display:block; }
+  .loop span { font-size:14px; color:var(--mute); }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); margin-top:20px; }
+  .kpis div { padding:6px 24px 6px 0; }
+  .kpis b { display:block; font-family:"Space Grotesk",sans-serif; font-size:54px; line-height:1; color:var(--blue); font-weight:600; }
+  .kpis span { display:block; margin-top:8px; font-size:15px; color:var(--mute); max-width:220px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin-top:18px; }
+  th,td { text-align:left; padding:12px 12px 12px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); font-weight:500; }
+  td.num { font-family:"IBM Plex Mono",monospace; white-space:nowrap; }
+  .cta { margin-top:72px; padding:34px; background:var(--night); color:#fff; }
+  .cta h3 { font-size:26px; margin-bottom:8px; }
+  .cta p { color:#B9C7D1; margin:0; max-width:560px; }
+  footer { margin-top:36px; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--mute); }
+  @media (max-width:760px){ h1{font-size:32px} .panel.on,.cases,.loop,.kpis{grid-template-columns:1fr} .loop div{border-right:0;border-bottom:1px solid var(--line)} #plant3d{height:420px;width:calc(100vw - 32px);margin-left:calc(50% - 50vw + 16px)} #alertCards{width:220px} .kpis b{font-size:42px} .tabs button{padding:10px 12px;font-size:14px} #plant3d .legend{display:none} #mInfo{left:10px;right:10px;top:58px;width:auto;max-height:calc(100% - 70px)} #plant3d .hint{top:auto;bottom:12px;font-size:10px} #plant3d.sel #alertCards{display:none !important} #alertCards .ac:nth-child(n+3){display:none} }
+  .three,.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:20px; }
+  .three span,.steps span { display:block; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin-bottom:6px; }
+  .three p,.steps p { font-size:15px; margin:0; }
+  .grid { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-left:1px solid var(--line); margin-top:20px; }
+  .m { padding:22px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .m h3 { font-size:19px; margin-bottom:10px; }
+  .m ul { list-style:none; margin:0; padding:0; font-size:15px; }
+  .m li { padding:5px 0; border-top:1px solid var(--line); }
+  .m li:first-child { border-top:0; padding-top:0; }
+  .kpis { grid-template-columns:repeat(2,1fr) !important; }
+  @media (max-width:760px){ .three,.steps,.grid{grid-template-columns:1fr} }
+  .sensor { display:flex; gap:40px; align-items:center; margin-top:20px; }
+  .sensor img { width:200px; height:auto; flex:none; }
+  .sig { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; flex:1; }
+  .sig b { font-family:"Space Grotesk",sans-serif; font-size:19px; display:block; margin-bottom:6px; color:var(--blue); }
+  .sig p { font-size:15px; margin:0; }
+  .specs { display:grid; grid-template-columns:1fr 1fr; gap:36px; margin-top:20px; }
+  .specs h3 { font-size:18px; margin-bottom:4px; }
+  .specs td { font-size:14px; padding:9px 12px 9px 0; }
+  .specs td:first-child { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); width:110px; }
+  @media (max-width:760px){ .sensor{flex-direction:column;align-items:flex-start} .sig,.specs{grid-template-columns:1fr} }
+  .sig-table td:first-child { font-weight:600; width:190px; }
+  .sig-table td { font-size:14px; }
+  .kpis.three { grid-template-columns:repeat(3,1fr) !important; }
+  .kpis.three b { font-size:44px; }
+  .bars { margin-top:14px; max-width:640px; }
+  .bars div { display:grid; grid-template-columns:150px 1fr 44px; align-items:center; gap:12px; margin:8px 0; font-size:14px; }
+  .bars span { color:var(--mute); }
+  .bars i { display:block; height:18px; background:var(--blue); }
+  .bars div:nth-child(1) i { background:#9FB3C0; }
+  .bars b { font-family:"IBM Plex Mono",monospace; font-weight:500; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:36px; margin:34px 0 14px; }
+  .two p { font-size:15px; margin:6px 0 0; }
+  a { color:var(--blue); }
+  @media (max-width:760px){ .two,.kpis.three{grid-template-columns:1fr !important} .bars div{grid-template-columns:110px 1fr 40px} .sig-table td:first-child{width:auto} }
+  .wins { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:18px; border-top:1px solid var(--line); border-left:1px solid var(--line); }
+  .wins div { padding:20px 18px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); display:flex; flex-direction:column; }
+  .wins b { font-family:"Space Grotesk",sans-serif; font-size:40px; line-height:1; color:var(--blue); font-weight:600; }
+  .wins b small { font-size:16px; color:var(--mute); font-weight:500; margin-left:2px; }
+  .wins h4 { font-family:"Space Grotesk",sans-serif; font-size:16px; margin:12px 0 6px; }
+  .wins p { font-size:14px; color:var(--mute); margin:0 0 12px; flex:1; }
+  .wins .src { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.04em; color:var(--mute); }
+  @media (max-width:900px){ .wins{grid-template-columns:1fr 1fr} }
+  @media (max-width:520px){ .wins{grid-template-columns:1fr} }
+  .quick { display:grid; grid-template-columns:repeat(5,1fr); margin-top:26px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .quick div { padding:14px 14px 14px 0; }
+  .quick b { display:block; font-family:"Space Grotesk",sans-serif; font-size:22px; font-weight:600; line-height:1.1; }
+  .quick span { display:block; font-size:13px; color:var(--mute); margin-top:3px; }
+  @media (max-width:760px){ .quick{grid-template-columns:1fr 1fr} .quick div:last-child{grid-column:span 2} }
+  .cta .btn { display:inline-block; margin-top:18px; background:var(--blue); color:#fff; text-decoration:none; font-weight:600; padding:12px 20px; }
+  .cta .btn:hover { background:#1585b3; }
+  .rel { display:grid; grid-template-columns:1.15fr 1fr; gap:36px; margin-top:24px; }
+  .rel-fig h3 { font-size:18px; margin-bottom:12px; }
+  .rel-fig svg { width:100%; height:auto; display:block; margin-bottom:12px; }
+  .rel-fig p { font-size:15px; }
+  .nh div { display:grid; grid-template-columns:140px 1fr 40px; align-items:center; gap:10px; margin:7px 0; font-size:13px; }
+  .nh span { color:var(--mute); font-family:"IBM Plex Mono",monospace; font-size:11px; }
+  .nh i { display:block; height:16px; background:#9FB3C0; min-width:3px; }
+  .nh i.r { background:var(--blue); }
+  .nh b { font-family:"IBM Plex Mono",monospace; font-weight:500; font-size:13px; }
+  .nh { margin-bottom:14px; }
+  .oee td.y { color:var(--ink); } .oee td.y:before { content:"● "; color:var(--blue); }
+  .oee td.p:before { content:"◐ "; color:var(--blue); } .oee td.n { color:var(--mute); } .oee td.n:before { content:"○ "; }
+  .pdca { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); margin-top:16px; }
+  .pdca div { padding:18px; border-right:1px solid var(--line); }
+  .pdca div:last-child { border-right:0; }
+  .pdca span { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); }
+  .pdca b { display:block; font-family:"Space Grotesk",sans-serif; font-size:17px; margin:4px 0 6px; }
+  .pdca p { font-size:14px; color:var(--mute); margin:0; }
+  @media (max-width:760px){ .rel,.pdca{grid-template-columns:1fr} .pdca div{border-right:0;border-bottom:1px solid var(--line)} .nh div{grid-template-columns:110px 1fr 36px} }
+  .quick { grid-template-columns:repeat(5,1fr); }
+  .quick div { display:grid; grid-template-columns:34px 1fr; column-gap:8px; align-items:center; }
+  .quick .ic { grid-row:span 2; margin:0; width:26px; height:26px; }
+  .quick b { font-size:19px; } .quick span { margin-top:0; }
+  .ic.big { width:40px; height:40px; stroke-width:1.5; }
+  .ic.u { stroke:#7B61FF; } .ic.t { stroke:#F28C28; }
+  .sig b { color:var(--ink); font-size:21px; } .sig p { color:var(--mute); }
+  .specs-d { margin-top:22px; border-top:1px solid var(--line); }
+  .specs-d summary { cursor:pointer; font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--blue); padding:14px 0; }
+  .wins p { font-size:14px; }
+  .tl { margin-top:26px; }
+  .tl-bar { height:10px; background:linear-gradient(90deg,#7B61FF 0%,#1B9DD1 35%,#F5A623 68%,#E5533D 100%); border-radius:5px; }
+  .tl-steps { display:grid; grid-template-columns:repeat(4,1fr); margin-top:-17px; }
+  .tl-steps div { text-align:center; padding:0 6px; }
+  .tl-steps .ic { width:44px; height:44px; padding:9px; margin:0 auto 10px; background:#fff; border:2px solid currentColor; border-radius:50%; box-sizing:border-box; stroke:currentColor; }
+  .tl-steps .s1 { color:#7B61FF; } .tl-steps .s2 { color:#1B9DD1; } .tl-steps .s3 { color:#F28C28; } .tl-steps .s4 { color:#E5533D; }
+  .tl-steps span { display:block; font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+  .tl-steps b { display:block; color:var(--ink); font-family:"Space Grotesk",sans-serif; font-size:17px; margin-top:4px; }
+  .tl-win { display:grid; grid-template-columns:repeat(4,1fr); margin-top:16px; text-align:center; font-size:14px; }
+  .tl-win .br { grid-column:1 / span 3; margin:0 12%; border:2px solid var(--blue); border-top:0; height:12px; position:relative; }
+  .tl-win .br span { position:absolute; left:50%; top:20px; transform:translateX(-50%); white-space:nowrap; color:var(--blue); font-weight:600; }
+  .tl-win .late span { display:block; color:#E5533D; padding-top:20px; font-size:13px; }
+  .flow { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:22px; }
+  .flow div { position:relative; text-align:center; padding:22px 12px; background:var(--soft); margin-right:18px; }
+  .flow div:last-child { margin-right:0; background:#E6F4FA; }
+  .flow div:not(:last-child):after { content:""; position:absolute; right:-14px; top:50%; border:9px solid transparent; border-left-color:var(--blue); transform:translate(50%,-50%); }
+  .flow .ic, .where-g .ic, .pay .ic { margin:0 auto 10px; }
+  .flow b, .where-g b, .pay b { display:block; font-family:"Space Grotesk",sans-serif; font-size:18px; }
+  .flow span, .where-g span, .pay span { display:block; font-size:14px; color:var(--mute); margin-top:4px; }
+  .where-g { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; margin-top:22px; }
+  .where-g div { text-align:center; padding:20px 8px; border:1px solid var(--line); }
+  .why { display:flex; gap:32px; align-items:center; margin-top:22px; }
+  .donut { position:relative; width:170px; flex:none; text-align:center; }
+  .donut .dc { display:block; font-size:13px; color:var(--mute); margin-top:8px; }
+  .donut svg { width:170px; height:170px; display:block; }
+  .donut div { position:absolute; left:0; right:0; top:0; height:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .donut b { font-family:"Space Grotesk",sans-serif; font-size:38px; color:var(--blue); line-height:1; }
+  .donut span { font-size:12px; color:var(--mute); margin-top:4px; }
+  .why-t { font-size:21px; font-family:"Space Grotesk",sans-serif; max-width:460px; line-height:1.3; }
+  .why-t small { display:block; margin-top:10px; font-family:Inter,sans-serif; font-size:12px; color:var(--mute); }
+  .pay { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:30px; }
+  .pay div { text-align:center; padding:22px 12px; background:var(--soft); }
+  .cycle { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:24px; flex-wrap:wrap; }
+  .cycle div { border:1px solid var(--blue); padding:10px 16px; font-family:"Space Grotesk",sans-serif; font-weight:600; border-radius:24px; }
+  .cycle div b { display:inline-block; width:20px; height:20px; line-height:20px; text-align:center; background:var(--blue); color:#fff; border-radius:50%; font-size:12px; margin-right:8px; }
+  .cycle i { color:var(--blue); font-style:normal; }
+  @media (max-width:760px){
+    .where-g { grid-template-columns:repeat(2,1fr); } .flow,.pay { grid-template-columns:1fr; } .flow div { margin:0 0 16px; }
+    .flow div:not(:last-child):after { right:50%; top:auto; bottom:-16px; border-left-color:transparent; border-top-color:var(--blue); transform:translate(50%,50%); }
+    .tl-steps b { font-size:14px; } .tl-steps .ic { width:38px; height:38px; padding:7px; }
+    .why { flex-direction:column; text-align:center; } .why-t { font-size:18px; }
+    .quick { grid-template-columns:1fr 1fr; } .quick div:last-child { grid-column:span 2; }
+    .flow { grid-template-columns:1fr 1fr !important; gap:8px; } .flow div { margin:0 !important; padding:14px 8px; } .flow div:after { display:none; } .flow span { font-size:12px; }
+    .pay { grid-template-columns:repeat(3,1fr); gap:8px; } .pay div { padding:14px 6px; } .pay b { font-size:14px; } .pay span { display:none; }
+    .kpis.three { grid-template-columns:repeat(3,1fr) !important; } .kpis.three div { padding:0 6px 0 0; } .kpis.three b { font-size:26px !important; } .kpis.three span { font-size:10px; }
+  }
+  .ic { width:30px; height:30px; stroke:var(--blue); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; display:block; margin-bottom:10px; }
+  .h-ic { display:flex; align-items:center; gap:10px; }
+  .h-ic .ic { width:24px; height:24px; margin:0; }
+  .topbar { display:flex; justify-content:space-between; font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:28px; }
+  .topbar a { color:var(--mute); text-decoration:none; }
+  .topbar a:hover { color:var(--blue); }
+
+  .case .src { font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--mute); margin:14px 0 0; }
+  .case dd b { color:var(--ink); }
+  .case table.mini { margin-top:6px; } .case table.mini td { padding:5px 8px 5px 0; font-size:14px; }
+  tr.tot td { font-weight:600; border-top:2px solid var(--ink); }
+  .roi { margin-top:30px; border:1px solid var(--line); padding:22px; }
+  .roi h3 { font-size:19px; } .roi td.num { font-family:"Space Grotesk",sans-serif; font-size:17px; font-weight:600; color:var(--blue); }
+  .roi tr.tot td.num { font-size:22px; }
+  @media (max-width:760px){ .roi { padding:16px; } .roi td.small { display:none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><a href="water-utility-pump-stations.html">&larr; Pump stations</a><a href="index.html">All case studies</a></div>
+  <div class="label">Case studies</div>
+  <h1>The full results</h1>
+  <p class="lede">What wireless pump and motor monitoring has delivered for water utilities and industry, in detail.</p>
+  <section>
+    <div class="label">Water and wastewater utilities</div>
+    <h2>The full case studies</h2>
+    <div class="cases">
+      <div class="case" id="tampa"><div class="label">Florida &middot; wastewater</div><h3>City of Tampa: a $500 fix instead of a $175K rebuild</h3><dl>
+        <dt>The system</dt><dd>About 224 pump stations and 8 major stations feeding a 96 MGD plant, serving about 100,000 accounts.</dd>
+        <dt>What they did</dt><dd>Put continuous vibration monitoring, wired into SCADA, on a 700 HP pump and motor. One sensor on the pump and one on the motor, with alarm and shutdown levels.</dd>
+        <dt>What it caught</dt><dd>Rising vibration, including cavitation during early-morning low flow, which can escalate fast.</dd>
+        <dt>Result</dt><dd>Repairs made for <b>under $500</b>, protecting a pump and motor that can cost <b>up to $175,000</b> to repair after a catastrophic failure, or up to $450,000 to replace. A second failure elsewhere, about $160,000, made the case to roll monitoring out to every major station.</dd>
+        <dt>Return</dt><dd>One catch paid for the trial many times over.</dd>
+      </dl><p class="src">Pumps &amp; Systems, 2008</p></div>
+
+      <div class="case" id="california"><div class="label">California &middot; drinking water</div><h3>A California water utility: 3 weeks instead of 6&ndash;12 months</h3><dl>
+        <dt>The system</dt><dd>A utility serving more than one million people that was losing <b>5 to 25 motor-pumps a year</b> to failures.</dd>
+        <dt>What they did</dt><dd>Moved its critical motor-pumps from run-to-failure to online vibration and motor electrical monitoring.</dd>
+        <dt>What it caught</dt><dd>A developing bearing fault on a motor-pump, before the motor itself was damaged.</dd>
+        <dt>Result</dt><dd>Only the bearings were replaced: <b>$16,000 saved</b> on that job and a <b>three-week repair</b> instead of a 6&ndash;12 month wait for a new motor. Nearly <b>$29,000</b> saved overall in the reported period.</dd>
+      </dl><p class="src">Published case study; Water &amp; Wastes Digest</p></div>
+
+      <div class="case" id="tarrant"><div class="label">Texas &middot; water supply</div><h3>Tarrant Regional Water District: 20% lower emergency maintenance</h3><dl>
+        <dt>The system</dt><dd>Six pumping stations over 150 square miles supplying water to more than two million people around Fort Worth. Demand had pushed output from 50% to 80% of capacity, so there was little standby left.</dd>
+        <dt>Before</dt><dd>A technician drove to each remote station once a month. If a pump wasn&rsquo;t running that day, no data was collected.</dd>
+        <dt>What they did</dt><dd>Online vibration monitoring on the big pumps, integrated into SCADA, so operators see vibration alarms next to pressure and flow.</dd>
+        <dt>Result</dt><dd><b>Emergency maintenance cost down 20%.</b> Staff needed for future stations cut 50%. Unplanned critical failures minimized. Pump and motor defects caught <b>four times</b> during factory acceptance tests and sent back under warranty.</dd>
+        <dt>In their words</dt><dd>&ldquo;There&rsquo;s no way we would ever build a new station without a system.&rdquo; &mdash; SCADA Operations Manager</dd>
+      </dl><p class="src">Published case study, 2019</p></div>
+
+      <div class="case" id="hamilton"><div class="label">Water and wastewater</div><h3>Hamilton City: half the machine faults</h3><dl>
+        <dt>The system</dt><dd>A city water and wastewater network. Aeration blower motors at its wastewater plant had suffered bearing failures within months of commissioning.</dd>
+        <dt>What they did</dt><dd>Found the root cause, then built a vibration program across water supply and wastewater: <b>128 machines</b> on routine monitoring.</dd>
+        <dt>Result</dt><dd><b>50% fewer machine faults.</b> Major service intervals stretched by 50%. <b>$30,000 a year</b> saved on overhauls.</dd>
+      </dl><p class="src">Published case study</p></div>
+
+      <div class="case" id="altoona"><div class="label">Pennsylvania &middot; wastewater</div><h3>Altoona Water Authority: $14,904 in the first 30 days</h3><dl>
+        <dt>What they did</dt><dd>A $199 real-time monitoring pilot on a critical dryer motor.</dd>
+        <dt>What it caught</dt><dd>A sudden spike in vibration. The cause: during routine greasing, crews were removing the motor&rsquo;s case vent plug instead of the bearing&rsquo;s grease drain, packing the bearing with grease.</dd>
+        <dt>What they did next</dt><dd>Removed the excess grease, watched the readings return to normal, and fixed the greasing procedure.</dd>
+        <dt>Result</dt><dd><b>$14,904 saved in 30 days</b>, a replacement motor with an <b>8&ndash;10 week lead time</b> avoided, and up to two weeks of cleanout avoided. <b>About 75&times; the cost of the pilot.</b></dd>
+      </dl><p class="src">Published case study</p></div>
+
+      <div class="case" id="lift-station"><div class="label">Texas &middot; lift station</div><h3>Submersible lift station pumps: rags cleared before damage</h3><dl>
+        <dt>The problem</dt><dd>Rags kept clogging the submersible pumps, causing cavitation and vibration that damaged pumps and parts. Each repair cost <b>$18,000 to $35,000</b>.</dd>
+        <dt>What they did</dt><dd>Mounted wireless vibration sensors on the discharge piping, above ground, with automatic email alerts.</dd>
+        <dt>Result</dt><dd>Crews got a warning as each suction began to clog and cleared the rags before serious damage. No more pulling and rebuilding pumps for it.</dd>
+      </dl><p class="src">Published case study, 2023</p></div>
+
+      <div class="case" id="fairfield"><div class="label">Ohio &middot; drinking water</div><h3>City of Fairfield: loose bolts on a critical station</h3><dl>
+        <dt>The system</dt><dd>A 5.1 MGD water system serving 44,000 people.</dd>
+        <dt>What it caught</dt><dd>&ldquo;Severe mechanical looseness&rdquo; on a pump at a pumping station critical to the city. Most of the pump&rsquo;s bearing flange and support bolts were very loose, and the coupling was short of grease.</dd>
+        <dt>Result</dt><dd>Bolts tightened and coupling serviced in a routine visit, then verified with follow-up readings, before it turned into a failure.</dd>
+      </dl><p class="src">WaterWorld, 2012</p></div>
+
+      <div class="case" id="pump-scale"><div class="label">Hard water &middot; pumps</div><h3>Scale on a critical pump: $116,800 saved</h3><dl>
+        <dt>The problem</dt><dd>A critical pump handling mineral-heavy water tripped its breaker. Motor current was at 200% of normal and discharge pressure was up 30%. The plan was to replace the pump.</dd>
+        <dt>What it caught</dt><dd>The vibration showed a spike at vane-pass frequency: the impeller vanes were rubbing on calcium scale on the casing.</dd>
+        <dt>What they did</dt><dd>An acid flush, without removing the pump. Current, pressure and vibration all returned to normal.</dd>
+        <dt>Result</dt><dd><b>$116,800 avoided</b>: about $60,000 for a new pump, 16 hours of downtime worth more than $50,000, and $6,000 of labor.</dd>
+      </dl><p class="src">Published case study, 2025</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="label">Other industries</div>
+    <h2>The same results at larger scale</h2>
+    <div class="cases">
+      <div class="case" id="five-plants"><div class="label">Building products &middot; 5 plants</div><h3>$661,500 in the first 12 months</h3><dl>
+        <dt>The rollout</dt><dd>A six-month trial at one plant, then more than <b>2,500 wireless sensors</b> across five North American plants, on pumps, motors, fans, gearboxes and spindles.</dd>
+        <dt>Saves in year one</dt><dd><table class="mini">
+          <tr><td>Motor bearing problem</td><td class="num">$32,300</td></tr>
+          <tr><td>Dryer gearbox, fire avoided</td><td class="num">$73,400</td></tr>
+          <tr><td>Spindle reliability</td><td class="num">$213,300</td></tr>
+          <tr><td>Fan bearing problem</td><td class="num">$116,300</td></tr>
+          <tr><td>Hydraulic pump vane-pass</td><td class="num">$9,700</td></tr>
+          <tr><td>Fan lubrication and bearing</td><td class="num">$99,700</td></tr>
+          <tr><td>Pump scale (calcification)</td><td class="num">$116,800</td></tr>
+          <tr class="tot"><td>Total</td><td class="num">$661,500</td></tr></table></dd>
+        <dt>Also</dt><dd>Catastrophic spindle failures went from <b>8 a year to zero</b>. At one plant, reliability rose 3.5%, worth <b>$1.44M a year</b>, with 23% more throughput and 66% lower maintenance cost on key parts. Some single catches returned <b>200%</b> of their cost.</dd>
+      </dl><p class="src">Published case study, 2025</p></div>
+
+      <div class="case" id="frito-lay"><div class="label">Snack food &middot; 38 plants</div><h3>Frito-Lay: about 4,500 hours of downtime avoided</h3><dl>
+        <dt>The rollout</dt><dd>A pilot in four plants, then 36 sites in the US and Canada and two in the UK.</dd>
+        <dt>Result</dt><dd>About <b>900 unplanned downtime events</b> headed off and an estimated <b>4,500 hours</b> of unplanned downtime avoided. The Coventry, UK plant alone avoided 650,000+ in costs and 65+ hours of downtime.</dd>
+        <dt>In their words</dt><dd>&ldquo;We used to run our equipment to destruction or until the line came down.&rdquo; &mdash; Condition Monitoring Specialist</dd>
+      </dl><p class="src">Published customer results, 2024</p></div>
+
+      <div class="case" id="colgate"><div class="label">Consumer goods</div><h3>Colgate-Palmolive: one catch saved 192 hours</h3><dl>
+        <dt>What it caught</dt><dd>Rising temperature on a tube-maker motor drive, traced to a fault in the motor&rsquo;s water cooling.</dd>
+        <dt>Result</dt><dd>Fixed before the drive failed: <b>192 hours</b> of downtime and 2.8 million tubes of output protected, plus <b>$39,000</b> in motor and conversion costs avoided. At its Hill&rsquo;s pet food business, savings paid for the full annual program across <b>six plants in four months</b>.</dd>
+      </dl><p class="src">Automation World, 2021</p></div>
+
+      <div class="case" id="food-biochem"><div class="label">Food and biochemicals</div><h3>17 faults found in year one, 144 hours saved</h3><dl>
+        <dt>The rollout</dt><dd>50 wireless sensors on pumps (including a 250 kW vertical cooling-water pump), cooling tower fans, agitator gearboxes and chiller compressors.</dd>
+        <dt>Result</dt><dd><b>17 faults</b> found in the first year, 5 of them serious. <b>144 hours</b> (six days) of unplanned downtime prevented a year and <b>&euro;30,000</b> saved.</dd>
+      </dl><p class="src">Published case study, 2022</p></div>
+
+      <div class="case" id="pump-systems"><div class="label">Industrial plants &middot; pumps</div><h3>Hundreds of sensors on central pump systems</h3><dl>
+        <dt>The rollout</dt><dd>150 sensors on the pumps of 14 central supply systems at one plant, 200 on the motors, pumps and couplings of 17 systems at another, and 100 on 38 machines at a third.</dd>
+        <dt>Result</dt><dd>Net savings after equipment cost of <b>&euro;18,161</b>, <b>&euro;17,953</b> and <b>&euro;49,152</b> a year, assuming only one avoided breakdown a year at each.</dd>
+      </dl><p class="src">Published case study</p></div>
+
+      <div class="case" id="port-cranes"><div class="label">Ports &middot; crane fleet</div><h3>150%+ return in the first year</h3><dl>
+        <dt>The rollout</dt><dd>Wireless vibration and temperature sensors on a container port&rsquo;s cranes, starting with a pilot on the most critical machines.</dd>
+        <dt>Result</dt><dd><b>30% less unscheduled downtime</b>, <b>25% lower maintenance cost</b>, 15% higher operating efficiency and <b>more than 150% ROI in the first year</b>.</dd>
+      </dl><p class="src">Published case study</p></div>
+    </div>
+    <p class="small" style="margin-top:14px">Results as published by the operators named. Dollar figures are as reported.</p>
+  </section>
+  <div class="cta">
+    <h3>Want this on your pump stations?</h3>
+    <p>Start with the pumps you can&rsquo;t afford to lose. We size the first stations and the payback with you.</p>
+    <a class="btn" href="mailto:info@aquamesh.ai?subject=Pump%20station%20monitoring">Book a demo</a>
+  </div>
+  <footer>AquaMesh · aquamesh.ai · Results as published by the operators named.</footer>
+</div>
+</body>
+</html>
