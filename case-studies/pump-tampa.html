@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>City of Tampa: a $500 fix instead of a $175K rebuild | AquaMesh</title>
-<meta name="description" content="City of Tampa: a $500 fix instead of a $175K rebuild. $175K repair avoided." />
+<title>City of Tampa: a $500 fix instead of a $175,000 rebuild | AquaMesh</title>
+<meta name="description" content="Tampa’s wastewater department put continuous vibration monitoring on one of its largest pumps as a trial. It caught a developing problem that was fixed for" />
 <link rel="canonical" href="https://aquamesh.ai/case-studies/pump-tampa.html" />
-<meta property="og:title" content="City of Tampa: a $500 fix instead of a $175K rebuild" />
+<meta property="og:title" content="City of Tampa: a $500 fix instead of a $175,000 rebuild" />
 <meta property="og:image" content="https://aquamesh.ai/assets/case-studies/pumps/tampa.jpg" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -30,9 +30,22 @@
   .stats div { padding:22px 18px 22px 0; }
   .stats b { display:block; font-family:"Space Grotesk",sans-serif; font-size:52px; line-height:1; color:var(--blue); font-weight:600; }
   .stats span { display:block; margin-top:8px; font-size:15px; color:var(--mute); }
-  .story { display:grid; grid-template-columns:1fr 1fr; gap:26px 40px; margin-top:36px; }
-  .blk h3 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 6px; font-weight:500; }
-  .blk p { font-size:18px; margin:0; line-height:1.45; }
+  .lede { font-size:22px; line-height:1.45; margin:34px 0 0; max-width:860px; }
+  .body { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:56px; margin-top:40px; align-items:start; }
+  article section { margin-bottom:30px; }
+  article h2 { font-family:"Space Grotesk",sans-serif; font-size:24px; margin:0 0 10px; font-weight:600; }
+  article p { font-size:17px; line-height:1.65; margin:0 0 14px; color:#24343F; }
+  aside { position:sticky; top:24px; background:var(--soft); padding:22px 22px 8px; border-top:3px solid var(--blue); }
+  aside h3 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 12px; font-weight:500; }
+  dl { margin:0; } dt { font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
+  dd { margin:2px 0 14px; font-size:15px; font-weight:500; }
+  table.mini { width:100%; border-collapse:collapse; font-size:16px; margin:4px 0 14px; }
+  table.mini td { padding:10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.mini td.num { text-align:right; font-family:"IBM Plex Mono",monospace; white-space:nowrap; padding-left:16px; }
+  table.mini tr.tot td { font-weight:600; border-bottom:0; border-top:2px solid var(--ink); color:var(--blue); }
+  .take { margin-top:36px; padding:26px 28px; border:1px solid var(--line); border-left:4px solid var(--blue); }
+  .take h2 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 8px; font-weight:500; }
+  .take p { font-size:19px; line-height:1.5; margin:0; }
   blockquote { margin:40px 0 0; padding:22px 26px; background:var(--soft); border-left:4px solid var(--blue); font-family:"Space Grotesk",sans-serif; font-size:24px; line-height:1.3; }
   cite { display:block; margin-top:10px; font-family:Inter,sans-serif; font-style:normal; font-size:14px; color:var(--mute); }
   .src { margin-top:28px; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--mute); }
@@ -49,21 +62,21 @@
   @media (max-width:760px) {
     .hero { height:360px; border-radius:0; } .hero .txt { left:18px; right:18px; bottom:18px; } h1 { font-size:28px; }
     .stats { grid-template-columns:1fr 1fr 1fr; } .stats b { font-size:28px; } .stats span { font-size:12px; }
-    .story { grid-template-columns:1fr; } .blk p { font-size:16px; } blockquote { font-size:19px; }
+    .body { grid-template-columns:1fr; gap:28px; } aside { position:static; order:-1; } .lede { font-size:18px; } blockquote { font-size:19px; }
   }
 </style>
 </head>
 <body>
 <div class="top"><a href="water-utility-pump-stations.html">&larr; Pump stations</a><a href="water-utility-pump-stations-results.html">All 14 case studies</a></div>
-<div class="hero"><img src="../assets/case-studies/pumps/tampa.jpg" alt=""><div class="txt"><div class="kick">Florida · Wastewater</div><h1>City of Tampa: a $500 fix instead of a $175K rebuild</h1></div></div>
-<div class="credit">Photo: joiseyshowaa, <a href="https://commons.wikimedia.org/wiki/File:Tampa_Skyline_from_the_River.jpg">CC BY-SA 2.0</a>. Representative image.</div>
+<div class="hero"><img src="../assets/case-studies/pumps/tampa.jpg" alt=""><div class="txt"><div class="kick">Florida · Wastewater</div><h1>City of Tampa: a $500 fix instead of a $175,000 rebuild</h1></div></div>
+<div class="credit">Photo: joiseyshowaa, <a href="https://commons.wikimedia.org/wiki/File:Tampa_Skyline_from_the_River.jpg">CC BY-SA 2.0</a>.</div>
 <div class="wrap">
-  <div class="stats"><div><b>$175K</b><span>repair avoided</span></div><div><b>&lt;$500</b><span>cost of the early fix</span></div><div><b>350×</b><span>return on one catch</span></div></div>
-  <div class="story"><div class="blk"><h3>The system</h3><p>224 pump stations and 8 major stations feeding a 96 MGD plant.</p></div><div class="blk"><h3>What they did</h3><p>Continuous vibration sensors on a 700 HP pump and motor, alarms straight into SCADA.</p></div><div class="blk"><h3>What it caught</h3><p>Rising vibration and cavitation during early-morning low flow.</p></div><div class="blk"><h3>Result</h3><p>Fixed for under $500. A failed unit this size can cost $175K to repair or $450K to replace. The city then rolled monitoring out to every major station.</p></div></div>
-  
-  <div class="src">Source: Pumps &amp; Systems, 2008. Results as published by the operator.</div>
+  <p class="lede">Tampa’s wastewater department put continuous vibration monitoring on one of its largest pumps as a trial. It caught a developing problem that was fixed for less than $500, on a pump and motor that can cost up to $175,000 to repair after a catastrophic failure. The result convinced the city to plan monitoring for every major pump station.</p>
+  <div class="stats"><div><b>$175K</b><span>repair avoided</span></div><div><b>&lt;$500</b><span>cost of the early fix</span></div><div><b>~$2.5K</b><span>monitoring cost per pump set</span></div></div>
+  <div class="body"><article><section><h2>Background</h2><p>Tampa’s wastewater plant treats an average of 60 million gallons a day for about 100,000 accounts. Flow arrives through roughly 224 pump stations, eight of them major stations that move most of the city’s sewage. One lift station alone handles about 35 MGD.</p><p>At stations this size, the pumps and motors are expensive and slow to replace. A new pump motor can cost as much as $450,000. Repairing an existing unit after a catastrophic failure can approach $175,000.</p></section><section><h2>The challenge</h2><p>The city had already paid for big failures. The repair of an 800 HP motor was estimated at $175,000, and a second pump motor failure cost about $160,000. Both had come without warning, so crews could only react.</p></section><section><h2>What they did</h2><p>The department trialed continuous vibration monitoring on a 700 HP pump and motor at a major station. One sensor went on the pump and one on the motor. Readings fed the station’s SCADA system as standard 4–20 mA signals, so operators saw vibration next to the rest of the station data.</p><p>Normal vibration on the set ran around 0.2 in/s. The team set an alarm at 0.35 in/s and a shutdown level at 0.65 in/s, each with a short time delay so a brief spike would not trip the pump. A two-channel system cost about $2,500.</p></section><section><h2>What it caught</h2><p>The trial picked up rising vibration on the pump. The team also saw signs of cavitation in the early-morning hours, when flow into the station drops. Cavitation can escalate quickly and erode an impeller.</p></section><section><h2>Results</h2><p>The problem was found and repaired for less than $500, before it could damage the pump and motor. Set against a possible $175,000 repair, one early catch paid for the trial many times over.</p><p>The city outfitted its first lift station in 2006 and planned to add monitors to every major pump station within two years.</p></section><div class="take"><h2>What it means for a water utility</h2><p>Big pumps rarely fail without warning; they fail without anyone watching. A sensor that costs a few thousand dollars can protect a pump and motor worth hundreds of thousands, and it plugs into the SCADA you already run.</p></div></article><aside><h3>Key facts</h3><dl><dt>Operator</dt><dd>City of Tampa Wastewater Department</dd><dt>Plant</dt><dd>96 MGD permitted, 60 MGD average</dd><dt>Customers</dt><dd>About 100,000 accounts</dd><dt>Pump stations</dt><dd>About 224, including 8 major stations</dd><dt>Asset monitored</dt><dd>700 HP pump and motor</dd><dt>Monitoring</dt><dd>Continuous vibration, wired into SCADA</dd><dt>Published</dt><dd>2008</dd></dl></aside></div>
+  <div class="src">Source: Pumps &amp; Systems, August 2008. Results as published by the operator.</div>
   <div class="cta"><div><h3>Want this on your pump stations?</h3><p>See the ROI for your system in a minute.</p></div><div><a class="btn ghost" href="water-utility-pump-stations.html#roiCalc">ROI calculator</a><a class="btn" href="mailto:info@aquamesh.ai?subject=Pump%20station%20monitoring">Book a demo</a></div></div>
-  <div class="nav"><a href="pump-port-cranes.html"><span>&larr; Previous</span><b>150%+ return in the first year</b></a><a class="nx" href="pump-california.html"><span>Next &rarr;</span><b>Bearings in 3 weeks, not a motor in 6–12 months</b></a></div>
+  <div class="nav"><a href="pump-port-cranes.html"><span>&larr; Previous</span><b>Container port: 150%+ return in the first year</b></a><a class="nx" href="pump-california.html"><span>Next &rarr;</span><b>A California water utility: bearings in 3 weeks, not a motor in 6–12 months</b></a></div>
 </div>
 </body>
 </html>

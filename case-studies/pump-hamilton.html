@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hamilton City: half the machine faults | AquaMesh</title>
-<meta name="description" content="Hamilton City: half the machine faults. −50% machine faults." />
+<title>Hamilton City: half the machine faults across water and wastewater | AquaMesh</title>
+<meta name="description" content="After its new aeration blowers lost motor bearings within months of start-up, Hamilton City Council fixed the root cause and then built a vibration program" />
 <link rel="canonical" href="https://aquamesh.ai/case-studies/pump-hamilton.html" />
-<meta property="og:title" content="Hamilton City: half the machine faults" />
+<meta property="og:title" content="Hamilton City: half the machine faults across water and wastewater" />
 <meta property="og:image" content="https://aquamesh.ai/assets/case-studies/pumps/hamilton.jpg" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -30,9 +30,22 @@
   .stats div { padding:22px 18px 22px 0; }
   .stats b { display:block; font-family:"Space Grotesk",sans-serif; font-size:52px; line-height:1; color:var(--blue); font-weight:600; }
   .stats span { display:block; margin-top:8px; font-size:15px; color:var(--mute); }
-  .story { display:grid; grid-template-columns:1fr 1fr; gap:26px 40px; margin-top:36px; }
-  .blk h3 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 6px; font-weight:500; }
-  .blk p { font-size:18px; margin:0; line-height:1.45; }
+  .lede { font-size:22px; line-height:1.45; margin:34px 0 0; max-width:860px; }
+  .body { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:56px; margin-top:40px; align-items:start; }
+  article section { margin-bottom:30px; }
+  article h2 { font-family:"Space Grotesk",sans-serif; font-size:24px; margin:0 0 10px; font-weight:600; }
+  article p { font-size:17px; line-height:1.65; margin:0 0 14px; color:#24343F; }
+  aside { position:sticky; top:24px; background:var(--soft); padding:22px 22px 8px; border-top:3px solid var(--blue); }
+  aside h3 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 12px; font-weight:500; }
+  dl { margin:0; } dt { font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
+  dd { margin:2px 0 14px; font-size:15px; font-weight:500; }
+  table.mini { width:100%; border-collapse:collapse; font-size:16px; margin:4px 0 14px; }
+  table.mini td { padding:10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.mini td.num { text-align:right; font-family:"IBM Plex Mono",monospace; white-space:nowrap; padding-left:16px; }
+  table.mini tr.tot td { font-weight:600; border-bottom:0; border-top:2px solid var(--ink); color:var(--blue); }
+  .take { margin-top:36px; padding:26px 28px; border:1px solid var(--line); border-left:4px solid var(--blue); }
+  .take h2 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 8px; font-weight:500; }
+  .take p { font-size:19px; line-height:1.5; margin:0; }
   blockquote { margin:40px 0 0; padding:22px 26px; background:var(--soft); border-left:4px solid var(--blue); font-family:"Space Grotesk",sans-serif; font-size:24px; line-height:1.3; }
   cite { display:block; margin-top:10px; font-family:Inter,sans-serif; font-style:normal; font-size:14px; color:var(--mute); }
   .src { margin-top:28px; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--mute); }
@@ -49,21 +62,21 @@
   @media (max-width:760px) {
     .hero { height:360px; border-radius:0; } .hero .txt { left:18px; right:18px; bottom:18px; } h1 { font-size:28px; }
     .stats { grid-template-columns:1fr 1fr 1fr; } .stats b { font-size:28px; } .stats span { font-size:12px; }
-    .story { grid-template-columns:1fr; } .blk p { font-size:16px; } blockquote { font-size:19px; }
+    .body { grid-template-columns:1fr; gap:28px; } aside { position:static; order:-1; } .lede { font-size:18px; } blockquote { font-size:19px; }
   }
 </style>
 </head>
 <body>
 <div class="top"><a href="water-utility-pump-stations.html">&larr; Pump stations</a><a href="water-utility-pump-stations-results.html">All 14 case studies</a></div>
-<div class="hero"><img src="../assets/case-studies/pumps/hamilton.jpg" alt=""><div class="txt"><div class="kick">New Zealand · Water and wastewater</div><h1>Hamilton City: half the machine faults</h1></div></div>
-<div class="credit">Photo: Umedha Hettigoda, <a href="https://commons.wikimedia.org/wiki/File:Waikato_River,_Hamilton_city,_New_Zealand_(8162680016).jpg">CC BY-SA 2.0</a>. Representative image.</div>
+<div class="hero"><img src="../assets/case-studies/pumps/hamilton.jpg" alt=""><div class="txt"><div class="kick">New Zealand · Water and wastewater</div><h1>Hamilton City: half the machine faults across water and wastewater</h1></div></div>
+<div class="credit">Photo: Umedha Hettigoda, <a href="https://commons.wikimedia.org/wiki/File:Waikato_River,_Hamilton_city,_New_Zealand_(8162680016).jpg">CC BY-SA 2.0</a>.</div>
 <div class="wrap">
+  <p class="lede">After its new aeration blowers lost motor bearings within months of start-up, Hamilton City Council fixed the root cause and then built a vibration program across its whole water and wastewater network. With 128 machines under routine monitoring, machine faults fell by half and the council saves $30,000 a year on overhauls.</p>
   <div class="stats"><div><b>−50%</b><span>machine faults</span></div><div><b>+50%</b><span>longer service intervals</span></div><div><b>$30K</b><span>saved a year on overhauls</span></div></div>
-  <div class="story"><div class="blk"><h3>The problem</h3><p>Aeration blower motors failed their bearings within months of commissioning.</p></div><div class="blk"><h3>What they did</h3><p>Fixed the root cause, then put 128 water and wastewater machines on vibration monitoring.</p></div><div class="blk"><h3>What it caught</h3><p>Developing faults across pumps, blowers and motors, before they failed.</p></div><div class="blk"><h3>Result</h3><p>Half the machine faults, major services stretched 50%, and $30,000 a year saved on overhauls.</p></div></div>
-  
+  <div class="body"><article><section><h2>Background</h2><p>Hamilton’s wastewater plant commissioned new aeration blowers in 2002. Within a few months, several of the blower motors had suffered bearing failures.</p></section><section><h2>What they did</h2><p>Vibration analysis traced the failures to their root cause, and corrective actions were put in place. The council then widened the effort into a vibration program across its water supply and wastewater infrastructure.</p><p>The program now covers routine vibration analysis of 128 machines, from pumps to blowers and their motors.</p></section><section><h2>Results</h2><p>Machine faults fell by 50%. Because the equipment became more reliable, the council stretched its major service intervals by 50%, which saves about $30,000 a year in overhaul and maintenance costs.</p></section><div class="take"><h2>What it means for a water utility</h2><p>A single bad start-up can be the push to monitor everything. Once a utility watches its machines routinely, faults drop and planned overhauls can be spaced further apart.</p></div></article><aside><h3>Key facts</h3><dl><dt>Operator</dt><dd>Hamilton City Council</dd><dt>Scope</dt><dd>Water supply and wastewater</dd><dt>Machines monitored</dt><dd>128</dd><dt>Trigger</dt><dd>Blower motor bearing failures after 2002 start-up</dd><dt>Monitoring</dt><dd>Routine vibration analysis</dd></dl></aside></div>
   <div class="src">Source: Published case study. Results as published by the operator.</div>
   <div class="cta"><div><h3>Want this on your pump stations?</h3><p>See the ROI for your system in a minute.</p></div><div><a class="btn ghost" href="water-utility-pump-stations.html#roiCalc">ROI calculator</a><a class="btn" href="mailto:info@aquamesh.ai?subject=Pump%20station%20monitoring">Book a demo</a></div></div>
-  <div class="nav"><a href="pump-tarrant.html"><span>&larr; Previous</span><b>Tarrant Regional Water District: 20% lower emergency maintenance</b></a><a class="nx" href="pump-altoona.html"><span>Next &rarr;</span><b>Altoona Water Authority: $14,904 in the first 30 days</b></a></div>
+  <div class="nav"><a href="pump-tarrant.html"><span>&larr; Previous</span><b>Tarrant Regional Water District: 20% lower emergency maintenance</b></a><a class="nx" href="pump-altoona.html"><span>Next &rarr;</span><b>Altoona Water Authority: $14,904 saved in the first 30 days</b></a></div>
 </div>
 </body>
 </html>

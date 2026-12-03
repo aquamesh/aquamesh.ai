@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>City of Fairfield: loose bolts found before a failure | AquaMesh</title>
-<meta name="description" content="City of Fairfield: loose bolts found before a failure. 44K people served." />
+<title>City of Fairfield: loose bolts found on a critical pump station | AquaMesh</title>
+<meta name="description" content="Fairfield, Ohio added vibration analysis to the care of its water system. The first readings on a pump at a station critical to the city found severe mecha" />
 <link rel="canonical" href="https://aquamesh.ai/case-studies/pump-fairfield.html" />
-<meta property="og:title" content="City of Fairfield: loose bolts found before a failure" />
+<meta property="og:title" content="City of Fairfield: loose bolts found on a critical pump station" />
 <meta property="og:image" content="https://aquamesh.ai/assets/case-studies/pumps/fairfield.jpg" />
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -30,9 +30,22 @@
   .stats div { padding:22px 18px 22px 0; }
   .stats b { display:block; font-family:"Space Grotesk",sans-serif; font-size:52px; line-height:1; color:var(--blue); font-weight:600; }
   .stats span { display:block; margin-top:8px; font-size:15px; color:var(--mute); }
-  .story { display:grid; grid-template-columns:1fr 1fr; gap:26px 40px; margin-top:36px; }
-  .blk h3 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 6px; font-weight:500; }
-  .blk p { font-size:18px; margin:0; line-height:1.45; }
+  .lede { font-size:22px; line-height:1.45; margin:34px 0 0; max-width:860px; }
+  .body { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:56px; margin-top:40px; align-items:start; }
+  article section { margin-bottom:30px; }
+  article h2 { font-family:"Space Grotesk",sans-serif; font-size:24px; margin:0 0 10px; font-weight:600; }
+  article p { font-size:17px; line-height:1.65; margin:0 0 14px; color:#24343F; }
+  aside { position:sticky; top:24px; background:var(--soft); padding:22px 22px 8px; border-top:3px solid var(--blue); }
+  aside h3 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 12px; font-weight:500; }
+  dl { margin:0; } dt { font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
+  dd { margin:2px 0 14px; font-size:15px; font-weight:500; }
+  table.mini { width:100%; border-collapse:collapse; font-size:16px; margin:4px 0 14px; }
+  table.mini td { padding:10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.mini td.num { text-align:right; font-family:"IBM Plex Mono",monospace; white-space:nowrap; padding-left:16px; }
+  table.mini tr.tot td { font-weight:600; border-bottom:0; border-top:2px solid var(--ink); color:var(--blue); }
+  .take { margin-top:36px; padding:26px 28px; border:1px solid var(--line); border-left:4px solid var(--blue); }
+  .take h2 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 8px; font-weight:500; }
+  .take p { font-size:19px; line-height:1.5; margin:0; }
   blockquote { margin:40px 0 0; padding:22px 26px; background:var(--soft); border-left:4px solid var(--blue); font-family:"Space Grotesk",sans-serif; font-size:24px; line-height:1.3; }
   cite { display:block; margin-top:10px; font-family:Inter,sans-serif; font-style:normal; font-size:14px; color:var(--mute); }
   .src { margin-top:28px; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--mute); }
@@ -49,21 +62,21 @@
   @media (max-width:760px) {
     .hero { height:360px; border-radius:0; } .hero .txt { left:18px; right:18px; bottom:18px; } h1 { font-size:28px; }
     .stats { grid-template-columns:1fr 1fr 1fr; } .stats b { font-size:28px; } .stats span { font-size:12px; }
-    .story { grid-template-columns:1fr; } .blk p { font-size:16px; } blockquote { font-size:19px; }
+    .body { grid-template-columns:1fr; gap:28px; } aside { position:static; order:-1; } .lede { font-size:18px; } blockquote { font-size:19px; }
   }
 </style>
 </head>
 <body>
 <div class="top"><a href="water-utility-pump-stations.html">&larr; Pump stations</a><a href="water-utility-pump-stations-results.html">All 14 case studies</a></div>
-<div class="hero"><img src="../assets/case-studies/pumps/fairfield.jpg" alt=""><div class="txt"><div class="kick">Ohio · Drinking water</div><h1>City of Fairfield: loose bolts found before a failure</h1></div></div>
-<div class="credit">Photo: Neutraldensity (Andrew J Taylor), <a href="https://commons.wikimedia.org/wiki/File:Cotter_Pumping_Station_on_the_Murrumbidgee_River.jpg">CC BY-SA 4.0</a>. Representative image.</div>
+<div class="hero"><img src="../assets/case-studies/pumps/fairfield.jpg" alt=""><div class="txt"><div class="kick">Ohio · Drinking water</div><h1>City of Fairfield: loose bolts found on a critical pump station</h1></div></div>
+<div class="credit">Photo: Neutraldensity (Andrew J Taylor), <a href="https://commons.wikimedia.org/wiki/File:Cotter_Pumping_Station_on_the_Murrumbidgee_River.jpg">CC BY-SA 4.0</a>.</div>
 <div class="wrap">
-  <div class="stats"><div><b>44K</b><span>people served</span></div><div><b>1</b><span>critical station protected</span></div><div><b>0</b><span>unplanned outage</span></div></div>
-  <div class="story"><div class="blk"><h3>The system</h3><p>A 5.1 MGD water system with a pump station critical to the city.</p></div><div class="blk"><h3>What they did</h3><p>Vibration readings on the station’s pump and motor.</p></div><div class="blk"><h3>What it caught</h3><p>Severe looseness: most bearing flange and support bolts were loose, and the coupling was short of grease.</p></div><div class="blk"><h3>Result</h3><p>Bolts tightened and coupling serviced on a routine visit, then confirmed with follow-up readings.</p></div></div>
-  
+  <p class="lede">Fairfield, Ohio added vibration analysis to the care of its water system. The first readings on a pump at a station critical to the city found severe mechanical looseness: most of the pump’s bearing flange and support bolts were loose, and the coupling was short of grease. Crews fixed both on a routine visit, before either turned into a failure.</p>
+  <div class="stats"><div><b>44K</b><span>people served</span></div><div><b>1st</b><span>reading found the fault</span></div><div><b>0</b><span>unplanned outage</span></div></div>
+  <div class="body"><article><section><h2>Background</h2><p>Fairfield’s water system averages 5.1 million gallons a day for about 44,000 people. One pump station is considered critical to the whole system.</p></section><section><h2>What it caught</h2><p>A baseline vibration survey of the station’s pump and motor showed a pattern the analyst classed as severe mechanical looseness, with high-frequency harmonics coming from both pump bearings. There were also signs of a problem at the coupling between pump and motor.</p><p>On inspection, most of the bolts holding the pump’s bearing flanges and supports were very loose. The steel-grid coupling between pump and motor did not have enough lubricant.</p></section><section><h2>Results</h2><p>Staff tightened the mounting and flange bolts and serviced the coupling. Follow-up readings confirmed the fix.</p><p>Looseness lets a pump move on its base, which speeds up bearing and seal wear and can crack castings. Finding it on the first reading turned a future emergency into a routine job.</p></section><div class="take"><h2>What it means for a water utility</h2><p>The first readings on a pump often find something. Many problems, such as loose bolts or a dry coupling, cost almost nothing to fix once someone knows they are there.</p></div></article><aside><h3>Key facts</h3><dl><dt>Operator</dt><dd>City of Fairfield, Ohio</dd><dt>System</dt><dd>5.1 MGD average</dd><dt>Population served</dt><dd>About 44,000</dd><dt>Accounts</dt><dd>About 14,000</dd><dt>Asset</dt><dd>Pump and motor at a critical station</dd><dt>Published</dt><dd>2012</dd></dl></aside></div>
   <div class="src">Source: WaterWorld, 2012. Results as published by the operator.</div>
   <div class="cta"><div><h3>Want this on your pump stations?</h3><p>See the ROI for your system in a minute.</p></div><div><a class="btn ghost" href="water-utility-pump-stations.html#roiCalc">ROI calculator</a><a class="btn" href="mailto:info@aquamesh.ai?subject=Pump%20station%20monitoring">Book a demo</a></div></div>
-  <div class="nav"><a href="pump-lift-station.html"><span>&larr; Previous</span><b>Rags cleared before they wrecked the pumps</b></a><a class="nx" href="pump-pump-scale.html"><span>Next &rarr;</span><b>Scale on a critical pump: $116,800 saved</b></a></div>
+  <div class="nav"><a href="pump-lift-station.html"><span>&larr; Previous</span><b>Texas lift station: rags cleared before they wrecked the pumps</b></a><a class="nx" href="pump-pump-scale.html"><span>Next &rarr;</span><b>Scale on a critical pump: $116,800 saved</b></a></div>
 </div>
 </body>
 </html>

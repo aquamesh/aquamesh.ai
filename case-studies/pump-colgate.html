@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colgate-Palmolive: one catch saved 192 hours | AquaMesh</title>
-<meta name="description" content="Colgate-Palmolive: one catch saved 192 hours. 192 h downtime avoided." />
+<meta name="description" content="At Colgate-Palmolive, machine monitoring caught a motor drive running hot on a tube-making line. The cause was a fault in the motor’s water cooling. Fixing" />
 <link rel="canonical" href="https://aquamesh.ai/case-studies/pump-colgate.html" />
 <meta property="og:title" content="Colgate-Palmolive: one catch saved 192 hours" />
 <meta property="og:image" content="https://aquamesh.ai/assets/case-studies/pumps/colgate.jpg" />
@@ -30,9 +30,22 @@
   .stats div { padding:22px 18px 22px 0; }
   .stats b { display:block; font-family:"Space Grotesk",sans-serif; font-size:52px; line-height:1; color:var(--blue); font-weight:600; }
   .stats span { display:block; margin-top:8px; font-size:15px; color:var(--mute); }
-  .story { display:grid; grid-template-columns:1fr 1fr; gap:26px 40px; margin-top:36px; }
-  .blk h3 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 6px; font-weight:500; }
-  .blk p { font-size:18px; margin:0; line-height:1.45; }
+  .lede { font-size:22px; line-height:1.45; margin:34px 0 0; max-width:860px; }
+  .body { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:56px; margin-top:40px; align-items:start; }
+  article section { margin-bottom:30px; }
+  article h2 { font-family:"Space Grotesk",sans-serif; font-size:24px; margin:0 0 10px; font-weight:600; }
+  article p { font-size:17px; line-height:1.65; margin:0 0 14px; color:#24343F; }
+  aside { position:sticky; top:24px; background:var(--soft); padding:22px 22px 8px; border-top:3px solid var(--blue); }
+  aside h3 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 12px; font-weight:500; }
+  dl { margin:0; } dt { font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; }
+  dd { margin:2px 0 14px; font-size:15px; font-weight:500; }
+  table.mini { width:100%; border-collapse:collapse; font-size:16px; margin:4px 0 14px; }
+  table.mini td { padding:10px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  table.mini td.num { text-align:right; font-family:"IBM Plex Mono",monospace; white-space:nowrap; padding-left:16px; }
+  table.mini tr.tot td { font-weight:600; border-bottom:0; border-top:2px solid var(--ink); color:var(--blue); }
+  .take { margin-top:36px; padding:26px 28px; border:1px solid var(--line); border-left:4px solid var(--blue); }
+  .take h2 { font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); margin:0 0 8px; font-weight:500; }
+  .take p { font-size:19px; line-height:1.5; margin:0; }
   blockquote { margin:40px 0 0; padding:22px 26px; background:var(--soft); border-left:4px solid var(--blue); font-family:"Space Grotesk",sans-serif; font-size:24px; line-height:1.3; }
   cite { display:block; margin-top:10px; font-family:Inter,sans-serif; font-style:normal; font-size:14px; color:var(--mute); }
   .src { margin-top:28px; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--mute); }
@@ -49,21 +62,21 @@
   @media (max-width:760px) {
     .hero { height:360px; border-radius:0; } .hero .txt { left:18px; right:18px; bottom:18px; } h1 { font-size:28px; }
     .stats { grid-template-columns:1fr 1fr 1fr; } .stats b { font-size:28px; } .stats span { font-size:12px; }
-    .story { grid-template-columns:1fr; } .blk p { font-size:16px; } blockquote { font-size:19px; }
+    .body { grid-template-columns:1fr; gap:28px; } aside { position:static; order:-1; } .lede { font-size:18px; } blockquote { font-size:19px; }
   }
 </style>
 </head>
 <body>
 <div class="top"><a href="water-utility-pump-stations.html">&larr; Pump stations</a><a href="water-utility-pump-stations-results.html">All 14 case studies</a></div>
 <div class="hero"><img src="../assets/case-studies/pumps/colgate.jpg" alt=""><div class="txt"><div class="kick">Consumer goods</div><h1>Colgate-Palmolive: one catch saved 192 hours</h1></div></div>
-<div class="credit">Photo: Rémi Kaupp, <a href="https://commons.wikimedia.org/wiki/File:Frigate_France_I_-_Centrifugal_pumps.jpg">CC BY-SA 3.0</a>. Representative image.</div>
+<div class="credit">Photo: Rémi Kaupp, <a href="https://commons.wikimedia.org/wiki/File:Frigate_France_I_-_Centrifugal_pumps.jpg">CC BY-SA 3.0</a>.</div>
 <div class="wrap">
+  <p class="lede">At Colgate-Palmolive, machine monitoring caught a motor drive running hot on a tube-making line. The cause was a fault in the motor’s water cooling. Fixing it before the drive failed protected 192 hours of production and avoided $39,000 in costs. In its pet food business, savings paid for the full annual program across six plants within four months.</p>
   <div class="stats"><div><b>192 h</b><span>downtime avoided</span></div><div><b>$39K</b><span>motor and costs avoided</span></div><div><b>4 mo</b><span>payback across 6 plants</span></div></div>
-  <div class="story"><div class="blk"><h3>What it caught</h3><p>Rising temperature on a motor drive, traced to a fault in its water cooling.</p></div><div class="blk"><h3>Result</h3><p>Fixed before it failed: 192 hours of downtime and 2.8M units of output protected.</p></div><div class="blk"><h3>At scale</h3><p>At its pet food business, savings paid for the full annual program across six plants in four months.</p></div></div>
-  
+  <div class="body"><article><section><h2>What it caught</h2><p>Monitoring on a toothpaste tube-making line detected rising temperature in a motor drive. The plant team traced it to a problem in the motor’s water cooling system and fixed it before the drive overheated and failed.</p></section><section><h2>Results</h2><p>The catch protected 192 hours of downtime and the output of 2.8 million tubes. It also avoided $12,000 for a new motor and $27,000 in variable conversion costs.</p><p>A second alert flagged structural and operational problems in a gearbox on a liquids machine. The team ordered a replacement and planned the swap, bringing the machine back to good condition with minimal interruption.</p></section><section><h2>At scale</h2><p>At Hill’s Pet Nutrition, Colgate’s pet food business, savings paid for the annual monitoring program at all six plants within four months of deployment. Machines that used to come down every six months for planned service can now run nine months or longer.</p></section><div class="take"><h2>What it means for a water utility</h2><p>Monitoring also changes the calendar. When you can see a machine’s condition, you stop servicing it on a fixed schedule and run it as long as it is healthy, which cuts both breakdowns and unnecessary maintenance.</p></div></article><aside><h3>Key facts</h3><dl><dt>Operator</dt><dd>Colgate-Palmolive</dd><dt>Asset</dt><dd>Tube-maker motor drive</dd><dt>Fault</dt><dd>Water cooling failure, rising temperature</dd><dt>Also covered</dt><dd>Six pet food plants</dd><dt>Published</dt><dd>2021</dd></dl></aside></div>
   <div class="src">Source: Automation World, 2021. Results as published by the operator.</div>
   <div class="cta"><div><h3>Want this on your pump stations?</h3><p>See the ROI for your system in a minute.</p></div><div><a class="btn ghost" href="water-utility-pump-stations.html#roiCalc">ROI calculator</a><a class="btn" href="mailto:info@aquamesh.ai?subject=Pump%20station%20monitoring">Book a demo</a></div></div>
-  <div class="nav"><a href="pump-frito-lay.html"><span>&larr; Previous</span><b>Frito-Lay: 4,500 hours of downtime avoided</b></a><a class="nx" href="pump-food-biochem.html"><span>Next &rarr;</span><b>17 faults found in year one</b></a></div>
+  <div class="nav"><a href="pump-frito-lay.html"><span>&larr; Previous</span><b>Frito-Lay: 4,500 hours of downtime avoided</b></a><a class="nx" href="pump-food-biochem.html"><span>Next &rarr;</span><b>Food and biochemical plant: 17 faults found in the first year</b></a></div>
 </div>
 </body>
 </html>
