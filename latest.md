@@ -1,4 +1,4 @@
-# SEO report, 2026-12-03
+# SEO report, 2026-12-04
 
 **AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-12-03). Site errors: 5.
 
@@ -45,7 +45,7 @@ Cited in AI answers to 0 of the tracked buyer questions.
 - **drift-unfixable** (1)
   - `/`: generated files are stale but the rebuild failed a guardrail: sitemap would lose https://aquamesh.ai/case-studies/mechtrack-predictive-maintenance.html
 
-Since the last run: 2 new, 3 resolved.
+Since the last run: 0 new, 2 resolved.
 
 <details><summary>Core Web Vitals, lab, mobile (2026-12-03)</summary>
 
@@ -59,52 +59,49 @@ Since the last run: 2 new, 3 resolved.
 
 </details>
 
-<details><summary>37 warnings</summary>
+<details><summary>35 warnings</summary>
 
 - **desc-length** (10)
   - `/`: meta description is 183 chars (aim for 70 to 160)
   - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
   - `/modeling.html`: meta description is 201 chars (aim for 70 to 160)
-  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
-  - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
   - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
-  - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
-  - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
+  - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
   - `/case-studies/mechtrack-predictive-maintenance.html`: meta description is 179 chars (aim for 70 to 160)
+  - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
+  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
+  - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
   - `/basin/`: meta description is 171 chars (aim for 70 to 160)
 - **title-length** (6)
   - `/case-studies/dairy-plant.html`: title is 68 chars; Google truncates near 60: "Case study — $1.17M a year in a dairy plant’s own records | AquaMesh"
-  - `/case-studies/refinery-complex.html`: title is 73 chars; Google truncates near 60: "Saudi Integrated Refinery & Petrochemical Complex — case study | AquaMesh"
   - `/case-studies/mechtrack-predictive-maintenance.html`: title is 73 chars; Google truncates near 60: "Case study: MechTrack predictive maintenance for manufacturing | AquaMesh"
+  - `/case-studies/refinery-complex.html`: title is 73 chars; Google truncates near 60: "Saudi Integrated Refinery & Petrochemical Complex — case study | AquaMesh"
   - `/blog/industrial-pretreatment-self-monitoring-gaps.html`: title is 66 chars; Google truncates near 60: "Industrial pretreatment: the self-monitoring blind spot | AquaMesh"
   - `/blog/water-online-sewer-repair-evidence.html`: title is 67 chars; Google truncates near 60: "The $1.5M sewer repair: what discharge monitoring missed | AquaMesh"
   - `/blog/connect-press-release-physical-ai.html`: title is 70 chars; Google truncates near 60: "AquaMesh physical AI: early detection for industrial plants | AquaMesh"
 - **jsonld-article-fields** (4)
   - `/company.html`: Article missing dateModified, image
-  - `/insights/metal-finishing-rinse-control-decisions.html`: Article missing image
-  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
   - `/insights/liquid-cooling-water-quality-decisions.html`: Article missing image
+  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
+  - `/insights/metal-finishing-rinse-control-decisions.html`: Article missing image
 - **jsonld-missing** (4)
+  - `/case-studies/mechtrack-predictive-maintenance.html`: no JSON-LD structured data
   - `/case-studies/phosphate-complex.html`: no JSON-LD structured data
   - `/case-studies/refinery-complex.html`: no JSON-LD structured data
-  - `/case-studies/mechtrack-predictive-maintenance.html`: no JSON-LD structured data
   - `/basin/methodology.html`: no JSON-LD structured data
 - **og-missing** (4)
-  - `/privacy.html`: missing og:title, og:description; link previews degrade
   - `/terms.html`: missing og:title, og:description; link previews degrade
   - `/do-not-sell.html`: missing og:title, og:description; link previews degrade
   - `/cookies.html`: missing og:title, og:description; link previews degrade
+  - `/privacy.html`: missing og:title, og:description; link previews degrade
 - **html-weight** (3)
+  - `/case-studies/mechtrack-predictive-maintenance.html`: HTML is 885 KB
   - `/case-studies/phosphate-complex.html`: HTML is 1383 KB
   - `/case-studies/refinery-complex.html`: HTML is 1841 KB
-  - `/case-studies/mechtrack-predictive-maintenance.html`: HTML is 885 KB
 - **cwv-cls** (3)
   - `/blog/`: CLS 0.16 (good is under 0.1)
   - `/case-studies/water-reuse-plant.html`: CLS 0.119 (good is under 0.1)
   - `/industries/industrial-water.html`: CLS 0.146 (good is under 0.1)
-- **external-link-broken** (2)
-  - `/blog/wastewater-blower-vfd-energy-savings-erode.html`: links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)
-  - `/blog/aeration-energy-cost-wastewater-plants.html`: links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)
 - **cwv-lcp** (1)
   - `/`: LCP 2.8s on mobile (good is under 2.5s); element: <p class="lead">
 
@@ -122,13 +119,10 @@ Since the last run: 2 new, 3 resolved.
 <details><summary>What the agent did this run</summary>
 
 - Found stale generated files; the rebuild failed a guardrail, so I committed nothing.
-- Crawled 52 live pages and 73 assets and files, plus 68 external links.
+- Crawled 52 live pages and 73 assets and files.
 - IndexNow: no page content changed since the last run, nothing to submit.
-- Checked 3 trade-press article(s): 2 link to aquamesh.ai.
-- Ran Lighthouse (mobile) on 5 pages.
-- Asked an AI answer engine 0 buyer questions; aquamesh.ai was cited in 0 ($0).
 
 </details>
 
 ---
-Daily at 13:40 UTC from `.github/workflows/seo-agent.yml`; weekly checks (Lighthouse, AI search, external links) ran this time. It only ever commits files that `scripts/build-blog.mjs` generates. Off switch: repository variable `SEO_AGENT=off`; report-only: `SEO_AGENT_AUTOFIX=off`. History lives on the `seo-agent-data` branch.
+Daily at 13:40 UTC from `.github/workflows/seo-agent.yml`; weekly checks (Lighthouse, AI search, external links) run every 7 days. It only ever commits files that `scripts/build-blog.mjs` generates. Off switch: repository variable `SEO_AGENT=off`; report-only: `SEO_AGENT_AUTOFIX=off`. History lives on the `seo-agent-data` branch.
