@@ -159,6 +159,12 @@
   .wins .src { font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.04em; color:var(--mute); }
   @media (max-width:900px){ .wins{grid-template-columns:1fr 1fr} }
   @media (max-width:520px){ .wins{grid-template-columns:1fr} }
+  .dsta { display:grid; grid-template-columns:repeat(4,1fr); margin-top:18px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .dsta div { padding:20px 16px 20px 0; }
+  .dsta b { display:block; font-family:"Space Grotesk",sans-serif; font-size:44px; line-height:1; color:var(--blue); font-weight:600; }
+  .dsta span { display:block; margin-top:8px; font-size:15px; color:var(--mute); }
+  .dsta-src { font-size:12px; color:var(--mute); margin:10px 0 0; }
+  @media (max-width:760px){ .dsta{grid-template-columns:1fr 1fr} .dsta b{font-size:34px} .dsta div{padding:16px 12px 16px 0} }
   .quick { display:grid; grid-template-columns:repeat(5,1fr); margin-top:26px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
   .quick div { padding:14px 14px 14px 0; }
   .quick b { display:block; font-family:"Space Grotesk",sans-serif; font-size:22px; font-weight:600; line-height:1.1; }
@@ -305,6 +311,18 @@
   </div>
 
   
+
+  <section>
+    <div class="label">What predictive maintenance delivers</div>
+    <h2>The industry average, before your first sensor</h2>
+    <div class="dsta">
+      <div><b>70&ndash;75%</b><span>fewer breakdowns</span></div>
+      <div><b>35&ndash;45%</b><span>less downtime</span></div>
+      <div><b>25&ndash;30%</b><span>lower maintenance cost</span></div>
+      <div><b>20&ndash;25%</b><span>more production</span></div>
+    </div>
+    <p class="dsta-src">Industry averages for predictive-maintenance programs: U.S. DOE / PNNL, <a href="https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-19634.pdf" rel="noopener" target="_blank">O&amp;M Best Practices Guide, Release 3.0</a> (2010), &sect;5.4.</p>
+  </section>
 
   <section>
     <div class="label">Return on investment</div>
