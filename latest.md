@@ -1,4 +1,4 @@
-# SEO report, 2026-12-04
+# SEO report, 2026-12-05
 
 **AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-12-03). Site errors: 5.
 
@@ -45,8 +45,6 @@ Cited in AI answers to 0 of the tracked buyer questions.
 - **drift-unfixable** (1)
   - `/`: generated files are stale but the rebuild failed a guardrail: sitemap would lose https://aquamesh.ai/case-studies/mechtrack-predictive-maintenance.html
 
-Since the last run: 0 new, 2 resolved.
-
 <details><summary>Core Web Vitals, lab, mobile (2026-12-03)</summary>
 
 | Page | Perf | SEO | A11y | LCP | CLS | TBT |
@@ -62,14 +60,14 @@ Since the last run: 0 new, 2 resolved.
 <details><summary>35 warnings</summary>
 
 - **desc-length** (10)
-  - `/`: meta description is 183 chars (aim for 70 to 160)
-  - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
   - `/modeling.html`: meta description is 201 chars (aim for 70 to 160)
-  - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
+  - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
+  - `/`: meta description is 183 chars (aim for 70 to 160)
+  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
   - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
+  - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
   - `/case-studies/mechtrack-predictive-maintenance.html`: meta description is 179 chars (aim for 70 to 160)
   - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
-  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
   - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
   - `/basin/`: meta description is 171 chars (aim for 70 to 160)
 - **title-length** (6)
@@ -81,19 +79,19 @@ Since the last run: 0 new, 2 resolved.
   - `/blog/connect-press-release-physical-ai.html`: title is 70 chars; Google truncates near 60: "AquaMesh physical AI: early detection for industrial plants | AquaMesh"
 - **jsonld-article-fields** (4)
   - `/company.html`: Article missing dateModified, image
+  - `/insights/metal-finishing-rinse-control-decisions.html`: Article missing image
   - `/insights/liquid-cooling-water-quality-decisions.html`: Article missing image
   - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
-  - `/insights/metal-finishing-rinse-control-decisions.html`: Article missing image
 - **jsonld-missing** (4)
   - `/case-studies/mechtrack-predictive-maintenance.html`: no JSON-LD structured data
   - `/case-studies/phosphate-complex.html`: no JSON-LD structured data
   - `/case-studies/refinery-complex.html`: no JSON-LD structured data
   - `/basin/methodology.html`: no JSON-LD structured data
 - **og-missing** (4)
+  - `/privacy.html`: missing og:title, og:description; link previews degrade
+  - `/cookies.html`: missing og:title, og:description; link previews degrade
   - `/terms.html`: missing og:title, og:description; link previews degrade
   - `/do-not-sell.html`: missing og:title, og:description; link previews degrade
-  - `/cookies.html`: missing og:title, og:description; link previews degrade
-  - `/privacy.html`: missing og:title, og:description; link previews degrade
 - **html-weight** (3)
   - `/case-studies/mechtrack-predictive-maintenance.html`: HTML is 885 KB
   - `/case-studies/phosphate-complex.html`: HTML is 1383 KB
