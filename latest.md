@@ -1,4 +1,4 @@
-# SEO report, 2026-12-06
+# SEO report, 2026-12-08
 
 **AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-12-03). Site errors: 5.
 
@@ -60,12 +60,12 @@ Cited in AI answers to 0 of the tracked buyer questions.
 <details><summary>35 warnings</summary>
 
 - **desc-length** (10)
-  - `/`: meta description is 183 chars (aim for 70 to 160)
   - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
   - `/modeling.html`: meta description is 201 chars (aim for 70 to 160)
+  - `/`: meta description is 183 chars (aim for 70 to 160)
   - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
-  - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
   - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
+  - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
   - `/case-studies/mechtrack-predictive-maintenance.html`: meta description is 179 chars (aim for 70 to 160)
   - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
   - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
@@ -80,8 +80,8 @@ Cited in AI answers to 0 of the tracked buyer questions.
 - **jsonld-article-fields** (4)
   - `/company.html`: Article missing dateModified, image
   - `/insights/metal-finishing-rinse-control-decisions.html`: Article missing image
-  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
   - `/insights/liquid-cooling-water-quality-decisions.html`: Article missing image
+  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
 - **jsonld-missing** (4)
   - `/case-studies/mechtrack-predictive-maintenance.html`: no JSON-LD structured data
   - `/case-studies/phosphate-complex.html`: no JSON-LD structured data
@@ -89,8 +89,8 @@ Cited in AI answers to 0 of the tracked buyer questions.
   - `/basin/methodology.html`: no JSON-LD structured data
 - **og-missing** (4)
   - `/privacy.html`: missing og:title, og:description; link previews degrade
-  - `/terms.html`: missing og:title, og:description; link previews degrade
   - `/cookies.html`: missing og:title, og:description; link previews degrade
+  - `/terms.html`: missing og:title, og:description; link previews degrade
   - `/do-not-sell.html`: missing og:title, og:description; link previews degrade
 - **html-weight** (3)
   - `/case-studies/mechtrack-predictive-maintenance.html`: HTML is 885 KB
