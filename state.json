@@ -1,14 +1,8 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-09T00:18:23.385Z",
-  "weeklyAt": "2026-12-03T16:04:39.311Z",
+  "lastRunAt": "2026-12-10T04:33:33.328Z",
+  "weeklyAt": "2026-12-10T04:33:33.328Z",
   "findings": [
-    {
-      "sev": "warn",
-      "id": "desc-length",
-      "url": "https://aquamesh.ai/hardware.html",
-      "msg": "meta description is 187 chars (aim for 70 to 160)"
-    },
     {
       "sev": "warn",
       "id": "desc-length",
@@ -20,6 +14,12 @@
       "id": "desc-length",
       "url": "https://aquamesh.ai/modeling.html",
       "msg": "meta description is 201 chars (aim for 70 to 160)"
+    },
+    {
+      "sev": "warn",
+      "id": "desc-length",
+      "url": "https://aquamesh.ai/hardware.html",
+      "msg": "meta description is 187 chars (aim for 70 to 160)"
     },
     {
       "sev": "warn",
@@ -41,15 +41,15 @@
     },
     {
       "sev": "warn",
-      "id": "title-length",
-      "url": "https://aquamesh.ai/case-studies/dairy-plant.html",
-      "msg": "title is 68 chars; Google truncates near 60: \"Case study — $1.17M a year in a dairy plant’s own records | AquaMesh\""
-    },
-    {
-      "sev": "warn",
       "id": "desc-length",
       "url": "https://aquamesh.ai/case-studies/bottling-plant.html",
       "msg": "meta description is 191 chars (aim for 70 to 160)"
+    },
+    {
+      "sev": "warn",
+      "id": "title-length",
+      "url": "https://aquamesh.ai/case-studies/dairy-plant.html",
+      "msg": "title is 68 chars; Google truncates near 60: \"Case study — $1.17M a year in a dairy plant’s own records | AquaMesh\""
     },
     {
       "sev": "warn",
@@ -77,6 +77,60 @@
     },
     {
       "sev": "warn",
+      "id": "external-link-broken",
+      "url": "https://aquamesh.ai/industries/food-beverage.html",
+      "msg": "links to https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-19634.pdf (unreachable)"
+    },
+    {
+      "sev": "warn",
+      "id": "desc-length",
+      "url": "https://aquamesh.ai/case-studies/phosphate-complex.html",
+      "msg": "meta description is 176 chars (aim for 70 to 160)"
+    },
+    {
+      "sev": "warn",
+      "id": "jsonld-missing",
+      "url": "https://aquamesh.ai/case-studies/phosphate-complex.html",
+      "msg": "no JSON-LD structured data"
+    },
+    {
+      "sev": "warn",
+      "id": "html-weight",
+      "url": "https://aquamesh.ai/case-studies/phosphate-complex.html",
+      "msg": "HTML is 1383 KB"
+    },
+    {
+      "sev": "warn",
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/cookies.html",
+      "msg": "missing og:title, og:description; link previews degrade"
+    },
+    {
+      "sev": "warn",
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/privacy.html",
+      "msg": "missing og:title, og:description; link previews degrade"
+    },
+    {
+      "sev": "warn",
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/terms.html",
+      "msg": "missing og:title, og:description; link previews degrade"
+    },
+    {
+      "sev": "warn",
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/do-not-sell.html",
+      "msg": "missing og:title, og:description; link previews degrade"
+    },
+    {
+      "sev": "warn",
+      "id": "desc-length",
+      "url": "https://aquamesh.ai/basin/",
+      "msg": "meta description is 171 chars (aim for 70 to 160)"
+    },
+    {
+      "sev": "warn",
       "id": "title-length",
       "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
       "msg": "title is 73 chars; Google truncates near 60: \"Saudi Integrated Refinery & Petrochemical Complex — case study | AquaMesh\""
@@ -101,51 +155,9 @@
     },
     {
       "sev": "warn",
-      "id": "og-missing",
-      "url": "https://aquamesh.ai/cookies.html",
-      "msg": "missing og:title, og:description; link previews degrade"
-    },
-    {
-      "sev": "warn",
-      "id": "og-missing",
-      "url": "https://aquamesh.ai/do-not-sell.html",
-      "msg": "missing og:title, og:description; link previews degrade"
-    },
-    {
-      "sev": "warn",
-      "id": "og-missing",
-      "url": "https://aquamesh.ai/privacy.html",
-      "msg": "missing og:title, og:description; link previews degrade"
-    },
-    {
-      "sev": "warn",
-      "id": "desc-length",
-      "url": "https://aquamesh.ai/basin/",
-      "msg": "meta description is 171 chars (aim for 70 to 160)"
-    },
-    {
-      "sev": "warn",
-      "id": "desc-length",
-      "url": "https://aquamesh.ai/case-studies/phosphate-complex.html",
-      "msg": "meta description is 176 chars (aim for 70 to 160)"
-    },
-    {
-      "sev": "warn",
       "id": "jsonld-missing",
-      "url": "https://aquamesh.ai/case-studies/phosphate-complex.html",
+      "url": "https://aquamesh.ai/basin/methodology.html",
       "msg": "no JSON-LD structured data"
-    },
-    {
-      "sev": "warn",
-      "id": "html-weight",
-      "url": "https://aquamesh.ai/case-studies/phosphate-complex.html",
-      "msg": "HTML is 1383 KB"
-    },
-    {
-      "sev": "warn",
-      "id": "og-missing",
-      "url": "https://aquamesh.ai/terms.html",
-      "msg": "missing og:title, og:description; link previews degrade"
     },
     {
       "sev": "warn",
@@ -160,10 +172,34 @@
       "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
     },
     {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/nitrogen-permit-compliance-sampling-gap.html",
+      "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
+    },
+    {
       "sev": "warn",
-      "id": "jsonld-missing",
-      "url": "https://aquamesh.ai/basin/methodology.html",
-      "msg": "no JSON-LD structured data"
+      "id": "external-link-broken",
+      "url": "https://aquamesh.ai/blog/wastewater-blower-vfd-energy-savings-erode.html",
+      "msg": "links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)"
+    },
+    {
+      "sev": "warn",
+      "id": "external-link-broken",
+      "url": "https://aquamesh.ai/blog/aeration-energy-cost-wastewater-plants.html",
+      "msg": "links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/do-sensor-calibration-interval-activated-sludge.html",
+      "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
+    },
+    {
+      "sev": "warn",
+      "id": "title-length",
+      "url": "https://aquamesh.ai/blog/connect-press-release-physical-ai.html",
+      "msg": "title is 70 chars; Google truncates near 60: \"AquaMesh physical AI: early detection for industrial plants | AquaMesh\""
     },
     {
       "sev": "warn",
@@ -176,24 +212,6 @@
       "id": "link-broken",
       "url": "https://aquamesh.ai/blog/water-online-sewer-repair-evidence.html",
       "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
-    },
-    {
-      "sev": "error",
-      "id": "link-broken",
-      "url": "https://aquamesh.ai/blog/do-sensor-calibration-interval-activated-sludge.html",
-      "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
-    },
-    {
-      "sev": "error",
-      "id": "link-broken",
-      "url": "https://aquamesh.ai/blog/nitrogen-permit-compliance-sampling-gap.html",
-      "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
-    },
-    {
-      "sev": "warn",
-      "id": "title-length",
-      "url": "https://aquamesh.ai/blog/connect-press-release-physical-ai.html",
-      "msg": "title is 70 chars; Google truncates near 60: \"AquaMesh physical AI: early detection for industrial plants | AquaMesh\""
     },
     {
       "sev": "warn",
@@ -226,10 +244,28 @@
       "msg": "generated files are stale but the rebuild failed a guardrail: sitemap would lose https://aquamesh.ai/case-studies/mechtrack-predictive-maintenance.html"
     },
     {
+      "sev": "info",
+      "id": "press-no-link",
+      "url": "https://www.dairyfoods.com/articles/99452-why-dairy-plants-still-miss-their-most-expensive-process-losses",
+      "msg": "Dairy Foods article does not link to aquamesh.ai; ask the editor to link it in the author bio"
+    },
+    {
       "sev": "warn",
       "id": "cwv-lcp",
       "url": "https://aquamesh.ai/",
       "msg": "LCP 2.8s on mobile (good is under 2.5s); element: <p class=\"lead\">"
+    },
+    {
+      "sev": "warn",
+      "id": "cwv-tbt",
+      "url": "https://aquamesh.ai/",
+      "msg": "Total blocking time 460 ms (good is under 200 ms)"
+    },
+    {
+      "sev": "warn",
+      "id": "cwv-regression",
+      "url": "https://aquamesh.ai/",
+      "msg": "performance score fell from 96 to 84 since last week"
     },
     {
       "sev": "warn",
@@ -245,15 +281,15 @@
     },
     {
       "sev": "warn",
+      "id": "cwv-lcp",
+      "url": "https://aquamesh.ai/industries/industrial-water.html",
+      "msg": "LCP 2.8s on mobile (good is under 2.5s); element: <img src=\"../assets/industries/industrial-water.jpg\" width=\"1000\" height=\"666\" fetchpriority=\"high\" decoding=\"async\" alt=\"A treatment basin at an operating wate"
+    },
+    {
+      "sev": "warn",
       "id": "cwv-cls",
       "url": "https://aquamesh.ai/industries/industrial-water.html",
       "msg": "CLS 0.146 (good is under 0.1)"
-    },
-    {
-      "sev": "info",
-      "id": "press-no-link",
-      "url": "https://www.dairyfoods.com/articles/99452-why-dairy-plants-still-miss-their-most-expensive-process-losses",
-      "msg": "Dairy Foods article does not link to aquamesh.ai; ask the editor to link it in the author bio"
     }
   ],
   "pageHashes": {
@@ -317,126 +353,126 @@
     "note": ""
   },
   "lighthouse": {
-    "at": "2026-12-03T16:04:39.311Z",
+    "at": "2026-12-10T04:33:33.328Z",
     "results": [
       {
         "url": "https://aquamesh.ai/",
-        "performance": 96,
+        "performance": 84,
         "accessibility": 97,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 2764,
+        "lcpMs": 2802,
         "cls": 0,
-        "tbtMs": 31,
-        "fcpMs": 908,
+        "tbtMs": 460,
+        "fcpMs": 1037,
         "failingSeo": [],
         "lcpElement": "<p class=\"lead\">"
       },
       {
         "url": "https://aquamesh.ai/blog/",
-        "performance": 92,
+        "performance": 87,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 1668,
+        "lcpMs": 2492,
         "cls": 0.16,
         "tbtMs": 0,
-        "fcpMs": 1668,
+        "fcpMs": 2492,
         "failingSeo": [],
         "lcpElement": "<h1>"
       },
       {
         "url": "https://aquamesh.ai/blog/industrial-pretreatment-self-monitoring-gaps.html",
-        "performance": 98,
+        "performance": 93,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 1628,
+        "lcpMs": 2489,
         "cls": 0.068,
         "tbtMs": 0,
-        "fcpMs": 1628,
+        "fcpMs": 2489,
         "failingSeo": [],
         "lcpElement": "<h1>"
       },
       {
         "url": "https://aquamesh.ai/case-studies/water-reuse-plant.html",
-        "performance": 95,
+        "performance": 96,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 1661,
+        "lcpMs": 1563,
         "cls": 0.119,
         "tbtMs": 0,
-        "fcpMs": 1661,
+        "fcpMs": 1563,
         "failingSeo": [],
         "lcpElement": "<p class=\"lead\">"
       },
       {
         "url": "https://aquamesh.ai/industries/industrial-water.html",
-        "performance": 91,
+        "performance": 90,
         "accessibility": 100,
         "bestPractices": 100,
         "seo": 100,
-        "lcpMs": 2455,
+        "lcpMs": 2818,
         "cls": 0.146,
         "tbtMs": 0,
-        "fcpMs": 1648,
+        "fcpMs": 1567,
         "failingSeo": [],
         "lcpElement": "<img src=\"../assets/industries/industrial-water.jpg\" width=\"1000\" height=\"666\" fetchpriority=\"high\" decoding=\"async\" alt=\"A treatment basin at an operating wate"
       }
     ]
   },
   "ai": {
-    "at": "2026-12-03T16:04:39.311Z",
+    "at": "2026-12-10T04:33:33.328Z",
     "engine": "Claude web search",
     "results": [
       {
         "query": "What is AquaMesh (aquamesh.ai) and what does it do?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W4quews8Tn3w5iZF3\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRUwXyCNyrn1XbJuX4e\"}"
       },
       {
         "query": "What AI software helps industrial water and wastewater plants cut operating costs?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W5Kw3hiFp1SMikcXb\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRUx6hS4Tt5zH9w8Cm9\"}"
       },
       {
         "query": "How can an industrial plant find energy and chemical savings in the historian data it already records?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W5g2JR7TXtNhinoCQ\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRUxS3pA3TYSDmGFWSV\"}"
       },
       {
         "query": "How can a wastewater plant cut aeration blower energy without buying new equipment?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W5zrkWZm7jR2a5wkS\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRUxoNnFWgq64n6tPM1\"}"
       },
       {
         "query": "What is the fastest way for a food or beverage plant to find product and water losses going down the drain?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W6HizU6P716YxC4x7\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRUy9CqgxwspWGM8rq4\"}"
       },
       {
         "query": "Should an industrial plant use online water quality sensors or lab sampling to monitor its wastewater discharge?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W6aLXQmNSsNUD2SNR\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRUyXHbPRqs6suXwKUG\"}"
       },
       {
         "query": "Can UV-Vis spectral sensors monitor industrial wastewater continuously instead of lab samples?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W6sxQa4L3it4EVToK\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRUyqt3SdHXid3qn43M\"}"
       },
       {
         "query": "Why do parallel blowers or pumps at a treatment plant drift apart in performance, and what does that cost?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W7CoU7YA3eJUrFT9H\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRUzK9YCEYXp2vm6u46\"}"
       },
       {
         "query": "How can a data center cut cooling tower water use and prove it under new water reporting rules?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W7YdRqkxPYWeRBNDw\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRUzeVw9HpYPVq6Rq2v\"}"
       },
       {
         "query": "What do California's new data center water use reporting rules require?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W7tix9RLNgEViEXDZ\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRV14YTPr8vRwnpoH85\"}"
       },
       {
         "query": "What does data center water usage effectiveness (WUE) measure, and what does it miss?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W8Ca2PPQD2k1aLg68\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRV1QtYG1L5XtJkAY6Q\"}"
       },
       {
         "query": "How do you control cooling tower blowdown by conductivity, and what happens when the sensor drifts?",
-        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011Chf5W8WB4c4o48jRTvRat\"}"
+        "error": "401 401 {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011ChsRV1nDb3oj8mbrrePXb\"}"
       }
     ],
     "usd": 0,
@@ -613,7 +649,7 @@
     ]
   },
   "press": {
-    "at": "2026-12-03T16:04:39.311Z",
+    "at": "2026-12-10T04:33:33.328Z",
     "results": [
       {
         "title": "The industrial AI gap isn't capability — it's deployability",
