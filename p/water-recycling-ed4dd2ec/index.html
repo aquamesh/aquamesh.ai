@@ -22,7 +22,7 @@ main{flex:1;position:relative;min-height:0}main>*{position:absolute;inset:0;widt
 <nav id="nav" aria-label="Steps"></nav><div class="ctl"><button class="gh" id="back">Back</button><button class="btn" id="next">Next</button></div></header>
 <div class="cap"><b id="capt"></b><span class="when" id="when"></span><span class="g"></span><span class="pain" id="pain"></span><span class="tag">Simulated plant</span></div>
 <main>
-<iframe id="audit" title="Audit" data-src="audit/index.html"></iframe><iframe id="plant" title="Live digital twin" data-src="plant/index.html"></iframe>
+<iframe id="audit" title="Audit" data-src="audit/index.html"></iframe><iframe id="eng" title="Engineering" data-src="eng.html"></iframe><iframe id="plant" title="Live digital twin" data-src="plant/index.html"></iframe>
 </main>
 <aside id="notes" aria-label="Presenter notes"><h3>Presenter notes · press N to hide</h3><ul id="nl"></ul></aside>
 <script>
@@ -34,7 +34,7 @@ const STEPS=[
  {id:'gaps',t:'Data gaps',f:'audit',m:{hash:P+'overview',scroll:'note'},p:DG,c:'Gaps are found and set aside, not filled in',n:['The amber note: the audit found the SCADA outage itself and left those days out.','Make this audit better: two plain questions, a membrane quote and last year’s maintenance spend. No engineering.']},
  {id:'sensors',t:'Sensors',f:'audit',m:{hash:P+'value',scroll:'What instrumentation adds'},p:DG,c:'Which missing sensors are worth adding, and which aren’t',n:['What instrumentation adds: the sensors this plant does not have, ranked by what they are worth.','First on the list is cleaning the oxygen probes they already own. No pitch for hardware they don’t need.']},
  {id:'report',t:'Report',f:'audit',m:{hash:P+'report'},c:'A report PERC can hand to its client',n:['Frame it as PERC showing the city it runs the plant well.','Scroll the preview, or use Open in a tab.']},
- {id:'launch',t:'Go live',f:'audit',m:{hash:'#/',fresh:1},c:'The audit becomes a live twin',n:['Click Build a digital twin, choose Sandstone Valley, click Continue, then Ship the twin.','A few seconds. Then click Open the twin, or press Next.']},
+ {id:'eng',t:'Engineering',f:'eng',c:'The optimizers and ML models behind every number',n:['Six models, all trained on this plant’s own export: optimizer, physics fit, ML forecast, anomaly model, survival model, Monte Carlo.','Every change is a recommendation. Their operators approve it.']},
  {id:'twin',t:'Twin',f:'plant',m:{twin:1},c:'The whole plant in 3D, with what needs attention first',n:['Click a finding on the right. The twin flies to that equipment and shows its readings.','Drag to turn the plant. Click any unit.','PRICING (talk, don’t show a number): how many sites and their size; which historian and how much history; audit only or live twin across sites; who pays power and chemicals and who keeps savings; PERC tool or service to a client; any renewal coming up.','Close: one plant with messy data, and a date for its export.']}];
 const $=s=>document.querySelector(s),ready={},queue={};let i=0;
 document.querySelectorAll('iframe').forEach(f=>{f.onload=()=>{ready[f.id]=1;(queue[f.id]||[]).forEach(m=>f.contentWindow.postMessage(m,'*'));queue[f.id]=[]};if(f.id!=='plant')f.src=f.dataset.src});
