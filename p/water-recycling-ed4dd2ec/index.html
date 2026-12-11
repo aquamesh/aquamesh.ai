@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AquaMesh · product walkthrough</title>
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url(fonts/plus-jakarta-sans-latin.woff2);font-weight:200 800}
+@font-face{font-family:'JetBrains Mono';src:url(fonts/jetbrains-mono-latin.woff2);font-weight:100 800}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden}body{font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:#0b1230;background:#fff;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}button:focus-visible{outline:2px solid #2449e8;outline-offset:2px}
+header{display:flex;align-items:center;gap:18px;height:56px;padding:0 16px;border-bottom:1px solid #e3e7f2;flex:none}
+.mark{height:15px;color:#0b1230;flex:none}nav{display:flex;gap:2px;flex:1;justify-content:center;min-width:0}
+nav button{padding:7px 12px;border-radius:99px;color:#5c6684;font-weight:600;font-size:13.5px;white-space:nowrap}nav button:hover{background:#f2f4fb}nav button.on{background:#2449e8;color:#fff}nav button.done{color:#0b1230}
+.ctl{display:flex;gap:8px;align-items:center;flex:none}.btn{background:#2449e8;color:#fff;font-weight:700;border-radius:99px;padding:8px 18px;font-size:14px}.btn:hover{background:#1c3ccc}.gh{border:1px solid #d8deee;border-radius:99px;padding:7px 14px;font-weight:600;font-size:14px}.gh:hover{background:#f2f4fb}
+.cap{display:flex;align-items:center;gap:14px;height:38px;padding:0 16px;background:#f6f8fe;border-bottom:1px solid #e3e7f2;font-size:14px;flex:none}.cap b{font-weight:700}.cap span.g{flex:1}.tag{font:600 11px 'JetBrains Mono',monospace;letter-spacing:.03em;color:#8a5a00;background:#fff4dc;border-radius:6px;padding:3px 8px;white-space:nowrap}.pain{font:600 11px 'JetBrains Mono',monospace;color:#14804a;background:#e7f7ee;border-radius:6px;padding:3px 8px;white-space:nowrap}.pain:empty{display:none}.when{font:600 11px 'JetBrains Mono',monospace;color:#2449e8}
+.flow{display:none;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #e3e7f2;background:#fff;font-size:13.5px;flex:none;overflow-x:auto}.flow.on{display:flex}
+.fn{display:flex;flex-direction:column;border:1px solid #e3e7f2;border-radius:10px;padding:6px 12px;white-space:nowrap}.fn b{font-size:13.5px}.fn span{font-size:11.5px;color:#5c6684}
+.fn.am{background:#0b1230;border-color:#0b1230;color:#fff}.fn.am span{color:#9fb0dc}.fa{color:#9db0f5;font-size:18px}
+.fx{margin-left:auto;display:flex;gap:6px;flex-wrap:nowrap}.fx i{font-style:normal;font:600 11px 'JetBrains Mono',monospace;color:#14804a;background:#e7f7ee;border-radius:6px;padding:4px 8px;white-space:nowrap}
+main{flex:1;position:relative;min-height:0}main>*{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}main>.on{visibility:visible}
+#notes{position:fixed;right:16px;bottom:16px;width:330px;max-width:calc(100vw - 32px);background:#0b1230;color:#e8ecfb;border-radius:14px;padding:16px 18px;font-size:14px;display:none;z-index:9;box-shadow:0 14px 40px rgba(11,18,48,.3)}#notes.on{display:block}#notes li{margin:6px 0 0 16px}#notes h3{font-size:13px;color:#9fb0dc;font-weight:600}
+@media(max-width:1180px){nav button{padding:7px 8px;font-size:12.5px}header{gap:10px}}@media(max-width:960px){nav{display:none}.ctl{margin-left:auto}}
+</style></head><body>
+<header><svg class="mark" viewBox="0 -4 986 132" role="img" aria-label="AquaMesh"><defs><clipPath id="c1"><rect x="-10" y="0" width="1010" height="100"/></clipPath><clipPath id="c2"><rect x="506" y="0" width="115" height="100"/></clipPath></defs><g fill="none" stroke="currentColor" stroke-width="11" stroke-miterlimit="6"><g clip-path="url(#c1)"><path d="M0.4,112 L46.5,13.2 L92.6,112"/><path d="M383.4,112 L429.5,13.2 L475.6,112"/></g><circle cx="172" cy="50" r="47.5"/><path d="M172,70 V126"/><path d="M278.5,0 V60 A34.5,34.5 0 0 0 347.5,60 V0"/><g clip-path="url(#c2)"><path d="M511.5,0 V100 M615.5,0 V100"/><path d="M503.3,-12 L563.5,76 L623.7,-12"/></g><path d="M669,5.5 H743 M669,50 H743 M669,94.5 H743"/><path d="M852,20 C846.5,10.5 835,5.5 818.5,5.5 C798.5,5.5 785,14.5 785,28.5 C785,43.5 798.5,47.5 817.5,50.5 C836.5,53.5 850.5,59 850.5,74 C850.5,88.5 836.5,94.5 816.5,94.5 C799,94.5 785.5,89 779.5,78.5"/><path d="M906.5,0 V100 M980.5,0 V100 M906.5,50 H980.5"/></g></svg>
+<nav id="nav" aria-label="Steps"></nav><div class="ctl"><button class="gh" id="back">Back</button><button class="btn" id="next">Next</button></div></header>
+<div class="cap"><b id="capt"></b><span class="when" id="when"></span><span class="g"></span><span class="pain" id="pain"></span><span class="tag">Simulated plant</span></div>
+<div class="flow" id="flow"><div class="fn"><b>Your sensors</b><span>already installed</span></div><span class="fa">→</span><div class="fn"><b>Your SCADA / historian</b><span>one export, as it is</span></div><span class="fa">→</span><div class="fn am"><b>AquaMesh</b><span>reads tags · works around gaps · prices losses · builds the twin</span></div><span class="fa">→</span><div class="fn"><b>Your team and client</b><span>findings · report · 3D twin</span></div><div class="fx"><i>✓ no model</i><i>✓ no tag list</i><i>✓ no cleanup</i></div></div>
+<main>
+<iframe id="audit" title="Audit" data-src="audit/index.html"></iframe><iframe id="data" title="Sensors and data gaps" data-src="data.html"></iframe><iframe id="plant" title="Live digital twin" data-src="plant/index.html"></iframe><iframe id="price" title="Pricing" data-src="price.html"></iframe>
+</main>
+<aside id="notes" aria-label="Presenter notes"><h3>Presenter notes · press N to hide</h3><ul id="nl"></ul></aside>
+<script>
+const P='#/w/aquamesh/p/sandstone-valley-water-recycling-plant/';
+const DW='Answers: too much design work on our end',DG='Answers: data gaps';
+const STEPS=[
+ {id:'connect',t:'Connect',f:'audit',m:{hash:'#/',fresh:1},p:DW,flow:1,c:'The raw SCADA export goes in as it is',n:['Click Make an audit, then Membrane bioreactor (MBR).','The plant name is filled in. Click Continue, then The plant owner or manager.','Click Upload on the historian export. No file window opens. It is the raw export: gaps, dead probe and all.','Click That’s everything, then Run it. About 15 seconds.']},
+ {id:'find',t:'Find',f:'audit',m:{hash:P+'findings'},c:'Every loss, priced and traced to a reading',n:['Basin 2 is the dead-probe basin: the finding is built from the days the probe reported.','Open How it was built to show the arithmetic.']},
+ {id:'data',t:'Sensors & gaps',f:'data',p:DG,c:'Missing sensors and missing data don’t stop the audit',n:['His second pain. Top: every sensor on the plant. Red is dead, amber has gaps, dashed is not installed.','Left column: sensors they don’t have, and which are worth adding. Middle: sensors that died. Right: data that never arrived.','The point: we work around it and tell them which gaps cost money, instead of asking them to fix the data first.']},
+ {id:'twin',t:'Twin',f:'plant',m:{twin:1},c:'The whole plant in 3D, with what needs attention first',n:['Click a finding on the right. The twin flies to that equipment and shows its readings.','Drag to turn the plant. Click any unit.']},
+ {id:'report',t:'Report',f:'audit',m:{hash:P+'report'},c:'A report PERC can hand to its client',n:['Frame it as PERC showing the city it runs the plant well.','Scroll the preview, or use Open in a tab.']},
+ {id:'price',t:'Pricing',f:'price',c:'Priced to your sites. What we need to learn',n:['Do not quote a number. Walk the six questions and ask them.','Close on one plant with messy data, and a date for its export.']}];
+const $=s=>document.querySelector(s),ready={},queue={};let i=0;
+document.querySelectorAll('iframe').forEach(f=>{f.onload=()=>{ready[f.id]=1;(queue[f.id]||[]).forEach(m=>f.contentWindow.postMessage(m,'*'));queue[f.id]=[]};if(f.id!=='plant')f.src=f.dataset.src});
+const warm=()=>{const f=$('#plant');if(!f.src)f.src=f.dataset.src};
+const send=(id,m)=>ready[id]?$('#'+id).contentWindow.postMessage(m,'*'):(queue[id]=[m]);
+STEPS.forEach((s,k)=>{if(!s.t)return;const b=document.createElement('button');b.textContent=s.t;b.onclick=()=>go(k);s.b=b;$('#nav').append(b)});
+function go(k){i=Math.max(0,Math.min(STEPS.length-1,k));const s=STEPS[i];if(i>=2)warm();if(s.f==='plant')setTimeout(()=>{try{$('#plant').contentWindow.__startTwin?.()}catch{}},300);document.querySelectorAll('main>*').forEach(e=>e.classList.toggle('on',e.id===s.f));if(s.m)send(s.f,s.m);STEPS.forEach((x,j)=>{if(x.b){x.b.className=j===i?'on':j<i?'done':'';x.b.toggleAttribute('aria-current',j===i)}});$('#capt').textContent=s.c;$('#pain').textContent=s.p||'';$('#flow').classList.toggle('on',!!s.flow);$('#when').textContent=s.w||'';$('#back').style.visibility=i?'':'hidden';$('#next').style.visibility=i<STEPS.length-1?'':'hidden';$('#nl').replaceChildren(...s.n.map(t=>Object.assign(document.createElement('li'),{textContent:t})))}
+$('#next').onclick=()=>go(i+1);$('#back').onclick=()=>go(i-1);
+const key=k=>{if(k==='n'||k==='N')$('#notes').classList.toggle('on');if(k==='ArrowRight'||k==='PageDown')go(i+1);if(k==='ArrowLeft'||k==='PageUp')go(i-1)};
+addEventListener('keydown',e=>key(e.key));
+addEventListener('message',e=>{if(e.data?.key)key(e.data.key);if(e.data?.go)go(STEPS.findIndex(s=>s.id===e.data.go))});go(0);
+</script></body></html>

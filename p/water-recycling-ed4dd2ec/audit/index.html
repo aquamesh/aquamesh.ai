@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>AquaMesh Platform</title>
+<link rel="stylesheet" href="ui.css" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <clipPath id="wm-cap"><rect x="-10" y="0" width="1010" height="100" /></clipPath><clipPath id="wm-m"><rect x="506" y="0" width="115" height="100" /></clipPath>
+  <symbol id="wordmark" viewBox="0 -4 986 132"><g fill="none" stroke="currentColor" stroke-width="11" stroke-miterlimit="6">
+    <g clip-path="url(#wm-cap)"><path d="M0.4,112 L46.5,13.2 L92.6,112" /><path d="M383.4,112 L429.5,13.2 L475.6,112" /></g>
+    <circle cx="172" cy="50" r="47.5" /><path d="M172,70 V126" /><path d="M278.5,0 V60 A34.5,34.5 0 0 0 347.5,60 V0" />
+    <g clip-path="url(#wm-m)"><path d="M511.5,0 V100 M615.5,0 V100" /><path d="M503.3,-12 L563.5,76 L623.7,-12" /></g>
+    <path d="M669,5.5 H743 M669,50 H743 M669,94.5 H743" />
+    <path d="M852,20 C846.5,10.5 835,5.5 818.5,5.5 C798.5,5.5 785,14.5 785,28.5 C785,43.5 798.5,47.5 817.5,50.5 C836.5,53.5 850.5,59 850.5,74 C850.5,88.5 836.5,94.5 816.5,94.5 C799,94.5 785.5,89 779.5,78.5" />
+    <path d="M906.5,0 V100 M980.5,0 V100 M906.5,50 H980.5" /></g></symbol>
+</svg>
+<div id="app">
+  <aside class="side">
+    <a class="mark" href="#/"><svg viewBox="0 -4 986 132" role="img" aria-label="AquaMesh"><use href="#wordmark" /></svg></a>
+    <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+    <select id="wsel" aria-label="Workspace"></select>
+    <button class="newchat" id="newchat">＋ New chat</button>
+    <div class="rail" id="rail" aria-label="Saved work"></div>
+    <div class="lbl">Workspace</div>
+    <a class="nav" data-r="library" href="#/library">Library</a>
+    <a class="nav" data-r="knowledge" href="#/knowledge">Knowledge</a>
+    <a class="nav" data-r="settings" href="#/settings">How it works</a>
+    <a class="nav" data-r="learning" href="#/learning">Learning</a>
+    
+    <div class="foot"><div class="row" style="margin-top:8px"><button class="sm" id="theme">◐ Theme</button><button class="sm" id="newws">＋ Workspace</button></div></div>
+  </aside>
+  <main class="main" id="view"></main>
+  <aside class="chat" id="chat"></aside>
+</div>
+<button class="btn" id="askbtn" style="position:fixed;right:22px;bottom:22px;box-shadow:0 8px 24px rgba(36,73,232,.35);z-index:20">Ask the assistant</button>
+<script src="data.js"></script><script src="shim.js"></script><script src="app.js"></script>
+</body>
+</html>
