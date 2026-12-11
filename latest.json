@@ -1,18 +1,6 @@
 {
-  "at": "2026-12-10T04:33:33.328Z",
+  "at": "2026-12-11T06:47:27.803Z",
   "findings": [
-    {
-      "sev": "warn",
-      "id": "desc-length",
-      "url": "https://aquamesh.ai/",
-      "msg": "meta description is 183 chars (aim for 70 to 160)"
-    },
-    {
-      "sev": "warn",
-      "id": "desc-length",
-      "url": "https://aquamesh.ai/modeling.html",
-      "msg": "meta description is 201 chars (aim for 70 to 160)"
-    },
     {
       "sev": "warn",
       "id": "desc-length",
@@ -21,9 +9,21 @@
     },
     {
       "sev": "warn",
+      "id": "desc-length",
+      "url": "https://aquamesh.ai/",
+      "msg": "meta description is 183 chars (aim for 70 to 160)"
+    },
+    {
+      "sev": "warn",
       "id": "jsonld-article-fields",
       "url": "https://aquamesh.ai/company.html",
       "msg": "Article missing dateModified, image"
+    },
+    {
+      "sev": "warn",
+      "id": "desc-length",
+      "url": "https://aquamesh.ai/modeling.html",
+      "msg": "meta description is 201 chars (aim for 70 to 160)"
     },
     {
       "sev": "warn",
@@ -39,15 +39,15 @@
     },
     {
       "sev": "warn",
-      "id": "desc-length",
-      "url": "https://aquamesh.ai/case-studies/bottling-plant.html",
-      "msg": "meta description is 191 chars (aim for 70 to 160)"
-    },
-    {
-      "sev": "warn",
       "id": "title-length",
       "url": "https://aquamesh.ai/case-studies/dairy-plant.html",
       "msg": "title is 68 chars; Google truncates near 60: \"Case study — $1.17M a year in a dairy plant’s own records | AquaMesh\""
+    },
+    {
+      "sev": "warn",
+      "id": "desc-length",
+      "url": "https://aquamesh.ai/case-studies/bottling-plant.html",
+      "msg": "meta description is 191 chars (aim for 70 to 160)"
     },
     {
       "sev": "warn",
@@ -75,9 +75,39 @@
     },
     {
       "sev": "warn",
-      "id": "external-link-broken",
-      "url": "https://aquamesh.ai/industries/food-beverage.html",
-      "msg": "links to https://www.pnnl.gov/main/publications/external/technical_reports/PNNL-19634.pdf (unreachable)"
+      "id": "title-length",
+      "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
+      "msg": "title is 73 chars; Google truncates near 60: \"Saudi Integrated Refinery & Petrochemical Complex — case study | AquaMesh\""
+    },
+    {
+      "sev": "warn",
+      "id": "desc-length",
+      "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
+      "msg": "meta description is 192 chars (aim for 70 to 160)"
+    },
+    {
+      "sev": "warn",
+      "id": "jsonld-missing",
+      "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
+      "msg": "no JSON-LD structured data"
+    },
+    {
+      "sev": "warn",
+      "id": "html-weight",
+      "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
+      "msg": "HTML is 1841 KB"
+    },
+    {
+      "sev": "warn",
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/privacy.html",
+      "msg": "missing og:title, og:description; link previews degrade"
+    },
+    {
+      "sev": "warn",
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/cookies.html",
+      "msg": "missing og:title, og:description; link previews degrade"
     },
     {
       "sev": "warn",
@@ -100,24 +130,6 @@
     {
       "sev": "warn",
       "id": "og-missing",
-      "url": "https://aquamesh.ai/cookies.html",
-      "msg": "missing og:title, og:description; link previews degrade"
-    },
-    {
-      "sev": "warn",
-      "id": "og-missing",
-      "url": "https://aquamesh.ai/privacy.html",
-      "msg": "missing og:title, og:description; link previews degrade"
-    },
-    {
-      "sev": "warn",
-      "id": "og-missing",
-      "url": "https://aquamesh.ai/terms.html",
-      "msg": "missing og:title, og:description; link previews degrade"
-    },
-    {
-      "sev": "warn",
-      "id": "og-missing",
       "url": "https://aquamesh.ai/do-not-sell.html",
       "msg": "missing og:title, og:description; link previews degrade"
     },
@@ -129,27 +141,9 @@
     },
     {
       "sev": "warn",
-      "id": "title-length",
-      "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
-      "msg": "title is 73 chars; Google truncates near 60: \"Saudi Integrated Refinery & Petrochemical Complex — case study | AquaMesh\""
-    },
-    {
-      "sev": "warn",
-      "id": "desc-length",
-      "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
-      "msg": "meta description is 192 chars (aim for 70 to 160)"
-    },
-    {
-      "sev": "warn",
-      "id": "jsonld-missing",
-      "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
-      "msg": "no JSON-LD structured data"
-    },
-    {
-      "sev": "warn",
-      "id": "html-weight",
-      "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
-      "msg": "HTML is 1841 KB"
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/terms.html",
+      "msg": "missing og:title, og:description; link previews degrade"
     },
     {
       "sev": "warn",
@@ -176,28 +170,10 @@
       "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
     },
     {
-      "sev": "warn",
-      "id": "external-link-broken",
-      "url": "https://aquamesh.ai/blog/wastewater-blower-vfd-energy-savings-erode.html",
-      "msg": "links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)"
-    },
-    {
-      "sev": "warn",
-      "id": "external-link-broken",
-      "url": "https://aquamesh.ai/blog/aeration-energy-cost-wastewater-plants.html",
-      "msg": "links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)"
-    },
-    {
       "sev": "error",
       "id": "link-broken",
       "url": "https://aquamesh.ai/blog/do-sensor-calibration-interval-activated-sludge.html",
       "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
-    },
-    {
-      "sev": "warn",
-      "id": "title-length",
-      "url": "https://aquamesh.ai/blog/connect-press-release-physical-ai.html",
-      "msg": "title is 70 chars; Google truncates near 60: \"AquaMesh physical AI: early detection for industrial plants | AquaMesh\""
     },
     {
       "sev": "warn",
@@ -213,14 +189,20 @@
     },
     {
       "sev": "warn",
-      "id": "jsonld-article-fields",
-      "url": "https://aquamesh.ai/insights/metal-finishing-rinse-control-decisions.html",
-      "msg": "Article missing image"
+      "id": "title-length",
+      "url": "https://aquamesh.ai/blog/connect-press-release-physical-ai.html",
+      "msg": "title is 70 chars; Google truncates near 60: \"AquaMesh physical AI: early detection for industrial plants | AquaMesh\""
     },
     {
       "sev": "warn",
       "id": "jsonld-article-fields",
       "url": "https://aquamesh.ai/insights/water-reuse-monitoring-failure-modes.html",
+      "msg": "Article missing image"
+    },
+    {
+      "sev": "warn",
+      "id": "jsonld-article-fields",
+      "url": "https://aquamesh.ai/insights/metal-finishing-rinse-control-decisions.html",
       "msg": "Article missing image"
     },
     {
@@ -242,12 +224,6 @@
       "msg": "generated files are stale but the rebuild failed a guardrail: sitemap would lose https://aquamesh.ai/case-studies/mechtrack-predictive-maintenance.html"
     },
     {
-      "sev": "info",
-      "id": "press-no-link",
-      "url": "https://www.dairyfoods.com/articles/99452-why-dairy-plants-still-miss-their-most-expensive-process-losses",
-      "msg": "Dairy Foods article does not link to aquamesh.ai; ask the editor to link it in the author bio"
-    },
-    {
       "sev": "warn",
       "id": "cwv-lcp",
       "url": "https://aquamesh.ai/",
@@ -258,12 +234,6 @@
       "id": "cwv-tbt",
       "url": "https://aquamesh.ai/",
       "msg": "Total blocking time 460 ms (good is under 200 ms)"
-    },
-    {
-      "sev": "warn",
-      "id": "cwv-regression",
-      "url": "https://aquamesh.ai/",
-      "msg": "performance score fell from 96 to 84 since last week"
     },
     {
       "sev": "warn",
@@ -288,15 +258,18 @@
       "id": "cwv-cls",
       "url": "https://aquamesh.ai/industries/industrial-water.html",
       "msg": "CLS 0.146 (good is under 0.1)"
+    },
+    {
+      "sev": "info",
+      "id": "press-no-link",
+      "url": "https://www.dairyfoods.com/articles/99452-why-dairy-plants-still-miss-their-most-expensive-process-losses",
+      "msg": "Dairy Foods article does not link to aquamesh.ai; ask the editor to link it in the author bio"
     }
   ],
   "actions": [
     "Found stale generated files; the rebuild failed a guardrail, so I committed nothing.",
-    "Crawled 52 live pages and 73 assets and files, plus 68 external links.",
-    "IndexNow: no page content changed since the last run, nothing to submit.",
-    "Checked 3 trade-press article(s): 2 link to aquamesh.ai.",
-    "Ran Lighthouse (mobile) on 5 pages.",
-    "Asked an AI answer engine 0 buyer questions; aquamesh.ai was cited in 0 ($0)."
+    "Crawled 52 live pages and 73 assets and files.",
+    "IndexNow: no page content changed since the last run, nothing to submit."
   ],
   "lighthouse": {
     "at": "2026-12-10T04:33:33.328Z",
