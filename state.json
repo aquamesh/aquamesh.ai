@@ -1,25 +1,13 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-11T06:47:27.803Z",
+  "lastRunAt": "2026-12-12T06:45:25.822Z",
   "weeklyAt": "2026-12-10T04:33:33.328Z",
   "findings": [
     {
-      "sev": "warn",
-      "id": "desc-length",
+      "sev": "error",
+      "id": "sitemap-url-status",
       "url": "https://aquamesh.ai/hardware.html",
-      "msg": "meta description is 187 chars (aim for 70 to 160)"
-    },
-    {
-      "sev": "warn",
-      "id": "desc-length",
-      "url": "https://aquamesh.ai/",
-      "msg": "meta description is 183 chars (aim for 70 to 160)"
-    },
-    {
-      "sev": "warn",
-      "id": "jsonld-article-fields",
-      "url": "https://aquamesh.ai/company.html",
-      "msg": "Article missing dateModified, image"
+      "msg": "sitemap URL returns 503"
     },
     {
       "sev": "warn",
@@ -28,10 +16,46 @@
       "msg": "meta description is 201 chars (aim for 70 to 160)"
     },
     {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/modeling.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
       "sev": "warn",
       "id": "desc-length",
-      "url": "https://aquamesh.ai/products/aquaspectra.html",
-      "msg": "meta description is 179 chars (aim for 70 to 160)"
+      "url": "https://aquamesh.ai/",
+      "msg": "meta description is 183 chars (aim for 70 to 160)"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "warn",
+      "id": "jsonld-article-fields",
+      "url": "https://aquamesh.ai/company.html",
+      "msg": "Article missing dateModified, image"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/company.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/products/aqualink-hub.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/products/compute-blade.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
     },
     {
       "sev": "warn",
@@ -40,16 +64,46 @@
       "msg": "meta description is 250 chars (aim for 70 to 160)"
     },
     {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/case-studies/",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/case-studies/water-reuse-plant.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/products/asona.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
       "sev": "warn",
       "id": "title-length",
       "url": "https://aquamesh.ai/case-studies/dairy-plant.html",
       "msg": "title is 68 chars; Google truncates near 60: \"Case study — $1.17M a year in a dairy plant’s own records | AquaMesh\""
     },
     {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/case-studies/dairy-plant.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
       "sev": "warn",
       "id": "desc-length",
       "url": "https://aquamesh.ai/case-studies/bottling-plant.html",
       "msg": "meta description is 191 chars (aim for 70 to 160)"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/case-studies/bottling-plant.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
     },
     {
       "sev": "warn",
@@ -76,6 +130,24 @@
       "msg": "HTML is 885 KB"
     },
     {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/products/mechtrack.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "warn",
+      "id": "desc-length",
+      "url": "https://aquamesh.ai/products/aquaspectra.html",
+      "msg": "meta description is 179 chars (aim for 70 to 160)"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/products/aquaspectra.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
       "sev": "warn",
       "id": "title-length",
       "url": "https://aquamesh.ai/case-studies/refinery-complex.html",
@@ -100,16 +172,10 @@
       "msg": "HTML is 1841 KB"
     },
     {
-      "sev": "warn",
-      "id": "og-missing",
-      "url": "https://aquamesh.ai/privacy.html",
-      "msg": "missing og:title, og:description; link previews degrade"
-    },
-    {
-      "sev": "warn",
-      "id": "og-missing",
-      "url": "https://aquamesh.ai/cookies.html",
-      "msg": "missing og:title, og:description; link previews degrade"
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
     },
     {
       "sev": "warn",
@@ -130,22 +196,94 @@
       "msg": "HTML is 1383 KB"
     },
     {
-      "sev": "warn",
-      "id": "og-missing",
-      "url": "https://aquamesh.ai/do-not-sell.html",
-      "msg": "missing og:title, og:description; link previews degrade"
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/industries/food-beverage.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/industries/industrial-water.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/industries/manufacturing.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/industries/municipal.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/industries/data-centers.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/industries/pharma-biotech.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
     },
     {
       "sev": "warn",
-      "id": "desc-length",
-      "url": "https://aquamesh.ai/basin/",
-      "msg": "meta description is 171 chars (aim for 70 to 160)"
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/privacy.html",
+      "msg": "missing og:title, og:description; link previews degrade"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/privacy.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "warn",
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/cookies.html",
+      "msg": "missing og:title, og:description; link previews degrade"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/cookies.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
     },
     {
       "sev": "warn",
       "id": "og-missing",
       "url": "https://aquamesh.ai/terms.html",
       "msg": "missing og:title, og:description; link previews degrade"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/terms.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "warn",
+      "id": "og-missing",
+      "url": "https://aquamesh.ai/do-not-sell.html",
+      "msg": "missing og:title, og:description; link previews degrade"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/do-not-sell.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "warn",
+      "id": "desc-length",
+      "url": "https://aquamesh.ai/basin/",
+      "msg": "meta description is 171 chars (aim for 70 to 160)"
     },
     {
       "sev": "warn",
@@ -163,7 +301,49 @@
       "sev": "error",
       "id": "link-broken",
       "url": "https://aquamesh.ai/blog/industrial-pretreatment-self-monitoring-gaps.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/industrial-pretreatment-self-monitoring-gaps.html",
       "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/ammonia-sensor-drift-wastewater-aeration-control.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/ph-sensor-drift-wastewater-activated-sludge.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/wastewater-blower-vfd-energy-savings-erode.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/do-sensor-calibration-interval-activated-sludge.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/do-sensor-calibration-interval-activated-sludge.html",
+      "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/nitrogen-permit-compliance-sampling-gap.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
     },
     {
       "sev": "error",
@@ -174,8 +354,8 @@
     {
       "sev": "error",
       "id": "link-broken",
-      "url": "https://aquamesh.ai/blog/do-sensor-calibration-interval-activated-sludge.html",
-      "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
+      "url": "https://aquamesh.ai/blog/cooling-tower-blowdown-conductivity-sensor-drift.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
     },
     {
       "sev": "warn",
@@ -187,7 +367,49 @@
       "sev": "error",
       "id": "link-broken",
       "url": "https://aquamesh.ai/blog/water-online-sewer-repair-evidence.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/water-online-sewer-repair-evidence.html",
       "msg": "links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/intermittent-aeration-nitrogen-removal-do-control.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/data-center-wue-measurement-gap.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/aeration-energy-cost-wastewater-plants.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/dairy-foods-process-losses.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/california-data-center-water-reporting.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/what-25-days-of-historian-data-shows.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
     },
     {
       "sev": "warn",
@@ -196,10 +418,22 @@
       "msg": "title is 70 chars; Google truncates near 60: \"AquaMesh physical AI: early detection for industrial plants | AquaMesh\""
     },
     {
-      "sev": "warn",
-      "id": "jsonld-article-fields",
-      "url": "https://aquamesh.ai/insights/water-reuse-monitoring-failure-modes.html",
-      "msg": "Article missing image"
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/connect-press-release-physical-ai.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/why-parallel-equipment-drifts.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/blog/spectral-change-analysis-vs-calibrated-parameters.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
     },
     {
       "sev": "warn",
@@ -208,10 +442,52 @@
       "msg": "Article missing image"
     },
     {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/insights/metal-finishing-rinse-control-decisions.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
       "sev": "warn",
       "id": "jsonld-article-fields",
       "url": "https://aquamesh.ai/insights/liquid-cooling-water-quality-decisions.html",
       "msg": "Article missing image"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/insights/liquid-cooling-water-quality-decisions.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/insights/spectral-sensing-ai-industrial-water.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "warn",
+      "id": "jsonld-article-fields",
+      "url": "https://aquamesh.ai/insights/water-reuse-monitoring-failure-modes.html",
+      "msg": "Article missing image"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/insights/water-reuse-monitoring-failure-modes.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "link-broken",
+      "url": "https://aquamesh.ai/case-studies/starch-plant.html",
+      "msg": "links to https://aquamesh.ai/hardware.html which returns 503"
+    },
+    {
+      "sev": "error",
+      "id": "llms-broken",
+      "url": "https://aquamesh.ai/hardware.html",
+      "msg": "llms.txt links here and it returns 503"
     },
     {
       "sev": "info",

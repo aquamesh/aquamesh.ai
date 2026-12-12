@@ -1,6 +1,6 @@
-# SEO report, 2026-12-11
+# SEO report, 2026-12-12
 
-**AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-12-10). Site errors: 5.
+**AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-12-10). Site errors: 52.
 
 ## Do this week
 Nothing: every tracked question already cites aquamesh.ai, or none was diagnosed.
@@ -37,15 +37,28 @@ Cited in AI answers to 0 of the tracked buyer questions.
 </details>
 
 ## Site health (52 pages crawled)
-- **link-broken** (4)
-  - `/blog/industrial-pretreatment-self-monitoring-gaps.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
-  - `/blog/nitrogen-permit-compliance-sampling-gap.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
-  - `/blog/do-sensor-calibration-interval-activated-sludge.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
-  - `/blog/water-online-sewer-repair-evidence.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
+- **link-broken** (49)
+  - `/modeling.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/company.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/products/aqualink-hub.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/products/compute-blade.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/case-studies/`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/case-studies/water-reuse-plant.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/products/asona.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/case-studies/dairy-plant.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/case-studies/bottling-plant.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/products/mechtrack.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - `/products/aquaspectra.html`: links to https://aquamesh.ai/hardware.html which returns 503
+  - and 37 more
+- **sitemap-url-status** (1)
+  - `/hardware.html`: sitemap URL returns 503
+- **llms-broken** (1)
+  - `/hardware.html`: llms.txt links here and it returns 503
 - **drift-unfixable** (1)
   - `/`: generated files are stale but the rebuild failed a guardrail: sitemap would lose https://aquamesh.ai/case-studies/mechtrack-predictive-maintenance.html
 
-Since the last run: 0 new, 4 resolved.
+Since the last run: 43 new, 1 resolved.
 
 <details><summary>Core Web Vitals, lab, mobile (2026-12-10)</summary>
 
@@ -59,16 +72,15 @@ Since the last run: 0 new, 4 resolved.
 
 </details>
 
-<details><summary>37 warnings</summary>
+<details><summary>36 warnings</summary>
 
-- **desc-length** (10)
-  - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
-  - `/`: meta description is 183 chars (aim for 70 to 160)
+- **desc-length** (9)
   - `/modeling.html`: meta description is 201 chars (aim for 70 to 160)
-  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
+  - `/`: meta description is 183 chars (aim for 70 to 160)
   - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
   - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
   - `/case-studies/mechtrack-predictive-maintenance.html`: meta description is 179 chars (aim for 70 to 160)
+  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
   - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
   - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
   - `/basin/`: meta description is 171 chars (aim for 70 to 160)
@@ -81,9 +93,9 @@ Since the last run: 0 new, 4 resolved.
   - `/blog/connect-press-release-physical-ai.html`: title is 70 chars; Google truncates near 60: "AquaMesh physical AI: early detection for industrial plants | AquaMesh"
 - **jsonld-article-fields** (4)
   - `/company.html`: Article missing dateModified, image
-  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
   - `/insights/metal-finishing-rinse-control-decisions.html`: Article missing image
   - `/insights/liquid-cooling-water-quality-decisions.html`: Article missing image
+  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
 - **jsonld-missing** (4)
   - `/case-studies/mechtrack-predictive-maintenance.html`: no JSON-LD structured data
   - `/case-studies/refinery-complex.html`: no JSON-LD structured data
@@ -92,8 +104,8 @@ Since the last run: 0 new, 4 resolved.
 - **og-missing** (4)
   - `/privacy.html`: missing og:title, og:description; link previews degrade
   - `/cookies.html`: missing og:title, og:description; link previews degrade
-  - `/do-not-sell.html`: missing og:title, og:description; link previews degrade
   - `/terms.html`: missing og:title, og:description; link previews degrade
+  - `/do-not-sell.html`: missing og:title, og:description; link previews degrade
 - **html-weight** (3)
   - `/case-studies/mechtrack-predictive-maintenance.html`: HTML is 885 KB
   - `/case-studies/refinery-complex.html`: HTML is 1841 KB
