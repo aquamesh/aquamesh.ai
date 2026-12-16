@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AquaMesh | AI agents for industrial plants</title>
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Optimization cost too much for most plants. AquaMesh AI agents learn your plant from the data you already have, find and price what it is losing, and test every fix before anything changes." />
+  <meta name="description" content="Optimization cost too much for most plants. AquaMesh AI agents build your plant's model from its own data, find and price what it is losing, and test every fix before anything changes." />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <style>
@@ -42,6 +42,12 @@
     .frame-tag { position: absolute; right: 6px; top: -26px; font: 500 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
     @keyframes rise { from { opacity: 0; transform: rotateX(14deg) translateY(40px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .frame { animation: none; } }
+    .proof-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 28px 0 32px; border-top: 1px solid var(--rule); list-style: none; margin: 0; }
+    .proof-strip li { text-align: center; padding: 0 12px; border-left: 1px solid var(--rule); }
+    .proof-strip li:first-child { border-left: 0; }
+    .proof-strip b { display: block; font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--blue); }
+    .proof-strip span { display: block; margin-top: 8px; font-size: .95rem; font-weight: 600; color: var(--ink); }
+    .proof-strip i { display: block; margin-top: 4px; font: 500 .66rem var(--mono); letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: var(--ink-3); }
     .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; padding: 26px 0 30px; border-top: 1px solid var(--rule); font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
     .badge-row { display: flex; justify-content: center; padding-bottom: 8px; }
 
@@ -117,7 +123,7 @@
       .hw { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .demo-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 520px) { .inds { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 520px) { .inds { grid-template-columns: minmax(0, 1fr); } .proof-strip span { font-size: .8rem; } .proof-strip li { padding: 0 6px; } }
   </style>
 </head>
 <body>
@@ -193,7 +199,7 @@
         <a href="../blog/index.html">Blog</a>
         <a href="../company.html">Company</a>
       </nav>
-      <a class="btn btn-sm" href="mailto:info@aquamesh.ai?subject=Free%20audit%20request">Book a free audit</a>
+      <a class="btn btn-sm" href="mailto:info@aquamesh.ai?subject=Intro%20call">Book a call</a>
     </div>
   </header>
 
@@ -201,12 +207,11 @@
     <section class="hero2">
       <div class="wrap">
         <h1>Optimization cost too much for most plants. <span class="accent">AI agents change the math.</span></h1>
-        <p class="sub">AquaMesh AI agents learn your plant from the data you already have, find and price what it is losing, and test every fix before anything changes.</p>
+        <p class="sub">AI agents build your plant's model from its own data. Your operators approve every change.</p>
         <div class="actions">
-          <a class="btn" href="mailto:info@aquamesh.ai?subject=Free%20audit%20request">Book a free audit <svg class="ic"><use href="#i-arrow" /></svg></a>
+          <a class="btn" href="mailto:info@aquamesh.ai?subject=Intro%20call">Book a call <svg class="ic"><use href="#i-arrow" /></svg></a>
           <a class="btn btn-ghost" href="#demo">Watch the demo</a>
         </div>
-        <p class="trust-line"><svg class="ic"><use href="#i-lock" /></svg>Read-only to start. Nothing changes without your approval.</p>
         <div class="stage2">
           <div class="frame">
             <span class="frame-tag">Demo &middot; simulated plant data</span>
@@ -215,7 +220,7 @@
         </div>
       </div>
       <div class="wrap">
-        <p class="chips"><span>Food &amp; Beverage</span><span>Chemicals</span><span>Refining</span><span>Mining</span><span>Data Centers</span><span>Manufacturing</span><span>Pharma</span><span>Municipal</span></p>
+        <ul class="proof-strip"><li><b>2 wks</b><span>Data to priced losses</span><i>Target</i></li><li><b>6</b><span>Plant types, one engine</span><i>Modelled</i></li><li><b>0</b><span>Changes without approval</span><i>Read-only start</i></li></ul>
       </div>
     </section>
 
@@ -223,12 +228,12 @@
       <div class="wrap">
         <div class="sec-head c">
           <h2>Find it. Prove it. <span class="accent">Run it.</span></h2>
-          <p>One system, from the first look at your data to running the fix.</p>
+          
         </div>
         <ul class="fpr">
-          <li><img src="../assets/next/r-find.webp" alt="" loading="lazy" decoding="async" /><p class="k">01 Find</p><h3>Every loss, priced.</h3><p>Agents read your historian, SCADA and lab data and put a dollar value on each loss.</p></li>
-          <li><img src="../assets/next/r-engineer.webp" alt="" loading="lazy" decoding="async" /><p class="k">02 Prove</p><h3>Tested before it ships.</h3><p>Each fix runs on a physics model of your plant before anything changes.</p></li>
-          <li><img src="../assets/next/r-run.webp" alt="" loading="lazy" decoding="async" /><p class="k">03 Run</p><h3>Your team stays in charge.</h3><p>Agents advise, or act within the limits your operators set.</p></li>
+          <li><img src="../assets/next/r-find.webp" alt="" loading="lazy" decoding="async" /><p class="k">01 Find</p><h3>Every loss, priced.</h3></li>
+          <li><img src="../assets/next/r-engineer.webp" alt="" loading="lazy" decoding="async" /><p class="k">02 Prove</p><h3>Tested before anything changes.</h3></li>
+          <li><img src="../assets/next/r-run.webp" alt="" loading="lazy" decoding="async" /><p class="k">03 Run</p><h3>Run under your controls.</h3></li>
         </ul>
       </div>
     </section>
@@ -237,16 +242,16 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Plant data in. <span class="accent">Live plant out.</span></h2>
-          <p>Audit, digital twin and plant chat, in one platform.</p>
+          
         </div>
         <div class="player">
           <video src="../assets/next/platform-reel.mp4" poster="../assets/next/reel-poster.webp" muted loop playsinline controls preload="none" aria-label="AquaMesh platform demo on simulated plant data"></video>
         </div>
         <ol class="demo-steps">
-          <li><b>Audit</b>Priced findings from plant data</li>
-          <li><b>Twin</b>The plant, live in 3D</li>
-          <li><b>Ask</b>Answers from live data</li>
-          <li><b>Act</b>A person approves</li>
+          <li><b>Assess</b></li>
+          <li><b>Twin</b></li>
+          <li><b>Ask</b></li>
+          <li><b>Act</b></li>
         </ol>
       </div>
     </section>
@@ -257,7 +262,7 @@
         <div>
           <div class="sec-head">
             <h2>Any plant. <span class="accent">One model.</span></h2>
-            <p>Each new site starts from what the last one learned. Nothing is rebuilt from scratch.</p>
+            
           </div>
           <ul class="inds"><li><a href="../industries/food-beverage.html"><span class="ind-ic"><svg class="ic"><use href="#i-coins" /></svg></span>Food &amp; Beverage<svg class="ic arr"><use href="#i-arrow" /></svg></a></li><li><a href="../case-studies/refinery-complex.html"><span class="ind-ic"><svg class="ic"><use href="#i-flask" /></svg></span>Chemicals &amp; Refining<svg class="ic arr"><use href="#i-arrow" /></svg></a></li><li><a href="../case-studies/phosphate-complex.html"><span class="ind-ic"><svg class="ic"><use href="#i-cube" /></svg></span>Mining<svg class="ic arr"><use href="#i-arrow" /></svg></a></li><li><a href="../industries/manufacturing.html"><span class="ind-ic"><svg class="ic"><use href="#i-factory" /></svg></span>Manufacturing<svg class="ic arr"><use href="#i-arrow" /></svg></a></li><li><a href="../industries/pharma-biotech.html"><span class="ind-ic"><svg class="ic"><use href="#i-target" /></svg></span>Pharma &amp; Biotech<svg class="ic arr"><use href="#i-arrow" /></svg></a></li><li><a href="../industries/data-centers.html"><span class="ind-ic"><svg class="ic"><use href="#i-db" /></svg></span>Data Centers<svg class="ic arr"><use href="#i-arrow" /></svg></a></li><li><a href="../industries/municipal.html"><span class="ind-ic"><svg class="ic"><use href="#i-nodes" /></svg></span>Municipal &amp; Utilities<svg class="ic arr"><use href="#i-arrow" /></svg></a></li><li><a href="../industries/industrial-water.html"><span class="ind-ic"><svg class="ic"><use href="#i-drop" /></svg></span>Water &amp; Wastewater<svg class="ic arr"><use href="#i-arrow" /></svg></a></li></ul>
         </div>
@@ -270,9 +275,9 @@
           <h2>Found in the plant's <span class="accent">own data.</span></h2>
         </div>
         <div class="nums">
-          <a href="../case-studies/phosphate-complex.html"><b>$11.3M</b><span>a year, phosphate complex</span><small>Full audit and 3D twin &rarr;</small></a>
-          <a href="../case-studies/refinery-complex.html"><b>$3.0M</b><span>a year, refinery</span><small>Full audit and 3D twin &rarr;</small></a>
-          <a href="../case-studies/dairy-plant.html"><b>$1.17M</b><span>a year, dairy plant</span><small>Full audit &rarr;</small></a>
+          <a href="../case-studies/phosphate-complex.html"><b>$11.3M</b><span>a year, phosphate complex</span><small>Assessment and 3D twin &rarr;</small></a>
+          <a href="../case-studies/refinery-complex.html"><b>$3.0M</b><span>a year, refinery</span><small>Assessment and 3D twin &rarr;</small></a>
+          <a href="../case-studies/dairy-plant.html"><b>$1.17M</b><span>a year, dairy plant</span><small>Assessment &rarr;</small></a>
         </div>
         <p class="proof-note">Modelled plants. <a href="../case-studies/index.html">All case studies</a></p>
       </div>
@@ -282,7 +287,7 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Built by us. <span class="accent br">Works with what you have.</span></h2>
-          <p>Start on your existing sensors. Add ours only where there is a gap.</p>
+          
         </div>
         <ul class="hw"><li><a href="../products/mechtrack.html"><span class="hw-img"><img src="../assets/next/sensor-mechtrack.webp" alt="MechTrack" loading="eager" decoding="async" /></span><b>MechTrack&trade;</b><small>Machine health</small></a></li><li><a href="../products/asona.html"><span class="hw-img"><img src="../assets/next/sensor-asona.webp" alt="asona" loading="eager" decoding="async" /></span><b>asona&trade;</b><small>AI acoustic camera</small><em>Soon</em></a></li><li><a href="../products/aquaspectra.html"><span class="hw-img"><img src="../assets/next/sensor-aquaspectra.webp" alt="AquaSpectra" loading="eager" decoding="async" /></span><b>AquaSpectra&trade;</b><small>Process chemistry</small></a></li><li><a href="../products/aqualink-hub.html"><span class="hw-img"><img src="../assets/next/sensor-aqualink.webp" alt="AquaLink Hub" loading="eager" decoding="async" /></span><b>AquaLink Hub&trade;</b><small>Connects any sensor</small></a></li></ul>
       </div>
@@ -292,22 +297,22 @@
       <div class="wrap">
         <div class="sec-head">
           <h2>Agents recommend. <span class="accent">Operators decide.</span></h2>
-          <p>Read-only to start. You choose how far to go.</p>
+          
         </div>
         <ol class="ladder">
-          <li><span class="disc"><svg class="ic"><use href="#i-bulb" /></svg></span><h3>Advise</h3><p>Agents explain what to change and what it is worth.</p></li>
-          <li><span class="disc"><svg class="ic"><use href="#i-check" /></svg></span><h3>Approve</h3><p>An operator signs off on every change.</p></li>
-          <li><span class="disc"><svg class="ic"><use href="#i-sliders" /></svg></span><h3>Automate</h3><p>Within limits your team sets. Back to advise any time.</p></li>
+          <li><span class="disc"><svg class="ic"><use href="#i-bulb" /></svg></span><h3>Advise</h3></li>
+          <li><span class="disc"><svg class="ic"><use href="#i-check" /></svg></span><h3>Approve</h3></li>
+          <li><span class="disc"><svg class="ic"><use href="#i-sliders" /></svg></span><h3>Automate</h3></li>
         </ol>
       </div>
     </section>
 
     <div class="wrap">
       <section class="cta2" id="contact">
-        <h2>Not sure where to start? <span class="accent">The free audit finds it.</span></h2>
-        <p>Send us your plant data. We'll show where AquaMesh pays off first.</p>
+        <h2>Pick one problem. <span class="accent">We prove it on your data.</span></h2>
+        
         <div class="actions">
-          <a class="btn btn-light" href="mailto:info@aquamesh.ai?subject=Free%20audit%20request">Book a free audit <svg class="ic"><use href="#i-arrow" /></svg></a>
+          <a class="btn btn-light" href="mailto:info@aquamesh.ai?subject=Intro%20call">Book a call <svg class="ic"><use href="#i-arrow" /></svg></a>
         </div>
       </section>
     </div>
