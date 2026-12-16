@@ -24,6 +24,16 @@
     @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(assets/fonts/plus-jakarta-sans-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   </style>
   <link rel="stylesheet" href="styles.css?v=33" />
+  <style>
+    .hero .shot-monitor { max-width: 640px; margin-left: auto; }
+    .hero-hw { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
+    .hero-hw a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 14px; background: #fff; text-decoration: none; color: var(--ink-3); font-size: .78rem; line-height: 1.3; transition: border-color .15s; }
+    .hero-hw a:hover { border-color: var(--blue); }
+    .hero-hw img { flex: none; width: 40px; height: 40px; object-fit: contain; }
+    .hero-hw b { display: block; color: var(--ink); font-size: .86rem; }
+    .card-line { font-size: 1rem; line-height: 1.5; color: var(--ink-2); margin: 4px 0 auto; }
+    @media (max-width: 1180px) { .hero-hw { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://aquamesh.ai/#organization","name":"AquaMesh","url":"https://aquamesh.ai","description":"Operational AI for industrial water: finds what a plant is losing in product, energy and chemicals, prices it, and tells operators what to change.","logo":{"@type":"ImageObject","url":"https://aquamesh.ai/assets/og.png"},"email":"info@aquamesh.ai","slogan":"The Autopilot For Industrial Water","foundingDate":"2020","address":{"@type":"PostalAddress","addressRegion":"CA","addressCountry":"US"},"legalName":"AquaMesh Inc.","founder":{"@id":"https://aquamesh.ai/company.html#alex-towfigh"},"sameAs":["https://www.linkedin.com/company/aquamesh/","https://github.com/aquamesh","https://pitchbook.com/profiles/company/534796-48","https://thewaternetwork.com/organization-c6k/aquamesh-fJmGVfoQlT4lXIl_3qa11A"]},{"@type":"Person","@id":"https://aquamesh.ai/company.html#alex-towfigh","name":"Alex Towfigh","jobTitle":"Founder and CEO","worksFor":{"@id":"https://aquamesh.ai/#organization"},"url":"https://aquamesh.ai/company.html"},{"@type":"WebSite","@id":"https://aquamesh.ai/#website","url":"https://aquamesh.ai","name":"AquaMesh","publisher":{"@id":"https://aquamesh.ai/#organization"},"inLanguage":"en"},{"@type":"Service","@id":"https://aquamesh.ai/#service","name":"Operational AI for industrial water","provider":{"@id":"https://aquamesh.ai/#organization"},"serviceType":"Industrial water operations analytics","description":"A free audit on a plant\u2019s existing historian data that identifies and prices avoidable cost in energy, chemicals and product loss, followed by optional in-situ spectral sensing.","areaServed":{"@type":"Country","name":"United States"},"audience":{"@type":"Audience","audienceType":"Industrial and municipal water operators"}}]}</script>
 </head>
 <body>
@@ -115,15 +125,14 @@
         <div class="hero-copy">
           <p class="eyebrow">The Autopilot For Industrial Plants</p>
           <h1>Run smarter<span class="dot">.</span> Spend less<span class="dot">.</span></h1>
-          <p class="lead">Operational AI for industrial plants. AquaMesh prices what your plant is losing — product, energy, chemicals, downtime — then tells your operators which change pays the most this week.</p>
+          <p class="lead">Operational AI for industrial plants. AquaMesh prices what your plant is losing, then tells your operators which change pays the most this week.</p>
           <div class="actions">
             <a class="btn" href="mailto:info@aquamesh.ai?subject=Free%20audit%20request">Book a free audit <svg class="ic"><use href="#i-arrow" /></svg></a>
             <a class="btn btn-ghost" href="#estimate">Estimate savings</a>
           </div>
           <ul class="hero-checks">
             <li><svg class="ic"><use href="#i-check" /></svg>Every finding priced per year</li>
-            <li><svg class="ic"><use href="#i-check" /></svg>Starts on the data you already record</li>
-            <li><svg class="ic"><use href="#i-check" /></svg>No new hardware to begin</li>
+                        <li><svg class="ic"><use href="#i-check" /></svg>No new hardware to begin</li>
           </ul>
         </div>
         <figure class="hero-visual">
@@ -134,10 +143,8 @@
               <img class="shot-screen" src="assets/screen.jpg" width="1800" height="1140" fetchpriority="high" decoding="async"
                    alt="The AquaMesh dashboard: a live 3D digital twin of a water treatment plant with live readings, savings and cost tiles." />
             </div>
-            <img class="shot-probe" src="assets/hero-probe.jpg" width="362" height="1320" fetchpriority="high" decoding="async"
-                 alt="The AquaSpectra smart probe: a stainless-steel inline optical water-quality sensor." />
           </div>
-          <figcaption><b>AquaSpectra™ smart probe</b> Shows what changed in your water and why — not just that a number moved.</figcaption>
+          <ul class="hero-hw" aria-label="AquaMesh hardware"><li><a href="products/mechtrack.html"><img src="assets/hardware/mechtrack.webp" alt="" width="64" height="64" decoding="async" /><span><b>MechTrack&trade;</b>Machine health</span></a></li><li><a href="products/asona.html"><img src="assets/hardware/asona.webp" alt="" width="64" height="64" decoding="async" /><span><b>asona&trade;</b>Acoustic camera</span></a></li><li><a href="products/aquaspectra.html"><img src="assets/hardware/aquaspectra.webp" alt="" width="64" height="64" decoding="async" /><span><b>AquaSpectra&trade;</b>Process quality</span></a></li><li><a href="products/aqualink-hub.html"><img src="assets/hardware/aqualink-hub.webp" alt="" width="64" height="64" decoding="async" /><span><b>AquaLink&trade; Hub</b>Any sensor</span></a></li></ul>
         </figure>
       </div>
       <div class="wrap">
@@ -161,7 +168,7 @@
         <div>
           <p class="eyebrow">Case studies</p>
           <h2>What AquaMesh finds in <span class="accent">a plant's own data.</span></h2>
-          <p class="lead">Two full case studies, a phosphate complex and a refinery, each with the complete audit and an interactive 3D twin, plus an audit of one real plant's existing history and a corn wet-milling assessment.</p>
+          <p class="lead">Full audits and interactive 3D twins of real-scale plants.</p>
           <div class="actions">
             <a class="btn btn-ghost" href="case-studies/index.html">Read the case studies <svg class="ic"><use href="#i-arrow" /></svg></a>
             <a class="mail" href="blog/index.html">Field notes <svg class="ic"><use href="#i-arrow" /></svg></a>
@@ -181,36 +188,27 @@
         <div class="head">
           <p class="eyebrow">Plant intelligence. Real impact.</p>
           <h2>What is this problem <span class="accent">costing you?</span></h2>
-          <p class="lead">Most of it goes undetected until it has already cost you — in product, downtime, energy or compliance.</p>
+          <p class="lead">Most of it goes unseen until it has already cost you.</p>
         </div>
         <div class="trio">
           <article class="card">
             <div class="card-top"><span class="num">1</span><div><h3>The problem</h3><p class="sub">What is going wrong?</p></div></div>
-            <ul class="qa">
-              <li><b>What happens?</b> Product loss, membrane fouling, permit exceedances, BOD over the sewer threshold, pumps short-cycling, air the process never needed.</li>
-              <li><b>Who to?</b> Food and beverage, industrial wastewater, dairy, pharma, manufacturing, municipal reuse.</li>
-              <li><b>What has it cost others?</b> Product down the drain. Chemicals and energy paid for twice. Surcharges billed by the pound every month. And $230K–$2.5M in Clean Water Act penalties.</li>
-              <li><b>How do you catch it today?</b> Lab results, manual checks, operator observation.</li>
-            </ul>
+            <p class="card-line">Product loss, wasted energy, failing machines and off-spec batches, found late by lab results and manual rounds.</p>
             <div class="figure slate"><span class="figure-label">Time to detection today</span><span class="figure-num">Hours – weeks</span><span class="figure-note">Lab turnaround and manual rounds</span></div>
           </article>
           <article class="card">
             <div class="card-top"><span class="num">2</span><div><h3>The cost</h3><p class="sub">What happens when you don't catch it early?</p></div></div>
             <ul class="costs">
-              <li><svg class="ic"><use href="#i-coins" /></svg><span><b>Product loss</b> Lost yield, off-spec, recalls</span></li>
-              <li><svg class="ic"><use href="#i-bolt" /></svg><span><b>Water, energy, chemicals</b> Higher OPEX</span></li>
-              <li><svg class="ic"><use href="#i-shield" /></svg><span><b>Compliance</b> Fines, penalties, reputational risk</span></li>
-              <li><svg class="ic"><use href="#i-factory" /></svg><span><b>Downtime</b> Hours offline, missed orders</span></li>
+              <li><svg class="ic"><use href="#i-coins" /></svg><span><b>Product loss</b></span></li>
+              <li><svg class="ic"><use href="#i-bolt" /></svg><span><b>Water, energy, chemicals</b></span></li>
+              <li><svg class="ic"><use href="#i-shield" /></svg><span><b>Compliance</b></span></li>
+              <li><svg class="ic"><use href="#i-factory" /></svg><span><b>Downtime</b></span></li>
             </ul>
             <div class="figure blue"><span class="figure-label">Total potential impact</span><span class="figure-num">$500K – $5M+ <small>/ year</small></span><span class="figure-note">Typical industrial range</span></div>
           </article>
           <article class="card">
             <div class="card-top"><span class="num">3</span><div><h3>The opportunity</h3><p class="sub">Could earlier visibility change the outcome?</p></div></div>
-            <ul class="qa">
-              <li><b>What would you do if you knew earlier?</b> Adjust the process, isolate the source, schedule the maintenance, prevent the release.</li>
-              <li><b>Can AquaMesh catch it?</b> <span class="verdict"><em class="yes">Yes</em> / <em class="test">Test</em> / <em>No</em></span> — we tell you which.</li>
-              <li><b>Can the result be measured?</b> Higher yield, lower OPEX, fewer upsets — tracked after the change.</li>
-            </ul>
+            <p class="card-line">Catch it early, fix the cause, and measure the result after the change.</p>
             <div class="figure green"><span class="figure-label">Potential recoverable value</span><span class="figure-num">$250K – $1M+ <small>/ year</small></span><span class="figure-note">Per facility</span></div>
           </article>
         </div>
@@ -254,10 +252,10 @@
 
         <div class="platform-grid">
           <div class="pillars">
-            <div class="pillar"><span class="disc"><svg class="ic"><use href="#i-search" /></svg></span><h3>Real-time visibility</h3><p>Ingests SCADA, sensors, lab data and live process data into one unified view.</p></div>
-            <div class="pillar"><span class="disc"><svg class="ic"><use href="#i-spark" /></svg></span><h3>AI-powered insights</h3><p>Detects anomalies, diagnoses likely causes and predicts the operational impact.</p></div>
-            <div class="pillar"><span class="disc"><svg class="ic"><use href="#i-bolt" /></svg></span><h3>Actionable recommendations</h3><p>Routes operator-approved responses and tracks what they achieved.</p></div>
-            <div class="pillar"><span class="disc"><svg class="ic"><use href="#i-chart" /></svg></span><h3>Measurable value</h3><p>Lower operating costs, fewer upsets, better compliance, higher uptime.</p></div>
+            <div class="pillar"><span class="disc"><svg class="ic"><use href="#i-search" /></svg></span><h3>Real-time visibility</h3><p>SCADA, sensors and lab data in one view.</p></div>
+            <div class="pillar"><span class="disc"><svg class="ic"><use href="#i-spark" /></svg></span><h3>AI-powered insights</h3><p>Finds anomalies and names the likely cause.</p></div>
+            <div class="pillar"><span class="disc"><svg class="ic"><use href="#i-bolt" /></svg></span><h3>Actionable recommendations</h3><p>Operators approve. We track the result.</p></div>
+            <div class="pillar"><span class="disc"><svg class="ic"><use href="#i-chart" /></svg></span><h3>Measurable value</h3><p>Lower cost, fewer upsets, more uptime.</p></div>
           </div>
 
           <aside class="finding" aria-label="Example finding">
@@ -272,51 +270,32 @@
               <p class="stream-kicker">Operations stream</p>
               <p class="stream-row"><span class="stream-dot"></span><span>Scour air eased 2%<small>TMP nominal, fouling trend flat</small></span><b>+$2.2/h</b></p>
             </div>
-            <p class="finding-note">Every finding says what is happening, why it matters, and what to check — in the operator's language, with the cost attached. Behind each one is a physics model of the unit, re-fitted to your data every 15 minutes. <a href="modeling.html">How our modeling works</a>.</p>
+            <p class="finding-note">Every finding comes priced, in the operator's language. <a href="modeling.html">How our modeling works</a>.</p>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- ── AquaSpectra ─────────────────────────────────────── -->
-    <section class="section" id="aquaspectra">
-      <div class="wrap split">
-        <div class="probe-panel">
-          <img src="assets/aquaspectra.jpg" width="296" height="900" loading="lazy" decoding="async" alt="The AquaSpectra smart probe: a stainless-steel inline optical sensor with a flanged process connection and an AquaMesh-branded body." />
-        </div>
-        <div class="split-copy">
-          <p class="eyebrow">AquaSpectra™ smart probe</p>
-          <h2>Know when your product or process changes. <span class="accent">Before it costs you.</span></h2>
-          <p class="lead">A rugged in-situ probe that reads the full spectral fingerprint of your process water, continuously — so a change shows up as it happens, not in tomorrow's lab result.</p>
-          <ul class="specs">
-            <li><span class="disc sm"><svg class="ic"><use href="#i-cube" /></svg></span><span><b>Protect product</b> Catch carryover, composition drift or residual material before it becomes rework.</span></li>
-            <li><span class="disc sm"><svg class="ic"><use href="#i-pulse" /></svg></span><span><b>Control the process</b> Track batches, transitions and CIP endpoints — and run closer to target.</span></li>
-            <li><span class="disc sm"><svg class="ic"><use href="#i-drop" /></svg></span><span><b>Reduce waste and risk</b> See product loss and organic load heading for the drain.</span></li>
-            <li><span class="disc sm"><svg class="ic"><use href="#i-flask" /></svg></span><span><b>Change analysis, plus calibrated BOD</b> The spectrum is watched for deviation and correlated with what matters; BOD is calibrated to your own samples.</span></li>
-          </ul>
-          <p class="split-foot">UV-Vis and fluorescence, with NIR and Raman options: protein residues, fermentation activity, starch, sugars and alcohols. Works across starches, sugars, dairy proteins, fats and oils, beverages, sauces and cleaning chemistry — or calibrated to your own product. <a href="insights/spectral-sensing-ai-industrial-water.html">How spectral sensing and AI work together</a>. <a href="products/aquaspectra.html">More on AquaSpectra</a> &middot; <a href="hardware.html">all our hardware</a>.</p>
-        </div>
-      </div>
+    <!-- ── Hardware ─────────────────────────────────────────── -->
+    <section class="section" id="hardware">
       <style>
-        .hw-mini{margin-top:clamp(36px,5vw,56px);padding-top:28px;border-top:1px solid var(--rule)}
-        .hw-mini-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px}
-        .hw-mini-head p{font-size:.82rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
-        .hw-mini-head a{font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}
-        .hw-mini-head a:hover{text-decoration:underline}
-        .hw-mini-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-        .hwm{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--rule);border-radius:14px;background:#fff;text-decoration:none;color:inherit;transition:border-color .15s}
-        .hwm:hover{border-color:var(--blue)}
-        .hwm-img{flex:none;width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,#f5f8fe,#e4ebfb);display:flex;align-items:center;justify-content:center}
-        .hwm-img img{max-width:54px;max-height:54px;width:auto;height:auto;display:block}
-        .hwm-t b{display:block;color:var(--ink);font-size:1rem}
-        .hwm-t small{display:block;color:var(--ink-3);font-size:.88rem;margin-top:2px}
-        .hwm-t em{display:inline-block;margin-top:5px;font-style:normal;font-size:.68rem;white-space:nowrap;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:99px;padding:2px 8px}
-        @media (max-width:980px){.hw-mini-row{gap:10px}}
-        @media (max-width:520px){.hw-mini-head{flex-direction:column;align-items:flex-start;gap:6px}.hw-mini-row{gap:10px}.hwm{flex-direction:column;text-align:center;gap:8px;padding:12px 8px}.hwm-img{width:60px;height:60px}.hwm-img img{max-width:50px;max-height:50px}.hwm-t em{white-space:nowrap}}
+        .hwg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin-top:clamp(28px,4vw,44px)}
+        .hwg a{display:flex;flex-direction:column;gap:4px;height:100%;text-decoration:none;color:inherit}
+        .hwg-img{position:relative;display:block;aspect-ratio:1/1;border-radius:var(--radius);background:linear-gradient(180deg,#f5f8fe,#e2e9fa);margin-bottom:12px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+        .hwg-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:16%;box-sizing:border-box;display:block;filter:drop-shadow(0 14px 18px rgba(11,21,48,.18))}
+        .hwg a:hover .hwg-img,.hwg a:focus-visible .hwg-img{transform:translateY(-4px)}
+        .hwg b{color:var(--ink);font-size:1.1rem}
+        .hwg small{color:var(--ink-3);font-size:.92rem;line-height:1.4}
+        .hwg em{align-self:flex-start;margin-top:6px;font-style:normal;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--navy);border-radius:99px;padding:2px 8px}
+        @media (max-width:980px){.hwg{grid-template-columns:repeat(2,minmax(0,1fr))}}
       </style>
-      <div class="wrap hw-mini">
-        <div class="hw-mini-head"><p>More AquaMesh hardware</p><a href="hardware.html">See all hardware &rarr;</a></div>
-        <div class="hw-mini-row"><a class="hwm" href="products/mechtrack.html"><span class="hwm-img"><img src="assets/hardware/mechtrack.webp" alt="MechTrack" loading="lazy" decoding="async" /></span><span class="hwm-t"><b>MechTrack&trade;</b><small>Machine health</small></span></a><a class="hwm" href="products/asona.html"><span class="hwm-img"><img src="assets/hardware/asona.webp" alt="asona" loading="lazy" decoding="async" /></span><span class="hwm-t"><b>asona&trade;</b><small>AI acoustic camera</small><em>Coming soon</em></span></a><a class="hwm" href="products/aqualink-hub.html"><span class="hwm-img"><img src="assets/hardware/aqualink-hub.webp" alt="AquaLink Hub" loading="lazy" decoding="async" /></span><span class="hwm-t"><b>AquaLink&trade; Hub</b><small>Industrial gateway</small></span></a></div>
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">Hardware</p>
+          <h2>Sensors only <span class="accent">where they pay.</span></h2>
+          <p class="lead">Start on the data you already record. Add ours where it leaves a blind spot. <a href="hardware.html">All hardware</a>.</p>
+        </div>
+        <ul class="hwg"><li><a href="products/mechtrack.html"><span class="hwg-img"><img src="assets/hardware/mechtrack.webp" alt="" loading="lazy" decoding="async" /></span><b>MechTrack&trade;</b><small>Vibration, ultrasound and temperature on rotating machines</small></a></li><li><a href="products/asona.html"><span class="hwg-img"><img src="assets/hardware/asona.webp" alt="" loading="lazy" decoding="async" /></span><b>asona&trade;</b><small>AI acoustic camera: hears leaks and faults</small><em>Coming soon</em></a></li><li><a href="products/aquaspectra.html"><span class="hwg-img"><img src="assets/hardware/aquaspectra.webp" alt="" loading="lazy" decoding="async" /></span><b>AquaSpectra&trade;</b><small>Spectral probe for product and process streams</small></a></li><li><a href="products/aqualink-hub.html"><span class="hwg-img"><img src="assets/hardware/aqualink-hub.webp" alt="" loading="lazy" decoding="async" /></span><b>AquaLink&trade; Hub</b><small>Gateway for any sensor: OPC UA, Modbus, MQTT</small></a></li></ul>
       </div>
     </section>
 
@@ -326,7 +305,7 @@
         <div class="head center">
           <p class="eyebrow">How it works</p>
           <h2>Easy. <span class="accent">Affordable.</span> Fast.</h2>
-          <p class="lead">A simple, low-risk path to real savings — you see what it is worth before you buy anything.</p>
+          <p class="lead">You see what it is worth before you buy anything.</p>
         </div>
 
         <ol class="steps">
@@ -336,12 +315,6 @@
           <li><span class="num">4</span><svg class="ic lg"><use href="#i-cycle" /></svg><h3>Continuous optimization</h3><p>AI keeps optimizing your operations and verifies the results.</p><p class="blue">More savings. Less waste. Better uptime.</p></li>
           <li><span class="num">5</span><svg class="ic lg"><use href="#i-trend" /></svg><h3>Scale as you grow</h3><p>Expand across more processes and sites.</p><p class="blue">Each site starts from what the last one learned.</p></li>
         </ol>
-
-        <div class="assure">
-          <div><span class="disc"><svg class="ic"><use href="#i-dollar" /></svg></span><h3>Low upfront cost</h3><p>Start on data alone. Sensors, when you add them, cost about <b>1/3</b> of comparable instruments.</p></div>
-          <div><span class="disc"><svg class="ic"><use href="#i-cube" /></svg></span><h3>Minimal footprint</h3><p>Compact sensors and edge computer fit in tight spaces. <b>Small footprint, big impact.</b></p></div>
-          <div><span class="disc"><svg class="ic"><use href="#i-clock" /></svg></span><h3>Fast time to value</h3><p>From free audit to operational in <b>just a few hours</b>.</p></div>
-        </div>
 
         <div class="promise">
           <svg class="ic xl"><use href="#i-shield" /></svg>
@@ -362,7 +335,7 @@
           <li><span class="disc"><svg class="ic"><use href="#i-shield" /></svg></span><h3>Advisory by default</h3><p>Nothing changes on your plant without an operator's approval. Closed-loop control is opt-in, and reversible.</p></li>
           <li><span class="disc"><svg class="ic"><use href="#i-clipboard" /></svg></span><h3>Every change on the record</h3><p>Recommendations, approvals and setting changes are logged — who, what and when.</p></li>
           <li><span class="disc"><svg class="ic"><use href="#i-bell" /></svg></span><h3>Alarms that reach a person</h3><p>Critical excursions escalate by phone down your on-call list until someone acknowledges.</p></li>
-          <li><span class="disc"><svg class="ic"><use href="#i-lock" /></svg></span><h3>Read-only and walled off</h3><p>We read your data, we don't write to your systems. Encrypted in transit and at rest, on secure cloud infrastructure, and isolated at the database level so one plant's readings are never visible to another.</p></li>
+          <li><span class="disc"><svg class="ic"><use href="#i-lock" /></svg></span><h3>Read-only and walled off</h3><p>We read your data, we don't write to your systems. Encrypted, and isolated per plant.</p></li>
         </ul>
       </div>
     </section>
@@ -373,20 +346,13 @@
         <div class="head">
           <p class="eyebrow">Roadmap</p>
           <h2>Start with one process. <span class="accent">Scale to the whole plant.</span></h2>
-          <p class="lead">Connect the data, run the models, then execute operator-approved control — highest-ROI use cases first.</p>
+          <p class="lead">Highest-ROI use cases first.</p>
         </div>
 
         <div class="stages">
           <article class="stage">
             <header><span class="num lg">1</span><div><p class="stage-when">Today</p><h3>AI recommendations</h3></div></header>
-            <p>Existing plant data and sensors — including AquaSpectra™ — combined to catch issues early, name the cause and recommend the action.</p>
-            <ul class="sources">
-              <li><svg class="ic"><use href="#i-wave" /></svg><span><b>Process data</b> Flow, pressure, temperature</span></li>
-              <li><svg class="ic"><use href="#i-camera" /></svg><span><b>Visual data</b> Cameras and acoustics</span></li>
-              <li><svg class="ic"><use href="#i-flask" /></svg><span><b>Lab data</b> LIMS and QA/QC</span></li>
-              <li><svg class="ic"><use href="#i-pulse" /></svg><span><b>AquaSpectra™</b> Inline optical water quality</span></li>
-              <li><svg class="ic"><use href="#i-db" /></svg><span><b>Existing systems</b> SCADA, PLC, historians, CMMS, ERP</span></li>
-            </ul>
+            <p>Your existing data plus our sensors catch issues early, name the cause and recommend the action.</p>
             <p class="stage-foot"><svg class="ic"><use href="#i-trend" /></svg>See developing problems hours or days earlier.</p>
           </article>
 
@@ -405,11 +371,11 @@
 
           <article class="stage">
             <header><span class="num lg">3</span><div><p class="stage-when">Future vision</p><h3>AI agents across the plant</h3></div></header>
-            <p>A growing set of AI agents monitor, predict and control critical systems across the facility — starting with water.</p>
+            <p>AI agents monitor, predict and supervise critical systems across the plant.</p>
             <ul class="agents">
-              <li><svg class="ic"><use href="#i-drop" /></svg><span><b>Water agent</b> Optimize use, reuse and discharge</span></li>
               <li><svg class="ic"><use href="#i-bolt" /></svg><span><b>Energy agent</b> Reduce energy use and peak demand</span></li>
               <li><svg class="ic"><use href="#i-gear" /></svg><span><b>Process agent</b> Maximize yield, throughput and quality</span></li>
+              <li><svg class="ic"><use href="#i-drop" /></svg><span><b>Water agent</b> Optimize use, reuse and discharge</span></li>
               <li><svg class="ic"><use href="#i-shield" /></svg><span><b>Security agent</b> Detect intrusions, safety risks and unusual activity</span></li>
             </ul>
             <p class="stage-foot"><svg class="ic"><use href="#i-chart" /></svg>Safer and more efficient, on the same infrastructure.</p>
@@ -427,11 +393,11 @@
           <p class="lead">Enterprise platforms are heavyweight. Point solutions are narrow. AquaMesh sits in the gap.</p>
         </div>
         <ul class="checks">
-          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>Uses the plant data you already have</h3><p>No rip-and-replace. Works from SCADA, PLCs, historians, LIMS and CMMS.</p></div></li>
-          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>Fast and low-cost to deploy</h3><p>Insight from existing data first; hardware only where it pays for itself.</p></div></li>
-          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>Adds targeted sensing when needed</h3><p>AquaSpectra™ goes where your instruments leave blind spots — not everywhere.</p></div></li>
-          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>AI insights tied to operational value</h3><p>Every recommendation carries its cost and the result it should deliver.</p></div></li>
-          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>Vendor-neutral</h3><p>Works with your equipment, your instruments and your control system.</p></div></li>
+          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>Uses the plant data you already have</h3></div></li>
+          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>Fast and low-cost to deploy</h3></div></li>
+          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>Adds sensors only where needed</h3></div></li>
+          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>AI insights tied to operational value</h3></div></li>
+          <li><span class="tick"><svg class="ic"><use href="#i-check" /></svg></span><div><h3>Vendor-neutral</h3></div></li>
         </ul>
       </div>
     </section>
@@ -441,7 +407,7 @@
       <div class="wrap closing-inner">
         <p class="eyebrow">See <svg class="ic"><use href="#i-arrow" /></svg> Predict <svg class="ic"><use href="#i-arrow" /></svg> Act</p>
         <h2>See value first. <span class="accent">Then decide.</span></h2>
-        <p class="lead">We'll walk through your process, your goals and the data you already keep — and show where AquaMesh would pay off first. No obligation, and no hardware to buy up front.</p>
+        <p class="lead">We'll show where AquaMesh would pay off first in your plant. No hardware to buy up front.</p>
         <div class="actions">
           <a class="btn" href="mailto:info@aquamesh.ai?subject=Demo%20request">Book a demo <svg class="ic"><use href="#i-arrow" /></svg></a>
           <a class="mail" href="mailto:info@aquamesh.ai"><svg class="ic"><use href="#i-mail" /></svg>info@aquamesh.ai</a>
