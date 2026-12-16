@@ -1,6 +1,6 @@
 # AquaMesh
 
-> Operational AI for industrial water: finds what a plant is losing in product, energy and chemicals, prices it, and tells operators what to change. AquaMesh is advisory by default: it recommends, operators decide.
+> Agent-built optimization for industrial plants: AI agents model a plant from its own data, find and price what it is losing in energy, product, water and downtime, and test every fix before anything changes. AquaMesh is advisory by default: it recommends, operators decide.
 
 AquaMesh reads the history a plant already records, models each signal and each pair of
 parallel units, prices what it finds using the plant's own tariff, and presents a ranked
@@ -53,7 +53,6 @@ what matters, and the first industrial BOD model is planned for validation again
 - [Case study: corn wet milling](https://aquamesh.ai/case-studies/starch-plant.html): NIR starch detection on the process stream wired into the operational AI.
 - [Case study: dairy processing](https://aquamesh.ai/case-studies/dairy-plant.html): A modelled dairy plant: $1.17M a year in 19 losses, priced line by line from 30 days of records.
 - [Case study: beverage bottling](https://aquamesh.ai/case-studies/bottling-plant.html): A modelled bottling plant in the live digital twin: a changeover slug caught 48 minutes before the sewer meter.
-- [Case study: MechTrack predictive maintenance](https://aquamesh.ai/case-studies/mechtrack-predictive-maintenance.html): A modelled precision manufacturer: one sensor for vibration, ultrasound, and temperature on any rotating machine, with specs and DOE benchmarks.
 - [Case study: integrated phosphate complex](https://aquamesh.ai/case-studies/phosphate-complex.html): Case study on a modelled plant, not a customer: 120 days, 125 tags, 10.8M values produced $11.3M/yr across five causes with no new hardware. Includes a 3D twin.
 - [Case study: refinery and petrochemical complex](https://aquamesh.ai/case-studies/refinery-complex.html): Case study on a modelled plant, not a customer: 150 days, 1,896 tags, 13.7M values produced $3.0M/yr across nine causes with no new hardware, checked against the simulator that made the data. Includes a 3D twin.
 - [Food & Beverage](https://aquamesh.ai/industries/food-beverage.html): Product leaving in the water, CIP endpoints, surcharge-driving load.

@@ -1,8 +1,8 @@
 {
   "site": "https://aquamesh.ai",
   "brand": "AquaMesh",
-  "description": "Operational AI for industrial water: finds what a plant is losing in product, energy and chemicals, prices it, and tells operators what to change.",
-  "generated": "2026-11-19T23:00:08.322Z",
+  "description": "Agent-built optimization for industrial plants: AI agents model a plant from its own data, find and price what it is losing in energy, product, water and downtime, and test every fix before anything changes.",
+  "generated": "2026-12-16T22:45:17.512Z",
   "license": "Readable and quotable with attribution to AquaMesh (https://aquamesh.ai).",
   "count": 17,
   "posts": [

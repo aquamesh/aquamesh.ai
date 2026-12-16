@@ -13,7 +13,7 @@ import { DIAGRAMS } from './post-diagrams.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://aquamesh.ai';
 const BRAND = 'AquaMesh';
-const TAGLINE = 'The Autopilot For Industrial Water';
+const TAGLINE = 'Agent-built optimization for industrial plants';
 const CSS_V = 'styles.css?v=33';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -125,7 +125,7 @@ const footer = (pre) => `  <footer class="footer">
         <p class="footer-tag">${TAGLINE}</p>
       </div>
       <div>
-        <p class="footer-links"><a href="${pre}industries/food-beverage.html">Food &amp; Beverage</a> &middot; <a href="${pre}industries/industrial-water.html">Industrial Water</a> &middot; <a href="${pre}industries/manufacturing.html">Manufacturing</a> &middot; <a href="${pre}industries/municipal.html">Municipal</a> &middot; <a href="${pre}industries/pharma-biotech.html">Pharma &amp; Biotech</a> &middot; <a href="${pre}industries/data-centers.html">Data Centers</a><br /><a href="${pre}privacy.html">Privacy</a> &middot; <a href="${pre}cookies.html">Cookies</a> &middot; <a href="${pre}terms.html">Terms</a> &middot; <a href="${pre}do-not-sell.html">Your Privacy Choices</a> &middot; <a href="${pre}feed.xml">RSS</a> &middot; <a href="${pre}llms.txt">llms.txt</a></p>
+        <p class="footer-links"><a href="${pre}industries/food-beverage.html">Food &amp; Beverage</a> &middot; <a href="${pre}industries/industrial-water.html">Water &amp; Wastewater</a> &middot; <a href="${pre}industries/manufacturing.html">Manufacturing</a> &middot; <a href="${pre}industries/municipal.html">Municipal</a> &middot; <a href="${pre}industries/pharma-biotech.html">Pharma &amp; Biotech</a> &middot; <a href="${pre}industries/data-centers.html">Data Centers</a><br /><a href="${pre}privacy.html">Privacy</a> &middot; <a href="${pre}cookies.html">Cookies</a> &middot; <a href="${pre}terms.html">Terms</a> &middot; <a href="${pre}do-not-sell.html">Your Privacy Choices</a> &middot; <a href="${pre}feed.xml">RSS</a> &middot; <a href="${pre}llms.txt">llms.txt</a></p>
         <p class="footer-meta">&copy; ${BRAND} Inc. 2026 &middot; <a href="mailto:info@aquamesh.ai">info@aquamesh.ai</a> &middot; <a href="https://www.linkedin.com/company/aquamesh" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
     </div>
@@ -171,7 +171,7 @@ const ld = (obj) => `  <script type="application/ld+json">${JSON.stringify(obj)}
 
 const ORG = {
   '@type': 'Organization', '@id': `${SITE}/#organization`, name: BRAND, url: SITE,
-  description: 'Operational AI for industrial water: finds what a plant is losing in product, energy and chemicals, prices it, and tells operators what to change.',
+  description: 'Agent-built optimization for industrial plants: AI agents model a plant from its own data, find and price what it is losing in energy, product, water and downtime, and test every fix before anything changes.',
   logo: { '@type': 'ImageObject', url: `${SITE}/assets/og.png` },
   email: 'info@aquamesh.ai', slogan: TAGLINE
 };
@@ -264,14 +264,14 @@ const indexLd = ld({
   '@context': 'https://schema.org',
   '@graph': [ORG, {
     '@type': 'Blog', '@id': `${SITE}/blog/#blog`, name: `${BRAND} field notes`, url: `${SITE}/blog/`,
-    description: 'What we find in industrial water plants, how the measurement works, and what it is worth.',
+    description: 'What we find in industrial plants, how the measurement works, and what it is worth.',
     publisher: { '@id': `${SITE}/#organization` },
     blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: p.url, datePublished: p.date, description: p.description }))
   }]
 });
 
 write('blog/index.html', head({
-  title: `Field notes on industrial water | ${BRAND}`,
+  title: `Field notes from industrial plants | ${BRAND}`,
   desc: 'What we find in real plants, how spectral measurement actually works, and what each finding is worth a year. Written for operators and engineers.',
   canonical: `${SITE}/blog/`, pre: '../', extra: indexLd
 }) + `
@@ -313,7 +313,7 @@ write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
   <channel>
     <title>${BRAND} — field notes</title>
     <link>${SITE}/blog/</link>
-    <description>What we find in industrial water plants, how the measurement works, and what it is worth.</description>
+    <description>What we find in industrial plants, how the measurement works, and what it is worth.</description>
     <language>en</language>
     <lastBuildDate>${now}</lastBuildDate>
     <atom:link href="${SITE}/feed.xml" rel="self" type="application/rss+xml" />
@@ -335,7 +335,7 @@ write('blog/feed.json', JSON.stringify({
   title: `${BRAND} — field notes`,
   home_page_url: `${SITE}/blog/`,
   feed_url: `${SITE}/blog/feed.json`,
-  description: 'What we find in industrial water plants, how the measurement works, and what it is worth.',
+  description: 'What we find in industrial plants, how the measurement works, and what it is worth.',
   language: 'en',
   authors: [{ name: BRAND, url: SITE }],
   items: posts.map(p => ({
