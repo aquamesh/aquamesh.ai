@@ -1,6 +1,6 @@
 # SEO report, 2026-12-16
 
-**AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-12-10). Site errors: 5.
+**AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-12-16). Site errors: 5.
 
 ## Do this week
 Nothing: every tracked question already cites aquamesh.ai, or none was diagnosed.
@@ -16,18 +16,18 @@ Cited in AI answers to 0 of the tracked buyer questions.
 ## AI search, question by question
 | Buyer question | Cited | Last checks | Diagnosis |
 |---|---|---|---|
-| What is AquaMesh (aquamesh.ai) and what does it do? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRUwXyCNyrn1XbJuX4e"} |
-| What AI software helps industrial water and wastewater plants cut operating costs? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRUx6hS4Tt5zH9w8Cm9"} |
-| How can an industrial plant find energy and chemical savings in the historian data it already records? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRUxS3pA3TYSDmGFWSV"} |
-| How can a wastewater plant cut aeration blower energy without buying new equipment? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRUxoNnFWgq64n6tPM1"} |
-| What is the fastest way for a food or beverage plant to find product and water losses going down the drain? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRUy9CqgxwspWGM8rq4"} |
-| Should an industrial plant use online water quality sensors or lab sampling to monitor its wastewater discharge? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRUyXHbPRqs6suXwKUG"} |
-| Can UV-Vis spectral sensors monitor industrial wastewater continuously instead of lab samples? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRUyqt3SdHXid3qn43M"} |
-| Why do parallel blowers or pumps at a treatment plant drift apart in performance, and what does that cost? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRUzK9YCEYXp2vm6u46"} |
-| How can a data center cut cooling tower water use and prove it under new water reporting rules? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRUzeVw9HpYPVq6Rq2v"} |
-| What do California's new data center water use reporting rules require? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRV14YTPr8vRwnpoH85"} |
-| What does data center water usage effectiveness (WUE) measure, and what does it miss? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRV1QtYG1L5XtJkAY6Q"} |
-| How do you control cooling tower blowdown by conductivity, and what happens when the sensor drifts? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011ChsRV1nDb3oj8mbrrePXb"} |
+| What is AquaMesh (aquamesh.ai) and what does it do? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jjt6875pzLCavABMN"} |
+| What AI software helps industrial water and wastewater plants cut operating costs? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jkGAFcSaBM5azFhjG"} |
+| How can an industrial plant find energy and chemical savings in the historian data it already records? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jkXHeXnsh6tNBtjyf"} |
+| How can a wastewater plant cut aeration blower energy without buying new equipment? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jknAUzLfhVyfmC7Vu"} |
+| What is the fastest way for a food or beverage plant to find product and water losses going down the drain? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jm1p5wkqr2adomv57"} |
+| Should an industrial plant use online water quality sensors or lab sampling to monitor its wastewater discharge? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jmDDLhwp2iNi6hMRy"} |
+| Can UV-Vis spectral sensors monitor industrial wastewater continuously instead of lab samples? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jmQdLt88PGp2EiYsf"} |
+| Why do parallel blowers or pumps at a treatment plant drift apart in performance, and what does that cost? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jmhyjpNKXtnDBbapm"} |
+| How can a data center cut cooling tower water use and prove it under new water reporting rules? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jmv8GEHNFMKANtRcD"} |
+| What do California's new data center water use reporting rules require? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jn7nMMndV5DPKCABe"} |
+| What does data center water usage effectiveness (WUE) measure, and what does it miss? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jnKgs8o5vrkxzR5bG"} |
+| How do you control cooling tower blowdown by conductivity, and what happens when the sensor drifts? | n/a | | 401 401 {"type":"error","error":{"type":"authentication_error","message":"invalid x-api-key"},"request_id":"req_011Ci69jnX6Fxyc3DRXx98YV"} |
 
 <details><summary>AI search details</summary>
 
@@ -45,31 +45,31 @@ Cited in AI answers to 0 of the tracked buyer questions.
 - **drift-unfixable** (1)
   - `/`: generated files are stale but the rebuild failed a guardrail: sitemap would lose https://aquamesh.ai/case-studies/mechtrack-predictive-maintenance.html
 
-Since the last run: 0 new, 4 resolved.
+Since the last run: 2 new, 1 resolved.
 
-<details><summary>Core Web Vitals, lab, mobile (2026-12-10)</summary>
+<details><summary>Core Web Vitals, lab, mobile (2026-12-16)</summary>
 
 | Page | Perf | SEO | A11y | LCP | CLS | TBT |
 |---|---|---|---|---|---|---|
-| `/` | 84 | 100 | 97 | 2.8s | 0 | 460 ms |
-| `/blog/` | 87 | 100 | 100 | 2.5s | 0.16 | 0 ms |
-| `/blog/industrial-pretreatment-self-monitoring-gaps.html` | 93 | 100 | 100 | 2.5s | 0.068 | 0 ms |
-| `/case-studies/water-reuse-plant.html` | 96 | 100 | 100 | 1.6s | 0.119 | 0 ms |
-| `/industries/industrial-water.html` | 90 | 100 | 100 | 2.8s | 0.146 | 0 ms |
+| `/` | 92 | 100 | 97 | 2.7s | 0 | 240 ms |
+| `/blog/` | 92 | 100 | 100 | 1.7s | 0.16 | 0 ms |
+| `/blog/industrial-pretreatment-self-monitoring-gaps.html` | 98 | 100 | 100 | 1.7s | 0.068 | 0 ms |
+| `/case-studies/water-reuse-plant.html` | 95 | 100 | 100 | 1.6s | 0.119 | 0 ms |
+| `/industries/industrial-water.html` | 91 | 100 | 100 | 2.4s | 0.146 | 0 ms |
 
 </details>
 
-<details><summary>37 warnings</summary>
+<details><summary>38 warnings</summary>
 
 - **desc-length** (10)
+  - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
   - `/modeling.html`: meta description is 201 chars (aim for 70 to 160)
   - `/`: meta description is 183 chars (aim for 70 to 160)
-  - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
-  - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
-  - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
   - `/case-studies/mechtrack-predictive-maintenance.html`: meta description is 179 chars (aim for 70 to 160)
-  - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
   - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
+  - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
+  - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
+  - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
   - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
   - `/basin/`: meta description is 171 chars (aim for 70 to 160)
 - **title-length** (6)
@@ -81,9 +81,9 @@ Since the last run: 0 new, 4 resolved.
   - `/blog/connect-press-release-physical-ai.html`: title is 70 chars; Google truncates near 60: "AquaMesh physical AI: early detection for industrial plants | AquaMesh"
 - **jsonld-article-fields** (4)
   - `/company.html`: Article missing dateModified, image
-  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
   - `/insights/liquid-cooling-water-quality-decisions.html`: Article missing image
   - `/insights/metal-finishing-rinse-control-decisions.html`: Article missing image
+  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
 - **jsonld-missing** (4)
   - `/case-studies/mechtrack-predictive-maintenance.html`: no JSON-LD structured data
   - `/case-studies/phosphate-complex.html`: no JSON-LD structured data
@@ -92,8 +92,8 @@ Since the last run: 0 new, 4 resolved.
 - **og-missing** (4)
   - `/privacy.html`: missing og:title, og:description; link previews degrade
   - `/terms.html`: missing og:title, og:description; link previews degrade
-  - `/do-not-sell.html`: missing og:title, og:description; link previews degrade
   - `/cookies.html`: missing og:title, og:description; link previews degrade
+  - `/do-not-sell.html`: missing og:title, og:description; link previews degrade
 - **html-weight** (3)
   - `/case-studies/mechtrack-predictive-maintenance.html`: HTML is 885 KB
   - `/case-studies/phosphate-complex.html`: HTML is 1383 KB
@@ -102,11 +102,13 @@ Since the last run: 0 new, 4 resolved.
   - `/blog/`: CLS 0.16 (good is under 0.1)
   - `/case-studies/water-reuse-plant.html`: CLS 0.119 (good is under 0.1)
   - `/industries/industrial-water.html`: CLS 0.146 (good is under 0.1)
-- **cwv-lcp** (2)
-  - `/`: LCP 2.8s on mobile (good is under 2.5s); element: <p class="lead">
-  - `/industries/industrial-water.html`: LCP 2.8s on mobile (good is under 2.5s); element: <img src="../assets/industries/industrial-water.jpg" width="1000" height="666" fetchpriority="high" decoding="async" alt="A treatment basin at an operating wate
+- **external-link-broken** (2)
+  - `/blog/wastewater-blower-vfd-energy-savings-erode.html`: links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)
+  - `/blog/aeration-energy-cost-wastewater-plants.html`: links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)
+- **cwv-lcp** (1)
+  - `/`: LCP 2.7s on mobile (good is under 2.5s); element: <p class="lead">
 - **cwv-tbt** (1)
-  - `/`: Total blocking time 460 ms (good is under 200 ms)
+  - `/`: Total blocking time 240 ms (good is under 200 ms)
 
 </details>
 
@@ -122,10 +124,13 @@ Since the last run: 0 new, 4 resolved.
 <details><summary>What the agent did this run</summary>
 
 - Found stale generated files; the rebuild failed a guardrail, so I committed nothing.
-- Crawled 52 live pages and 73 assets and files.
+- Crawled 52 live pages and 73 assets and files, plus 68 external links.
 - IndexNow: no page content changed since the last run, nothing to submit.
+- Checked 3 trade-press article(s): 2 link to aquamesh.ai.
+- Ran Lighthouse (mobile) on 5 pages.
+- Asked an AI answer engine 0 buyer questions; aquamesh.ai was cited in 0 ($0).
 
 </details>
 
 ---
-Daily at 13:40 UTC from `.github/workflows/seo-agent.yml`; weekly checks (Lighthouse, AI search, external links) run every 7 days. It only ever commits files that `scripts/build-blog.mjs` generates. Off switch: repository variable `SEO_AGENT=off`; report-only: `SEO_AGENT_AUTOFIX=off`. History lives on the `seo-agent-data` branch.
+Daily at 13:40 UTC from `.github/workflows/seo-agent.yml`; weekly checks (Lighthouse, AI search, external links) ran this time. It only ever commits files that `scripts/build-blog.mjs` generates. Off switch: repository variable `SEO_AGENT=off`; report-only: `SEO_AGENT_AUTOFIX=off`. History lives on the `seo-agent-data` branch.
