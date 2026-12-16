@@ -183,7 +183,7 @@ flow = f"""        <div class="flow">
           <div class="flow-step">{ic("i-bot")}<b>AquaMesh platform</b><span>Findings, the digital twin and AI agents</span></div>
         </div>"""
 
-hardware = head("hardware.html", "AquaMesh Hardware | Sensors and edge for industrial plants",
+hardware = head("hardware.html", "AquaMesh Hardware | Sensors and edge for industrial water",
                 "AquaSpectra spectral probe, MechTrack machine health, asona AI acoustic camera (coming soon), AquaLink Hub gateway and the AquaMesh compute blade. Works with the sensors you already have.",
                 "Hardware") + HW_CSS + "\n</head>\n" + sprite + header + f"""
 
