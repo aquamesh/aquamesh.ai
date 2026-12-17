@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AquaMesh | AI agents for industrial plants</title>
+  <title>AquaMesh | Run smarter. Spend less. Custom AI optimization for industrial plants</title>
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="description" content="Custom optimization for every plant, built by AI agents. AquaMesh models your whole plant from its own data in weeks, tests every fix first, and your operators approve every change." />
+  <meta name="description" content="Run smarter. Spend less. AquaMesh AI agents build your plant its own optimization, price what it is losing, and tell your operators which change pays the most." />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="../assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <style>
@@ -42,12 +42,14 @@
     .frame-tag { position: absolute; right: 6px; top: -26px; font: 500 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
     @keyframes rise { from { opacity: 0; transform: rotateX(14deg) translateY(40px); } to { opacity: 1; transform: none; } }
     @media (prefers-reduced-motion: reduce) { .frame { animation: none; } }
-    .proof-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; padding: 28px 0 32px; border-top: 1px solid var(--rule); list-style: none; margin: 0; }
+    .proof-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; padding: 28px 0 10px; border-top: 1px solid var(--rule); list-style: none; margin: 0; }
     .proof-strip li { text-align: center; padding: 0 12px; border-left: 1px solid var(--rule); }
     .proof-strip li:first-child { border-left: 0; }
     .proof-strip b { display: block; font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 800; letter-spacing: -.03em; line-height: 1; color: var(--blue); }
     .proof-strip span { display: block; margin-top: 8px; font-size: .95rem; font-weight: 600; color: var(--ink); }
     .proof-strip i { display: block; margin-top: 4px; font: 500 .66rem var(--mono); letter-spacing: .12em; text-transform: uppercase; font-style: normal; color: var(--ink-3); }
+    .strip-note { text-align: center; margin: 0 0 26px; font: 500 .66rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+    .eyebrow-ai { margin: 0 auto 18px; font: 600 .8rem var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
     .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 26px; padding: 26px 0 30px; border-top: 1px solid var(--rule); font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
     .badge-row { display: flex; justify-content: center; padding-bottom: 8px; }
 
@@ -123,7 +125,7 @@
       .hw { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .demo-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 520px) { .inds { grid-template-columns: minmax(0, 1fr); } .proof-strip span { font-size: .8rem; } .proof-strip li { padding: 0 6px; } }
+    @media (max-width: 520px) { .inds { grid-template-columns: minmax(0, 1fr); } .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; } .proof-strip li:nth-child(3) { border-left: 0; } .proof-strip span { font-size: .85rem; } .eyebrow-ai { font-size: .64rem; letter-spacing: .08em; } }
   </style>
 </head>
 <body>
@@ -206,8 +208,9 @@
   <main id="main">
     <section class="hero2">
       <div class="wrap">
-        <h1>Custom optimization for every plant. <span class="accent">Built by AI agents.</span></h1>
-        <p class="sub">Your whole plant, modelled from its own data in weeks. Your operators approve every change.</p>
+        <p class="eyebrow-ai">Custom AI optimization for industrial plants</p>
+        <h1>Run smarter. <span class="accent">Spend less.</span></h1>
+        <p class="sub">AquaMesh AI agents build your plant its own optimization, price what it is losing, and tell your operators which change pays the most.</p>
         <div class="actions">
           <a class="btn" href="mailto:info@aquamesh.ai?subject=Intro%20call">Book a call <svg class="ic"><use href="#i-arrow" /></svg></a>
           <a class="btn btn-ghost" href="#demo">Watch the demo</a>
@@ -220,7 +223,8 @@
         </div>
       </div>
       <div class="wrap">
-        <ul class="proof-strip"><li><b>2 wks</b><span>Data to priced losses</span><i>Target</i></li><li><b>6</b><span>Plant types, one engine</span><i>Modelled</i></li><li><b>0</b><span>Changes without approval</span><i>Read-only start</i></li></ul>
+        <ul class="proof-strip"><li><b>$1M+</b><span>Lost to inefficiency a year</span></li><li><b>25%</b><span>Lower OPEX</span></li><li><b>30%</b><span>Less unplanned downtime</span></li><li><b>&lt;12 mo</b><span>Payback</span></li></ul>
+        <p class="strip-note">Targets based on typical facility opportunities.</p>
       </div>
     </section>
 
