@@ -1,7 +1,7 @@
-/* AquaMesh homepage: the live 3D plant.
-   One twin (the product's own renderer) is created once and its host moves between
-   the hero slot and the pinned "Find it. Prove it. Run it." slot, so a phone never
-   runs two WebGL scenes. Everything shown is the modelled example refinery. */
+/* AquaMesh homepage hero: the live plant, shot like film.
+   The product's own twin renderer, dark, with bloom on the live flows, depth fog,
+   a low slow camera close to the equipment, and one priced finding at a time.
+   Everything shown is the modelled example refinery. */
 const BASE = new URL('./twin/', import.meta.url);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(pointer: coarse)').matches;
@@ -9,18 +9,15 @@ const narrow = matchMedia('(max-width: 900px)');
 const $ = (s, r = document) => r.querySelector(s);
 
 const SHORT = {
-  ARO: 'Condensate not returned',
-  PE1: 'Grade changes flush product',
-  BFWP: 'Feed pump wearing out',
-  CTWA: 'Tower drains 2x the water it needs',
-  AER: 'Blowers ignore demand',
-  CTWD: 'Pumps throttled against each other',
+  CTWA: 'Cooling tower drains 2x the water it needs',
+  ARO: 'Condensate not returned to the boilers',
+  PE1: 'Grade changes flush product to the sewer',
+  AER: 'Blowers run flat out at low demand',
+  BFWP: 'Feed pump wearing out early',
   E4112: 'Cooler fouling, no alarm yet',
-  CTWC: 'Inhibitor dosed for a bad week',
-  CTWB: 'Control probe drifting',
 };
-const ORDER = ['ARO', 'PE1', 'BFWP', 'CTWA', 'AER', 'CTWD', 'E4112', 'CTWC', 'CTWB'];
-const money = (v) => (v >= 1e6 ? '$' + (v / 1e6).toFixed(v >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + 'M' : '$' + Math.round(v / 1e3) + 'K');
+const ORDER = ['ARO', 'CTWA', 'PE1', 'AER', 'BFWP', 'E4112'];
+const money = (v) => (v >= 1e6 ? '$' + (v / 1e6).toFixed(2).replace(/0$/, '') + 'M' : '$' + Math.round(v / 1e3) + 'K');
 const ease = (k) => 1 - Math.pow(1 - k, 4);
 
 function webglOK() {
@@ -28,184 +25,122 @@ function webglOK() {
 }
 
 async function boot() {
-  const heroSlot = $('#plant-hero'), storySlot = $('#plant-story');
-  if (!heroSlot || !webglOK()) return;
-  const [{ createTwin }, site] = await Promise.all([
+  const slot = $('#plant-hero');
+  if (!slot || !webglOK()) return;
+  const [mod, site] = await Promise.all([
     import(new URL('twin.min.js', BASE).href),
     fetch(new URL('plant.json', BASE)).then((r) => r.json()),
   ]);
+  const { createTwin, EffectComposer, RenderPass, UnrealBloomPass, OutputPass } = mod;
 
   const host = document.createElement('div');
   host.className = 'plant-host';
-  const pinLayer = document.createElement('div');
-  pinLayer.className = 'pins';
-  heroSlot.appendChild(host);
-
+  slot.appendChild(host);
   const twin = createTwin(host, site, {
-    theme: { background: 0xf7f9ff, ground: 0xfbfcff, grid: [0xeef2fa, 0xf5f7fc] },
-    labels: false, flags: true, pick: false, controls: true, shadows: !touch,
-    autoplay: !reduce, speed: 3, pixelRatio: Math.min(devicePixelRatio || 1, touch ? 1.5 : 2),
+    theme: 'dark', labels: false, flags: true, pick: false, controls: true, grid: false,
+    shadows: !touch, autoplay: !reduce, speed: 2.5,
+    pixelRatio: Math.min(devicePixelRatio || 1, touch ? 1.5 : 2),
   });
-  host.appendChild(pinLayer);
-  const LOSS = 0xf0643c, FIXED = 0x1f9d63;
-  twin.flags.forEach((f) => f.ring.material.color.set(LOSS));
-  const { THREE, camera, controls } = twin;
+  const { THREE, scene, camera, renderer, controls } = twin;
+  const BG = 0x03060d;
+  scene.background = new THREE.Color(BG);
+  scene.traverse((m) => { if (m.isMesh && m.geometry?.type === 'PlaneGeometry' && m.geometry.parameters?.width >= 5000) m.material.color.set(0x060b16); });
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  // bloom on the glowing pipes and flow packets (desktop); phones keep the plain render
+  if (!touch) {
+    const composer = new EffectComposer(renderer);
+    composer.addPass(new RenderPass(scene, camera));
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.42, 0.35, 0.62));
+    composer.addPass(new OutputPass());
+    const raw = renderer.render.bind(renderer);
+    let inside = false;
+    renderer.render = (s, c) => { if (inside) return raw(s, c); inside = true; try { composer.render(); } finally { inside = false; } };
+    const size = () => { const r = host.getBoundingClientRect(); if (r.width && r.height) composer.setSize(r.width, r.height); };
+    new ResizeObserver(size).observe(host); size();
+  }
+
+  // the camera: low, close and slow; the plant sits right of the headline on desktop
   controls.enableZoom = false; controls.enablePan = false; controls.enableRotate = !touch;
-  controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.45;
-  controls.minPolarAngle = 0.55; controls.maxPolarAngle = 1.2;
-
-  // frame the plant a little tighter than the library's fit, and remember it
-  const home = { pos: null, target: null };
-  function setHome() {
+  controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.28;
+  function offset() {
+    const r = host.getBoundingClientRect(); if (!r.width) return;
+    if (narrow.matches) camera.setViewOffset(r.width, r.height, 0, -r.height * 0.2, r.width, r.height);
+    else camera.setViewOffset(r.width, r.height, -r.width * 0.2, 0, r.width, r.height);
+    camera.updateProjectionMatrix();
+  }
+  function frameShot() {
     twin.fit();
-    camera.position.lerp(controls.target, narrow.matches ? 0.42 : 0.22);
+    const t = controls.target.clone();
+    const dist = camera.position.distanceTo(t) * (narrow.matches ? 0.56 : 0.7);
+    const polar = 1.0, az = 0.75;
+    camera.position.set(t.x + dist * Math.sin(polar) * Math.sin(az), t.y + dist * Math.cos(polar), t.z + dist * Math.sin(polar) * Math.cos(az));
+    controls.minPolarAngle = controls.maxPolarAngle = polar;
     controls.update();
-    home.pos = camera.position.clone(); home.target = controls.target.clone();
+    scene.fog.color.set(BG); scene.fog.near = dist * 0.55; scene.fog.far = dist * 1.9;
+    offset();
   }
-  requestAnimationFrame(setHome);
+  new ResizeObserver(offset).observe(host);
+  requestAnimationFrame(frameShot);
+  narrow.addEventListener?.('change', frameShot);
 
-  // findings, keyed by prefix, with the unit's world position for its pin
+  // one priced finding at a time, with a leader line down to its unit
   const byPrefix = new Map(twin.findings.map((f) => [f.prefix, f]));
-  const top = new Map();
-  const box = new THREE.Box3();
-  function anchor(unitId) {
-    if (!top.has(unitId)) {
-      const u = twin.unit(unitId), o = twin.object(unitId);
-      box.setFromObject(o);
-      top.set(unitId, new THREE.Vector3(u.pos.x, box.max.y + 1.5, u.pos.z));
-    }
-    return top.get(unitId);
-  }
+  const box = new THREE.Box3(), tops = new Map();
+  const anchor = (id) => {
+    if (!tops.has(id)) { const u = twin.unit(id); box.setFromObject(twin.object(id)); tops.set(id, new THREE.Vector3(u.pos.x, box.max.y + 1, u.pos.z)); }
+    return tops.get(id);
+  };
+  const layer = document.createElement('div');
+  layer.className = 'pins';
+  host.appendChild(layer);
   const pins = ORDER.map((p) => byPrefix.get(p)).filter((f) => f && f.unit).map((f) => {
     const el = document.createElement('div');
     el.className = 'pin';
-    el.innerHTML = `<div class="pin-in"><b>${money(f.usd)}<small> a year</small></b><span>${SHORT[f.prefix] || ''}</span></div>`;
-    pinLayer.appendChild(el);
+    el.innerHTML = `<div class="pin-in"><span class="pin-k">Agent found</span><b>${money(f.usd)}<small> a year</small></b><span class="pin-t">${SHORT[f.prefix] || ''}</span></div>`;
+    layer.appendChild(el);
     return { f, el, on: false };
   });
-
-  // project pins every frame (cheap: a handful of elements)
+  twin.flags.forEach((fl) => { fl.ring.material.color.set(0xff7a45); });
   const v = new THREE.Vector3();
   twin.on('frame', () => {
     const r = host.getBoundingClientRect();
     for (const p of pins) {
       if (!p.on) continue;
       v.copy(anchor(p.f.unit)).project(camera);
-      let x = (v.x * 0.5 + 0.5) * r.width; const y = (-v.y * 0.5 + 0.5) * r.height;
-      const edge = Math.min(110, r.width / 2); x = Math.max(edge, Math.min(r.width - edge, x));
-      p.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-      p.el.classList.toggle('back', v.z > 1);
+      p.el.style.transform = `translate(${((v.x * 0.5 + 0.5) * r.width).toFixed(1)}px, ${((-v.y * 0.5 + 0.5) * r.height).toFixed(1)}px)`;
+      p.el.classList.toggle('back', v.z > 1 || v.x < -0.95 || v.x > 0.95);
     }
-    tween?.();
   });
-  const show = (p, on) => { p.on = on; p.el.classList.toggle('on', on); };
 
-  // camera tween (used by the story)
-  let tween = null;
-  function moveTo(pos, target, ms = 1200) {
-    const p0 = camera.position.clone(), t0 = controls.target.clone(), s = performance.now();
-    tween = () => {
-      const k = Math.min((performance.now() - s) / ms, 1), e = ease(k);
-      camera.position.lerpVectors(p0, pos, e); controls.target.lerpVectors(t0, target, e);
-      if (k >= 1) tween = null;
-    };
-  }
-  function focusUnit(id, dist = 0.42) {
-    const a = anchor(id).clone(); a.y = Math.max(4, a.y - 4);
-    const dir = home.pos.clone().sub(home.target).multiplyScalar(dist);
-    moveTo(a.clone().add(dir), a);
-  }
-
-  // hero: counter and a rolling set of pins
   const counter = $('#plant-found'), count = $('#plant-count');
-  let found = 0, shown = 0, heroTimer = 0;
-  function animateCounter(to) {
-    if (!counter) return;
-    const from = found, s = performance.now(); found = to;
-    const step = () => {
-      const k = Math.min((performance.now() - s) / 900, 1);
-      counter.textContent = money(from + (to - from) * ease(k));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    reduce ? (counter.textContent = money(to)) : step();
+  let total = 0, i = 0;
+  function tally(to) {
+    const from = total, s = performance.now(); total = to;
+    if (reduce || !counter) { if (counter) counter.textContent = money(to); return; }
+    (function step() { const k = Math.min((performance.now() - s) / 1100, 1); counter.textContent = money(from + (to - from) * ease(k)); if (k < 1) requestAnimationFrame(step); })();
   }
-  function heroTick() {
-    // show the newest three revealed pins; once all are found, keep cycling through them
-    const i = shown % pins.length, win = (narrow.matches ? [i] : [i, i - 1, i - 2]).filter((j) => shown >= pins.length ? true : j >= 0).map((j) => (j + pins.length) % pins.length);
-    pins.forEach((p, j) => show(p, win.includes(j)));
-    if (shown < pins.length) {
-      animateCounter(pins.slice(0, shown + 1).reduce((s, p) => s + p.f.usd, 0));
-      if (count) count.textContent = String(shown + 1);
-    }
-    shown++;
+  // a card is only shown where it is readable: clear of the headline, below the nav
+  function clear(p) {
+    v.copy(anchor(p.f.unit)).project(camera);
+    const x = v.x * 0.5 + 0.5, y = -v.y * 0.5 + 0.5;
+    return v.z < 1 && y > 0.26 && y < 0.92 && (narrow.matches ? y > 0.6 && y < 0.86 && x > 0.3 && x < 0.7 : x > 0.44 && x < 0.88);
   }
-  function startHero() {
-    stopHero();
-    controls.autoRotate = !reduce;
-    if (home.pos) moveTo(home.pos, home.target, 900);
-    twin.select(null, null, { fly: false });
-    if (reduce) { shown = pins.length - 1; heroTick(); return; }
-    heroTick(); heroTimer = setInterval(heroTick, 2600);
+  function next() {
+    let n = i % pins.length;
+    for (let k = 0; k < pins.length && !clear(pins[n]); k++) n = (n + 1) % pins.length;
+    pins.forEach((p, j) => { p.on = j === n; p.el.classList.toggle('on', p.on); });
+    if (i < pins.length) { tally(pins.slice(0, i + 1).reduce((s, p) => s + p.f.usd, 0)); if (count) count.textContent = String(i + 1); }
+    i++;
   }
-  function stopHero() { clearInterval(heroTimer); heroTimer = 0; }
+  if (reduce) { i = pins.length - 1; next(); }
+  else { setTimeout(next, 1400); setInterval(next, 3400); }
 
-  // story: three steps drive the same scene
-  const steps = [...document.querySelectorAll('[data-step]')];
-  const cards = $('#story-cards');
-  let mode = 'hero', step = -1;
-  const ARO = byPrefix.get('ARO')?.unit;
-  function setStep(n) {
-    if (n === step) return; step = n;
-    steps.forEach((s, i) => s.classList.toggle('active', i === n));
-    cards?.setAttribute('data-show', String(n));
-    controls.autoRotate = false;
-    if (n === 0) {
-      moveTo(home.pos, home.target);
-      pins.forEach((p, i) => show(p, i < (narrow.matches ? 2 : 5)));
-      twin.select(null, null, { fly: false });
-      twin.flags.forEach((f) => f.ring.material.color.set(LOSS));
-    } else if (n === 1 && ARO) {
-      pins.forEach((p) => show(p, p.f.prefix === 'ARO'));
-      twin.select(ARO, null, { fly: false });
-      focusUnit(ARO);
-    } else if (n === 2 && ARO) {
-      pins.forEach((p) => show(p, false));
-      twin.select(ARO, null, { fly: false });
-      focusUnit(ARO, 0.55);
-      setTimeout(() => { if (step === 2) twin.flags.get(ARO)?.ring.material.color.set(FIXED); }, reduce ? 0 : 1500);
-    }
-  }
-
-  function place(where) {
-    if (where === mode) return;
-    mode = where;
-    (where === 'story' ? storySlot : heroSlot).appendChild(host);
-    requestAnimationFrame(() => twin.resize());
-    if (where === 'hero') { step = -1; twin.flags.forEach((f) => f.ring.material.color.set(LOSS)); startHero(); }
-    else { stopHero(); setStep(Math.max(0, activeStep())); }
-  }
-  function activeStep() {
-    const mid = innerHeight * 0.55; let best = 0;
-    steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) best = i; });
-    return best;
-  }
-
-  // the twin stops drawing when neither slot is on screen (a zero-size host skips render)
-  const story = $('#how');
-  let heroSeen = true, storySeen = false;
-  const sleep = () => { host.style.display = heroSeen || storySeen ? '' : 'none'; };
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((es) => es.forEach((e) => { heroSeen = e.isIntersecting; sleep(); })).observe(heroSlot);
-    if (storySlot && story) {
-      new IntersectionObserver((es) => es.forEach((e) => { storySeen = e.isIntersecting; place(storySeen ? 'story' : 'hero'); sleep(); }), { rootMargin: '-35% 0px -35% 0px' }).observe(story);
-      addEventListener('scroll', () => { if (mode === 'story') setStep(activeStep()); }, { passive: true });
-    }
-  }
-
-  // fade the canvas in over the poster once the first frames are drawn
-  setTimeout(() => document.documentElement.classList.add('plant-live'), 250);
-  startHero();
+  // only draw while the hero is on screen (a zero-size host skips the render)
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { host.style.display = e.isIntersecting ? '' : 'none'; })).observe(slot);
+  setTimeout(() => document.documentElement.classList.add('plant-live'), 300);
 }
 
 const go = () => boot().catch((e) => console.warn('plant3d', e));
-if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 300);
+if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 900 }); else setTimeout(go, 250);
