@@ -1,4 +1,4 @@
-# SEO report, 2026-12-16
+# SEO report, 2026-12-17
 
 **AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-12-16). Site errors: 5.
 
@@ -40,12 +40,12 @@ Cited in AI answers to 0 of the tracked buyer questions.
 - **link-broken** (4)
   - `/blog/industrial-pretreatment-self-monitoring-gaps.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
   - `/blog/nitrogen-permit-compliance-sampling-gap.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
-  - `/blog/do-sensor-calibration-interval-activated-sludge.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
   - `/blog/water-online-sewer-repair-evidence.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
+  - `/blog/do-sensor-calibration-interval-activated-sludge.html`: links to https://aquamesh.ai/blog/online-sensors-vs-lab-sampling-wastewater-discharge.html which returns 404
 - **drift-unfixable** (1)
   - `/`: generated files are stale but the rebuild failed a guardrail: sitemap would lose https://aquamesh.ai/case-studies/mechtrack-predictive-maintenance.html
 
-Since the last run: 2 new, 1 resolved.
+Since the last run: 0 new, 2 resolved.
 
 <details><summary>Core Web Vitals, lab, mobile (2026-12-16)</summary>
 
@@ -59,17 +59,17 @@ Since the last run: 2 new, 1 resolved.
 
 </details>
 
-<details><summary>38 warnings</summary>
+<details><summary>36 warnings</summary>
 
 - **desc-length** (10)
-  - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
   - `/modeling.html`: meta description is 201 chars (aim for 70 to 160)
   - `/`: meta description is 183 chars (aim for 70 to 160)
-  - `/case-studies/mechtrack-predictive-maintenance.html`: meta description is 179 chars (aim for 70 to 160)
-  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
+  - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
   - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
-  - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
   - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
+  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
+  - `/case-studies/mechtrack-predictive-maintenance.html`: meta description is 179 chars (aim for 70 to 160)
+  - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
   - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
   - `/basin/`: meta description is 171 chars (aim for 70 to 160)
 - **title-length** (6)
@@ -81,9 +81,9 @@ Since the last run: 2 new, 1 resolved.
   - `/blog/connect-press-release-physical-ai.html`: title is 70 chars; Google truncates near 60: "AquaMesh physical AI: early detection for industrial plants | AquaMesh"
 - **jsonld-article-fields** (4)
   - `/company.html`: Article missing dateModified, image
-  - `/insights/liquid-cooling-water-quality-decisions.html`: Article missing image
   - `/insights/metal-finishing-rinse-control-decisions.html`: Article missing image
   - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
+  - `/insights/liquid-cooling-water-quality-decisions.html`: Article missing image
 - **jsonld-missing** (4)
   - `/case-studies/mechtrack-predictive-maintenance.html`: no JSON-LD structured data
   - `/case-studies/phosphate-complex.html`: no JSON-LD structured data
@@ -102,9 +102,6 @@ Since the last run: 2 new, 1 resolved.
   - `/blog/`: CLS 0.16 (good is under 0.1)
   - `/case-studies/water-reuse-plant.html`: CLS 0.119 (good is under 0.1)
   - `/industries/industrial-water.html`: CLS 0.146 (good is under 0.1)
-- **external-link-broken** (2)
-  - `/blog/wastewater-blower-vfd-energy-savings-erode.html`: links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)
-  - `/blog/aeration-energy-cost-wastewater-plants.html`: links to https://www.fwpcoa.org/content.aspx?page_id=5&amp;club_id=859275&amp;item_id=134074 (404)
 - **cwv-lcp** (1)
   - `/`: LCP 2.7s on mobile (good is under 2.5s); element: <p class="lead">
 - **cwv-tbt** (1)
@@ -124,13 +121,10 @@ Since the last run: 2 new, 1 resolved.
 <details><summary>What the agent did this run</summary>
 
 - Found stale generated files; the rebuild failed a guardrail, so I committed nothing.
-- Crawled 52 live pages and 73 assets and files, plus 68 external links.
-- IndexNow: no page content changed since the last run, nothing to submit.
-- Checked 3 trade-press article(s): 2 link to aquamesh.ai.
-- Ran Lighthouse (mobile) on 5 pages.
-- Asked an AI answer engine 0 buyer questions; aquamesh.ai was cited in 0 ($0).
+- Crawled 52 live pages and 72 assets and files.
+- Told IndexNow (Bing, Copilot, Yandex) about 1 new or changed URL(s) (HTTP 200).
 
 </details>
 
 ---
-Daily at 13:40 UTC from `.github/workflows/seo-agent.yml`; weekly checks (Lighthouse, AI search, external links) ran this time. It only ever commits files that `scripts/build-blog.mjs` generates. Off switch: repository variable `SEO_AGENT=off`; report-only: `SEO_AGENT_AUTOFIX=off`. History lives on the `seo-agent-data` branch.
+Daily at 13:40 UTC from `.github/workflows/seo-agent.yml`; weekly checks (Lighthouse, AI search, external links) run every 7 days. It only ever commits files that `scripts/build-blog.mjs` generates. Off switch: repository variable `SEO_AGENT=off`; report-only: `SEO_AGENT_AUTOFIX=off`. History lives on the `seo-agent-data` branch.
