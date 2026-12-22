@@ -37,6 +37,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:0;align-items:st
 .hud button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 aside{border-left:1px solid var(--line);padding:16px;display:grid;align-content:start;gap:14px;background:#081219}
 @media(max-width:900px){aside{border-left:0;border-top:1px solid var(--line)}}
+.sys h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-family:"IBM Plex Mono",monospace;font-weight:500;margin:0 0 6px}
+.grp{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:11px 0 3px}
+.ubtn{display:flex;gap:9px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.07);padding:7px 0;color:inherit;font:inherit;cursor:pointer}
+.ubtn:hover,.ubtn.sel{color:#fff}
+.ubtn i{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--faint);width:1.4em;flex:none}
+.ubtn b{font-weight:500;font-size:14px}
+.ubtn.sel b{color:var(--blue)}
+.ubtn em{font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--amber);margin-left:auto;flex:none}
+#sel p.d{margin:4px 0 8px;font-size:12.5px;color:var(--dim)}
+aside{max-height:none}
+@media(min-width:901px){aside{max-height:calc(min(70vh,640px));overflow:auto}}
 .rail h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-family:"IBM Plex Mono",monospace;font-weight:500;margin-bottom:9px}
 .find{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:11px 0;color:inherit;cursor:pointer;font:inherit}
 .find:hover h3,.find.sel h3{color:#fff}
@@ -79,12 +90,14 @@ footer code{font-family:"IBM Plex Mono",monospace;color:var(--dim)}
 <button id="b-fit" type="button">Fit</button>
 </div><div class="pins" id="pins"></div></div>
 <aside>
+<div class="sys"><h2>Systems in this twin</h2><div id="sys"></div></div>
 <div class="rail">
 <h2>Agent findings</h2>
 <div id="finds"></div>
 <div class="tot"><span class="mono" style="font-size:12px;color:var(--faint)">Open, annualised</span><b id="tot">—</b></div>
 </div>
-<div id="sel"><h2 class="mono" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)">Unit — <span id="sel-name">tap a unit</span></h2>
+<div id="sel"><h2 class="mono" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)">Selected — <span id="sel-name">tap a system</span></h2>
+<p class="d" id="sel-desc">Tap any system in the list or in the 3D model to see what it does and its live instrument values.</p>
 <table id="sel-tbl"></table></div>
 </aside>
 </main>
@@ -95,7 +108,7 @@ footer code{font-family:"IBM Plex Mono",monospace;color:var(--dim)}
 <div class="kpis" id="kpis"></div>
 </div>
 <footer id="foot">
-Rendered with AquaMesh's own twin engine from this plant's model. Instrument history is 151 days at daily resolution; the series come from the plant model behind profile <code>kelco_sd</code>, not from Tate &amp; Lyle's historian. Findings are priced by the four process models registered for this site — <code>gellan_ipa_reflux</code>, <code>gellan_precip_alcohol</code>, <code>gellan_dryer_recovery</code> and <code>gellan_steam_dispatch</code> — each solved to its own constrained optimum: bottoms alcohol ≤ 0.5 wt%, gum recovery ≥ 97%, product moisture ≤ 8%, duct firing ≤ 38 MMBtu/h on the air permit. The platform is in SHADOW: every proposal needs an operator, and a setpoint can only reach the plant through the site's own gateway.
+Three worlds on one site: <b style="color:var(--dim)">biology</b> makes the product very dilute, <b style="color:var(--dim)">recovery</b> concentrates it with a large alcohol loop, and <b style="color:var(--dim)">utilities</b> exist mostly to serve that loop. Rendered with AquaMesh's own twin engine from this plant's model. Instrument history is 151 days at daily resolution; the series come from the plant model behind profile <code>kelco_sd</code>, not from Tate &amp; Lyle's historian. Findings are priced by the four process models registered for this site — <code>gellan_ipa_reflux</code>, <code>gellan_precip_alcohol</code>, <code>gellan_dryer_recovery</code> and <code>gellan_steam_dispatch</code> — each solved to its own constrained optimum: bottoms alcohol ≤ 0.5 wt%, gum recovery ≥ 97%, product moisture ≤ 8%, duct firing ≤ 38 MMBtu/h on the air permit. The platform is in SHADOW: every proposal needs an operator, and a setpoint can only reach the plant through the site's own gateway.
 </footer>
 <script type="module">
 import { createTwin, EffectComposer, RenderPass, UnrealBloomPass, OutputPass } from '../../assets/next/twin/twin.min.js';
@@ -157,7 +170,7 @@ twin.on('frame',()=>{const r=host.getBoundingClientRect();
   p.el.style.transform=`translate(${((v.x*.5+.5)*r.width).toFixed(1)}px,${((-v.y*.5+.5)*r.height).toFixed(1)}px)`;
   p.el.style.opacity=(v.z<1&&v.x>-0.92&&v.x<0.92)?1:0}});
 let cur=0;
-function showPin(i){cur=i;pins.forEach((p,j)=>{p.on=j===i;p.el.classList.toggle('on',p.on)});
+function showPin(i){cur=Math.max(0,i);pins.forEach((p,j)=>{p.on=j===i;p.el.classList.toggle('on',p.on)});
  document.querySelectorAll('.find').forEach((b,j)=>b.classList.toggle('sel',j===i))}
 setTimeout(()=>showPin(0),900);
 const cycle=setInterval(()=>showPin((cur+1)%pins.length),4200);
@@ -165,11 +178,24 @@ $('#finds').addEventListener('click',e=>{const b=e.target.closest('.find');if(!b
  clearInterval(cycle);const i=+b.dataset.i;showPin(i);const f=fs[i];
  if(f.unit){twin.select(f.unit);twin.flyTo(f.unit)}});
 
-/* selected unit → its instruments at the shown date */
+/* the systems rail: what every unit in this twin is */
+const ORDER=['Biology','Recovery','Utilities'];
+const byGroup=g=>site.units.filter(u=>(u.group||'Utilities')===g);
+const findByUnit=id=>fs.find(f=>f.unit===id);
+$('#sys').innerHTML=ORDER.map(g=>`<div class="grp">${g}</div>`+byGroup(g).map((u,i)=>{
+ const f=findByUnit(u.id);
+ return `<button class="ubtn" data-u="${u.id}" type="button"><i>${String(i+1).padStart(2,'0')}</i><b>${u.name}</b>${f?`<em>${money(f.usd)}/yr</em>`:''}</button>`}).join('')).join('');
+$('#sys').addEventListener('click',e=>{const b=e.target.closest('.ubtn');if(!b)return;
+ clearInterval(cycle);twin.select(b.dataset.u);twin.flyTo(b.dataset.u);
+ const i=fs.findIndex(f=>f.unit===b.dataset.u);if(i>=0)showPin(i);else showPin(-1)});
+
+/* selected unit → its description and instruments at the shown date */
 function paintSel(){const id=twin.selected;const u=id?twin.unit(id):null;
- $('#sel-name').textContent=u?u.name:'tap a unit';
+ $('#sel-name').textContent=u?u.name:'tap a system';
+ $('#sel-desc').textContent=u?(u.desc||''):'Tap any system in the list or in the 3D model to see what it does and its live instrument values.';
  $('#sel-tbl').innerHTML=u?u.instruments.slice(0,14).map(it=>{const val=twin.value(it.tag);
-  return `<tr><td class="k">${it.tag}</td><td class="v">${fmt(val,Math.abs(val||0)<10?2:0)}</td></tr>`}).join(''):'';}
+  return `<tr><td class="k">${it.tag}</td><td class="v">${fmt(val,Math.abs(val||0)<10?2:0)}</td></tr>`}).join(''):'';
+ document.querySelectorAll('.ubtn').forEach(b=>b.classList.toggle('sel',b.dataset.u===id));}
 twin.on('select',paintSel);
 
 /* timeline */
