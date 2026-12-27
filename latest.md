@@ -1,4 +1,4 @@
-# SEO report, 2026-12-26
+# SEO report, 2026-12-27
 
 **AI answers that cite aquamesh.ai: 0 of 0** (checked 2026-12-23). Site errors: 5.
 
@@ -60,38 +60,38 @@ Cited in AI answers to 0 of the tracked buyer questions.
 <details><summary>38 warnings</summary>
 
 - **desc-length** (10)
-  - `/`: meta description is 183 chars (aim for 70 to 160)
-  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
   - `/hardware.html`: meta description is 187 chars (aim for 70 to 160)
+  - `/`: meta description is 183 chars (aim for 70 to 160)
   - `/modeling.html`: meta description is 201 chars (aim for 70 to 160)
-  - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
   - `/case-studies/bottling-plant.html`: meta description is 191 chars (aim for 70 to 160)
+  - `/case-studies/`: meta description is 250 chars (aim for 70 to 160)
+  - `/products/aquaspectra.html`: meta description is 179 chars (aim for 70 to 160)
   - `/case-studies/mechtrack-predictive-maintenance.html`: meta description is 179 chars (aim for 70 to 160)
   - `/case-studies/phosphate-complex.html`: meta description is 176 chars (aim for 70 to 160)
-  - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
   - `/basin/`: meta description is 171 chars (aim for 70 to 160)
+  - `/case-studies/refinery-complex.html`: meta description is 192 chars (aim for 70 to 160)
 - **title-length** (6)
   - `/case-studies/dairy-plant.html`: title is 68 chars; Google truncates near 60: "Case study — $1.17M a year in a dairy plant’s own records | AquaMesh"
   - `/case-studies/mechtrack-predictive-maintenance.html`: title is 73 chars; Google truncates near 60: "Case study: MechTrack predictive maintenance for manufacturing | AquaMesh"
-  - `/case-studies/refinery-complex.html`: title is 73 chars; Google truncates near 60: "Saudi Integrated Refinery & Petrochemical Complex — case study | AquaMesh"
   - `/blog/industrial-pretreatment-self-monitoring-gaps.html`: title is 66 chars; Google truncates near 60: "Industrial pretreatment: the self-monitoring blind spot | AquaMesh"
+  - `/case-studies/refinery-complex.html`: title is 73 chars; Google truncates near 60: "Saudi Integrated Refinery & Petrochemical Complex — case study | AquaMesh"
   - `/blog/water-online-sewer-repair-evidence.html`: title is 67 chars; Google truncates near 60: "The $1.5M sewer repair: what discharge monitoring missed | AquaMesh"
   - `/blog/connect-press-release-physical-ai.html`: title is 70 chars; Google truncates near 60: "AquaMesh physical AI: early detection for industrial plants | AquaMesh"
 - **jsonld-article-fields** (4)
   - `/company.html`: Article missing dateModified, image
   - `/insights/metal-finishing-rinse-control-decisions.html`: Article missing image
-  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
   - `/insights/liquid-cooling-water-quality-decisions.html`: Article missing image
+  - `/insights/water-reuse-monitoring-failure-modes.html`: Article missing image
 - **jsonld-missing** (4)
   - `/case-studies/mechtrack-predictive-maintenance.html`: no JSON-LD structured data
   - `/case-studies/phosphate-complex.html`: no JSON-LD structured data
   - `/case-studies/refinery-complex.html`: no JSON-LD structured data
   - `/basin/methodology.html`: no JSON-LD structured data
 - **og-missing** (4)
-  - `/privacy.html`: missing og:title, og:description; link previews degrade
   - `/cookies.html`: missing og:title, og:description; link previews degrade
-  - `/terms.html`: missing og:title, og:description; link previews degrade
+  - `/privacy.html`: missing og:title, og:description; link previews degrade
   - `/do-not-sell.html`: missing og:title, og:description; link previews degrade
+  - `/terms.html`: missing og:title, og:description; link previews degrade
 - **cwv-lcp** (4)
   - `/`: LCP 2.9s on mobile (good is under 2.5s); element: <img class="shot-base" src="assets/hero-monitor.jpg" width="1636" height="1320" fetchpriority="high" decoding="async" alt="The AquaMesh platform running on a mo
   - `/blog/`: LCP 2.6s on mobile (good is under 2.5s); element: <h1>
