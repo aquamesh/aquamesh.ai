@@ -1,0 +1,109 @@
+{
+ "name": "Sample beverage plant (made-up data)",
+ "output_unit": "gallons",
+ "rate_per": "min",
+ "product_tag": "PRODUCT",
+ "not_connected": [
+  "Steam",
+  "Wastewater",
+  "Maintenance orders",
+  "Lab results"
+ ],
+ "steps": [
+  {
+   "id": "RC-101",
+   "name": "Receiving",
+   "rate_tag": "FI-101",
+   "to": "TK-101",
+   "on_demand": true
+  },
+  {
+   "id": "BL-201",
+   "name": "Blender",
+   "rate_tag": "FI-201",
+   "from": "TK-101",
+   "to": "TK-201"
+  },
+  {
+   "id": "PU-301",
+   "name": "Pasteurizer",
+   "rate_tag": "FI-301",
+   "from": "TK-201",
+   "to": "TK-301",
+   "settings": [
+    {
+     "tag": "PI-301",
+     "name": "Homogenizer pressure",
+     "unit": "psi"
+    }
+   ],
+   "utilities": [
+    {
+     "tag": "TI-601",
+     "name": "Cooling water",
+     "unit": "°F",
+     "max": 85
+    }
+   ]
+  },
+  {
+   "id": "FL-401",
+   "name": "Filler",
+   "rate_tag": "FI-401",
+   "from": "TK-301",
+   "final": true,
+   "cleaning_standard_min": 90,
+   "health_tags": [
+    {
+     "tag": "VI-401",
+     "name": "Drive vibration",
+     "unit": "in/s"
+    }
+   ]
+  }
+ ],
+ "tanks": [
+  {
+   "id": "TK-101",
+   "name": "Raw juice",
+   "level_tag": "LI-101",
+   "volume": 60000
+  },
+  {
+   "id": "TK-201",
+   "name": "Blend tank",
+   "level_tag": "LI-201",
+   "volume": 12000
+  },
+  {
+   "id": "TK-301",
+   "name": "Filler feed",
+   "level_tag": "LI-301",
+   "volume": 9000
+  },
+  {
+   "id": "TK-501",
+   "name": "Rinse water",
+   "level_tag": "LI-501",
+   "volume": 5000,
+   "in": [
+    "FI-501A"
+   ],
+   "out": [
+    "FI-501B"
+   ]
+  },
+  {
+   "id": "TK-502",
+   "name": "Treated water",
+   "level_tag": "LI-502",
+   "volume": 15000,
+   "in": [
+    "FI-502A"
+   ],
+   "out": [
+    "FI-502B"
+   ]
+  }
+ ]
+}
