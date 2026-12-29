@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Replay a plant's history and show what held output back. Standard library only.
 
+historian.csv can also be a folder of CSV files, such as one export a week.
+
   python3 replay.py tags   historian.csv
   python3 replay.py check  plant.json historian.csv [--log downtime.csv]
   python3 replay.py run    plant.json historian.csv [--log downtime.csv] [--out results] [--sold-out yes|no] [--margin 0.12]
@@ -55,33 +57,41 @@ def pct(v, q):
 def load(path, plant):
     """Wide (timestamp + one column a tag) or long (timestamp, tag, value). Returns grid minutes, start, {tag: list}."""
     fmt = plant.get("time_format")
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        r = csv.reader(f)
-        head = [h.strip() for h in next(r, [])]
-        low = [h.lower() for h in head]
-        if len(head) < 2:
-            stop("The historian file needs a header row and at least two columns.")
-        tcol = plant.get("time_column")
-        ti = head.index(tcol) if tcol in head else next((i for i, h in enumerate(low) if h in ("timestamp", "time", "datetime", "date", "date/time")), 0)
-        ptag = plant.get("product_tag")
-        data, bad, n = defaultdict(list), 0, 0
-        islong = "tag" in low and "value" in low
-        a, b = (low.index("tag"), low.index("value")) if islong else (0, 0)
-        for row in r:
-            if len(row) <= ti:
-                continue
-            n += 1
-            t = when(row[ti], fmt)
-            if t is None:
-                bad += 1
-                continue
-            if islong:
-                if len(row) > max(a, b):
-                    data[row[a].strip()].append((t, row[b]))
-            else:
-                for i, x in enumerate(row[:len(head)]):
-                    if i != ti:
-                        data[head[i]].append((t, x))
+    files = [path]
+    if os.path.isdir(path):
+        files = sorted(os.path.join(path, x) for x in os.listdir(path) if x.lower().endswith(".csv") and not x.startswith("."))
+        if not files:
+            stop("There are no CSV files in the historian folder.")
+    ptag, data, bad, n, islong = plant.get("product_tag"), defaultdict(list), 0, 0, None
+    for file in files:
+        with open(file, newline="", encoding="utf-8-sig") as f:
+            r = csv.reader(f)
+            head = [h.strip() for h in next(r, [])]
+            low = [h.lower() for h in head]
+            if len(head) < 2:
+                stop(f"{os.path.basename(file)} needs a header row and at least two columns.")
+            tcol = plant.get("time_column")
+            ti = head.index(tcol) if tcol in head else next((i for i, h in enumerate(low) if h in ("timestamp", "time", "datetime", "date", "date/time")), 0)
+            long = "tag" in low and "value" in low
+            if islong not in (None, long):
+                stop("The historian files use different layouts. Export them all the same way.")
+            islong = long
+            a, b = (low.index("tag"), low.index("value")) if islong else (0, 0)
+            for row in r:
+                if len(row) <= ti:
+                    continue
+                n += 1
+                t = when(row[ti], fmt)
+                if t is None:
+                    bad += 1
+                    continue
+                if islong:
+                    if len(row) > max(a, b):
+                        data[row[a].strip()].append((t, row[b]))
+                else:
+                    for i, x in enumerate(row[:len(head)]):
+                        if i != ti:
+                            data[head[i]].append((t, x))
     if n == 0 or bad > .05 * n:
         stop(f"{bad} of {n} timestamps could not be read. Set \"time_format\" in the plant file, such as \"%d/%m/%Y %H:%M\".")
     every = sorted({t for v in data.values() for t, _ in v})
@@ -416,7 +426,7 @@ class Plant:
                 diffs, halves, n = [], [], 0
                 conf = {}
                 lo_all, hi_all = [], []
-                for p in {b[2] for b in B}:
+                for p in sorted({b[2] for b in B}, key=str):
                     g = [b for b in B if b[2] == p]
                     if len(g) < 12:
                         continue
